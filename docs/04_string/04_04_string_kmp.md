@@ -1,3 +1,5 @@
+上一篇的 BF 算法每次失配都要把模式串从头比一遍，其实已经比过的部分里藏着信息：如果模式串的开头有一段和它自己的结尾相同，那失配后就不用从头再来。把这个信息提前算成一张表（`next` 数组 / 前缀表），匹配时主串指针只前进不回退，时间复杂度降到 $O(n + m)$——这就是 KMP 算法。KMP 是字符串章节里最容易「看得懂但写不出」的一块，建议先把「`next[j]` 到底是什么」弄清楚，再动手背模板。
+
 ## 1. KMP 算法介绍
 
 > **KMP 算法**（全称 **Knuth-Morris-Pratt 算法**）：由 Donald Knuth、James H. Morris 和 Vaughan Pratt 三位学者于 1977 年联合提出，并以他们的名字命名。
@@ -8,7 +10,7 @@
 
 在朴素匹配算法（Brute Force）中，匹配过程使用指针 $i$ 和 $j$ 分别指向文本串 $T$ 和模式串 $p$ 当前比较的字符。当遇到 $T$ 和 $p$ 的字符不匹配时，$j$ 会回到模式串的起始位置，$i$ 则回退到上一次匹配起点的下一个字符，重新开始新一轮匹配，如下图所示。
 
-![朴素匹配算法](https://qcdn.itcharge.cn/images/20240511154456.png)
+![朴素匹配算法](https://qcdn.itcharge.cn/images/20240511154456.svg)
 
 也就是说，每当以 $T[i]$ 为起点的匹配失败后，算法会直接尝试从 $T[i + 1]$ 作为新起点继续匹配。实际上，这种做法导致指针 $i$ 可能频繁回退，造成大量重复比较。
 
@@ -26,7 +28,7 @@ KMP 算法的核心在于：每次匹配失败时，能够利用已匹配的信�
 
 因此，我们可以得出：主串子串的后 $2$ 位（$T[i + 3: i + 5]$）和模式串的前 $2$ 位（$p[0: 2]$）是相同的，这部分已经比较过，无需重复。于是，我们可以直接将主串的 $T[i + 5]$ 与模式串的 $p[2]$ 对齐，继续匹配。这样，主串指针 $i$ 始终向右移动，无需回退，只需调整模式串指针 $j$。
 
-![KMP 匹配算法移动过程 1](https://qcdn.itcharge.cn/images/20240511155900.png)
+![KMP 匹配算法移动过程 1](https://qcdn.itcharge.cn/images/20240511155900.svg)
 
 KMP 算法正是基于这种思想，对模式串 $p$ 进行预处理，构建出一个 **「部分匹配表」**（即 next 数组）。每当失配发生时，主串指针 $i$ 不回退，而是根据 next 数组中 $next[j - 1]$ 的值，直接将模式串指针 $j$ 移动到合适的位置，跳过无效的比较。
 
@@ -52,7 +54,7 @@ KMP 算法正是基于这种思想，对模式串 $p$ 进行预处理，构建�
 
 在前面的例子中，当 $p[5]$ 与 $T[i + 5]$ 匹配失败，根据 $next[4] = 2$，我们可以直接将 $T[i + 5]$ 与 $p[2]$ 对齐，继续匹配，如下图所示：
 
-![KMP 匹配算法移动过程 2](https://qcdn.itcharge.cn/images/20240511161310.png)
+![KMP 匹配算法移动过程 2](https://qcdn.itcharge.cn/images/20240511161310.svg)
 
 **那么，这样移动的原理是什么？**
 
@@ -68,7 +70,9 @@ KMP 算法正是基于这种思想，对模式串 $p$ 进行预处理，构建�
 
 ### 2.1 next 数组的构造
 
-$next$ 数组的构建其实很直观：它记录了模式串每个前缀（不包含当前位置）中，最长的「相等前后缀」长度。这样一旦失配，我们就能直接跳到下一个可能的匹配位置，避免重复比较。
+$next$ 数组的构建其实很直观：它记录了模式串每个前缀 $p[0..j]$ 中，最长的「相等前后缀」长度（这个前后缀不能是 $p[0..j]$ 本身）。这样一旦失配，我们就能直接跳到下一个可能的匹配位置，避免重复比较。
+
+> **口径提醒**：不同教材对 `next` 数组的定义略有差别（有的把整张表右移一位、有的把初值设为 $-1$）。本节采用最直观的定义：**`next[j]` = 子串 `p[0..j]` 的最长相等前后缀长度**，所有代码都按这个定义写，对照其他资料时注意换算。
 
 具体步骤如下：
 
@@ -77,6 +81,8 @@ $next$ 数组的构建其实很直观：它记录了模式串每个前缀（不�
    - 如果 $p[left] == p[right]$，说明前后缀可以继续延长。此时 $left$ 加 $1$，将 $next[right]$ 设为 $left$，然后 $right$ 右移一位。这样，$next[right]$ 就记录了当前最长的相等前后缀长度，方便失配时快速跳转。
    - 如果 $p[left] \ne p[right]$，说明当前前后缀不相等。此时 $left$ 回退到 $next[left - 1]$，即尝试寻找更短的相等前后缀，直到 $left = 0$ 或再次匹配成功为止。$right$ 不动，继续比较。
 - 重复上述过程，直到 $right$ 遍历完整个模式串。
+
+> **`left` 的两重身份**：它既是「当前已知的最长相等前后缀长度」，也是「下一个要和 $p[right]$ 比较的字符下标」。所以回退时写 `left = next[left - 1]`——意思是「把当前匹配的长度缩到上一段的最长前后缀」，这正是复用子问题的答案。
 
 最终，$next[j]$ 就表示子串 $p[0: j+1]$ 的最长相等前后缀的长度。这个数组就是 KMP 算法高效跳转的关键。
 
@@ -93,11 +99,14 @@ $next$ 数组的构建其实很直观：它记录了模式串每个前缀（不�
 
 该流程通过 $next$ 数组高效跳转，避免了主串指针的回退，大幅提升了匹配效率。
 
+> **一句话记忆**：失配时「**$i$ 不动、$j$ 退到 $next[j-1]$**」；$j$ 退到 $0$ 还失配，就让 $i$ 前进一位。
+
 ## 3. KMP 算法代码实现
 
 ```python
 # 生成 next 数组
 # next[j] 表示子串 p[0: j+1] 的最长相等前后缀的长度
+# 注：这里沿用了教材里 next 的命名，实际工程中建议改叫 lps 或 pi，避免覆盖 Python 内置函数 next()
 def generateNext(p: str):
     m = len(p)
     next = [0 for _ in range(m)]  # 初始化 next 数组，全部为 0
@@ -158,6 +167,7 @@ print(kmp("ababbbbaaabbbaaa", "bbbb"))       # 返回 3
 - 构造前缀表（$next$）阶段的时间复杂度为 $O(m)$，其中 $m$ 是模式串 $p$ 的长度。
 - 匹配阶段根据前缀表调整位置，文本串指针 $i$ 不回退，时间复杂度为 $O(n)$，其中 $n$ 是文本串 $T$ 的长度。
 - 因此整体时间复杂度为 $O(n + m)$，空间复杂度为 $O(m)$。与朴素匹配的 $O(n \times m)$ 相比，有显著提升。
+- **为什么 `while` 回退不会把复杂度拖成 $O(nm)$**：匹配阶段 $i$ 只前进不回退，$j$ 每次失配都严格变小，而 $j$ 的增大量来自 $i$ 的前进，所以「$j$ 回退的总次数不超过 $j$ 增大的总次数 ≤ $n$」。构造 `next` 时同理，`left` 的回退次数也不超过 $m$，所以两段都是线性的。
 
 ## 5. 总结
 
@@ -170,14 +180,49 @@ KMP 算法通过预处理模式串的前缀信息，实现文本串指针不回�
    - 实现与理解相对复杂，调试成本高于朴素算法。
    - 仅适用于精确匹配；包含通配符、编辑距离等需求需用其他算法（如 Aho–Corasick、DP、后缀结构等）。
 
-## 练习题目
+## 练一练
 
-- [0028. 找出字符串中第一个匹配项的下标](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/find-the-index-of-the-first-occurrence-in-a-string.md)
-- [0459. 重复的子字符串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/repeated-substring-pattern.md)
-- [0686. 重复叠加字符串匹配](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/repeated-string-match.md)
-- [0796. 旋转字符串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/rotate-string.md)
-- [1408. 数组中的字符串匹配](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1400-1499/string-matching-in-an-array.md)
-- [2156. 查找给定哈希值的子串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2100-2199/find-substring-with-given-hash-value.md)
+### 0028. 找出字符串中第一个匹配项的下标
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/find-the-index-of-the-first-occurrence-in-a-string.md)
+
+- **题意**：给你两个字符串 `haystack` 和 `needle`，找出 `needle` 在 `haystack` 中第一次出现的下标，不存在返回 `-1`。
+- **提示**：直接套用本节的 `generateNext` + `kmp`，时间 $O(n + m)$。这是 KMP 的标准练习题，建议先手写一遍再和本节代码对照。
+
+### 0459. 重复的子字符串
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/repeated-substring-pattern/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/repeated-substring-pattern.md)
+
+- **题意**：给定一个非空字符串 `s`，判断它是否可以由它的一个子串重复多次构成。
+- **提示**：KMP 解法最漂亮：求出 `next` 数组，设 $n = |s|$，最短的「重复单元」长度是 $n - next[n-1]$；若 $n$ 能被这个长度整除且长度小于 $n$，就说明 `s` 可以由子串重复构成。
+
+### 0686. 重复叠加字符串匹配
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/repeated-string-match/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/repeated-string-match.md)
+
+- **题意**：给定两个字符串 `a` 和 `b`，找到重复叠加 `a` 的最小次数，使得 `b` 成为叠加后字符串的子串；不存在则返回 `-1`。
+- **提示**：叠加次数最多 $\lceil |b| / |a| ceil + 1$ 次；在这个长度内用 KMP 查找 `b`（或先判断 `b` 的字符是否都出现在 `a` 中）。返回时注意把匹配到的结束位置换算成交叠次数。
+
+### 0796. 旋转字符串
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/rotate-string/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/rotate-string.md)
+
+- **题意**：给定字符串 `s` 和 `goal`，如果 `s` 经过若干次左旋能得到 `goal`，返回 `true`。
+- **提示**：长度相等且 `goal` 是 `s + s` 的子串即可，用 KMP 在 $O(n)$ 内判断 `goal` 是否出现在 `(s + s)[0: 2n - 1]` 中。
+
+### 1408. 数组中的字符串匹配
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/string-matching-in-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1400-1499/string-matching-in-an-array.md)
+
+- **题意**：给定字符串数组 `words`，返回其中所有「是其他某个单词子串」的单词（按任意顺序）。
+- **提示**：数据范围很小，双重循环 + KMP（或直接 `in`）即可；也可以用字典树：把所有单词插入字典树后，枚举每个单词的每个起点向下走，走到的节点若 `isEnd` 说明该单词是当前单词的子串。
+
+### 2156. 查找给定哈希值的子串
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/find-substring-with-given-hash-value/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2100-2199/find-substring-with-given-hash-value.md)
+
+- **题意**：给定字符串 `s` 与整数 `power`、`modulo`、`k`、`hashValue`，其中哈希为 $hash(s,p,m) = (val(s[0]) \cdot p^0 + val(s[1]) \cdot p^1 + \dots + val(s[k-1]) \cdot p^{k-1}) \bmod m$，求 `s` 中起始下标最小的、长度为 `k` 且哈希值等于 `hashValue` 的子串。
+- **提示**：本题是 Rabin-Karp 的滚动哈希应用而非 KMP：按公式从右往左维护窗口哈希，每次 $O(1)$ 更新，总时间 $O(n)$。注意公式中低位在左，与 RK 的写法相反。
 
 - [单模式串匹配题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%8D%95%E6%A8%A1%E5%BC%8F%E4%B8%B2%E5%8C%B9%E9%85%8D%E9%A2%98%E7%9B%AE)
 
