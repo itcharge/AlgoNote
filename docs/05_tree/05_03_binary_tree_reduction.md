@@ -1,3 +1,5 @@
+上一章学了几种遍历方式，给定一棵树可以写出它的前序 / 中序 / 后序序列。这一节要反过来问：**给出一组遍历序列，能不能把原来的二叉树画回来？**答案取决于给了哪几种序列——「前序 + 中序」「中序 + 后序」可以唯一还原，「前序 + 后序」一般不行。这类题在面试里常考（0105、0106、0889），解题套路固定：**定根 → 切分左右子树 → 递归**，关键是别把下标算错。
+
 ## 1. 二叉树的还原简介
 
 > **二叉树的还原**：指通过已知的二叉树遍历序列，重建出原始的二叉树结构。
@@ -19,12 +21,14 @@
 ### 1.3 不能唯一还原的特殊情况
 
 - **前序 + 后序**：仅有前序和后序遍历序列时，无法唯一确定二叉树结构。因为缺少中序信息，无法区分左右子树的分界。例如，如果存在度为 $1$ 的节点，无法判断该节点是左子树还是右子树。
-- **特殊说明**：只有当二叉树中每个节点的度均为 $2$ 或 $0$（即满二叉树）时，前序和后序遍历序列才能唯一确定二叉树。如果存在度为 $1$ 的节点，则无法唯一还原。
+- **特殊说明**：只有当二叉树中不存在度为 $1$ 的节点（每个节点要么有 $0$ 个孩子、要么有 $2$ 个孩子）时，前序和后序遍历序列才能唯一确定二叉树；一旦存在度为 $1$ 的节点，就无法唯一还原。注意这里说的是「没有单个孩子的节点」，而不是要求所有叶子都在同一层。
+
+![只有前序和后序时，一个节点的孩子挂左还是挂右无法确定](https://qcdn.itcharge.cn/images/fig-5-02.svg)
 
 **结论**：
 
 - 已知「前序+中序」、「中序+后序」、「中序+层序」任意一组遍历序列，可以唯一还原一棵二叉树。  
-- 仅有「前序+后序」遍历序列，通常无法唯一还原二叉树，除非二叉树为满二叉树。
+- 仅有「前序+后序」遍历序列，通常无法唯一还原二叉树，除非树中不存在度为 $1$ 的节点。
 
 ## 2. 利用前序与中序遍历序列重建二叉树
 
@@ -50,6 +54,10 @@
 - 在中序序列中定位根节点，分割出左、右子树的中序区间。
 - 根据左子树节点数，切分前序序列为左、右子树区间。
 - 递归处理左右子树，直至区间为空。
+
+![前序与中序还原二叉树：前序定根，中序切分左右子树](https://qcdn.itcharge.cn/images/fig-5-01.svg)
+
+> **为什么要用哈希表记中序下标**：中序遍历里每个值只出现一次（题目保证节点值互不相同），可以先用哈希表存下「值 → 下标」，这样每层找根的位置就变成 $O(1)$，整体时间 $O(n)$（下面的代码为了简洁用线性查找，时间 $O(n^2)$ 但在本题范围下也能过）。
 
 ### 2.2 代码实现
 
@@ -178,7 +186,7 @@ class Solution:
 我们可以假定前序遍历序列的第二个元素为左子树的根节点，进而递归划分左右子树。具体步骤如下：
 
 1. 前序遍历的第一个元素 $preorder[0]$ 是当前子树的根节点。
-2. 前序遍历的第二个元素 $preorder[1]$ 是左子树的根节点。我们在后序遍历中查找该节点的位置 $postorder[k]$，该位置左侧为左子树，右侧为右子树。
+2. 前序遍历的第二个元素 $preorder[1]$ 是左子树的根节点。我们在后序遍历中查找该节点的位置 $postorder[k]$：后序是「左 → 右 → 根」，所以从 $postorder[0]$ 到 $postorder[k]$（含）都是左子树，从 $postorder[k+1]$ 到倒数第二个元素都是右子树。
 3. 由 $k$ 可确定左子树的节点数量，从而划分前序和后序序列的左右子树部分。
 4. 递归构建当前节点的左、右子树，直到子树为空。
 
@@ -211,14 +219,16 @@ class Solution:
                 k += 1
             # k 为左子树在 postorder 中的结尾索引，左子树节点数为 k+1
             # 划分左右子树的前序和后序区间
-            # 左子树：preorder[1:k+2], postorder[0:k+1]
-            # 右子树：preorder[k+2:], postorder[k+1:n-1]
+            # 左子树：preorder[1:k+2], postorder[0:k+1]，节点数 k + 1
+            # 右子树：preorder[k+2:], postorder[k+1:n-1]，节点数 n - (k + 1) - 1 = n - k - 2
             node.left = createTree(preorder[1:k+2], postorder[0:k+1], k+1)
-            node.right = createTree(preorder[k+2:], postorder[k+1:n-1], n-k-1)
+            node.right = createTree(preorder[k+2:], postorder[k+1:n-1], n-k-2)
             return node
         # 从整棵树的前序和后序序列开始递归构建
         return createTree(preorder, postorder, len(preorder))
 ```
+
+> **为什么这样构造出来的答案合法**：因为事先「假定」了前序第二个元素属于左子树（若左子树存在），按这个假定切分后，两段序列的前序 / 后序关系仍然成立，所以递归构造出的树一定符合给定的两个序列；但同样的序列也可能对应「这个元素在右子树」的另一棵树，题目只要求返回其中任意一棵。
 
 ## 5. 总结
 
@@ -244,11 +254,28 @@ class Solution:
 
 二叉树的还原是理解树结构遍历特性的重要应用，掌握「前序+中序」和「中序+后序」的还原方法，就能解决大部分二叉树构造问题。
 
-## 练习题目
+## 练一练
 
-- [0105. 从前序与中序遍历序列构造二叉树](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/construct-binary-tree-from-preorder-and-inorder-traversal.md)
-- [0106. 从中序与后序遍历序列构造二叉树](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/construct-binary-tree-from-inorder-and-postorder-traversal.md)
-- [0889. 根据前序和后序遍历构造二叉树](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/construct-binary-tree-from-preorder-and-postorder-traversal.md)
+### 0105. 从前序与中序遍历序列构造二叉树
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/construct-binary-tree-from-preorder-and-inorder-traversal.md)
+
+- **题意**：给定两个整数数组 `preorder` 和 `inorder`，其中 `preorder` 是二叉树的前序遍历，`inorder` 是同一棵树的中序遍历，请构造并返回这棵二叉树（节点值互不相同）。
+- **提示**：直接套用 2.2 的代码。若想达到 $O(n)$，先把中序的「值 → 下标」存成哈希表，递归时用区间下标 `[preL, preR)`、`[inL, inR)` 代替切片，避免每层复制数组。
+
+### 0106. 从中序与后序遍历序列构造二叉树
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/construct-binary-tree-from-inorder-and-postorder-traversal.md)
+
+- **题意**：给定两个整数数组 `inorder` 和 `postorder`，其中 `postorder` 是同一棵树的后序遍历，请构造并返回这棵二叉树。
+- **提示**：套用 3.2 的代码：后序最后一个元素是根，在中序里找到根的位置 `k`，左子树有 `k` 个节点，于是后序中 `postorder[:k]` 属于左子树、`postorder[k:n-1]` 属于右子树。同样可用哈希表优化到 $O(n)$。
+
+### 0889. 根据前序和后序遍历构造二叉树
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-postorder-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/construct-binary-tree-from-preorder-and-postorder-traversal.md)
+
+- **题意**：给定两个整数数组 `preorder` 和 `postorder`，请构造并返回满足条件的任意一棵二叉树（可能有多个答案）。
+- **提示**：套用 4.2 的代码，特别注意右子树的节点数是 `n - k - 2`（左子树 `k + 1` 个 + 根 `1` 个，剩下的才是右子树）；`n == 1` 时必须直接返回，否则访问 `preorder[1]` 会越界。
 
 - [二叉树的还原题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E8%BF%98%E5%8E%9F%E9%A2%98%E7%9B%AE)
 
