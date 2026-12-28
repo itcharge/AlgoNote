@@ -1,10 +1,12 @@
+排课表、排施工顺序、决定先装哪个依赖包、判断一堆任务到底能不能排完——这些问题的共同点是「有些事必须先做」。把任务看成顶点、先后关系看成有向边，就得到一张有向无环图（DAG）；而「给任务排出一个合法的先后顺序」就是**拓扑排序**。这一篇讲两种实现：像剥洋葱一样每次拿走入度为 $0$ 的点的 Kahn 算法，以及在 DFS 回溯时记录后序、再把结果逆过来的写法，并给出判断「到底排不排得出来」的办法。
+
 ## 1. 拓扑排序简介
 
 > **拓扑排序（Topological Sorting）**：是一种针对有向无环图（DAG）的排序方法。它将图中的所有顶点排成一个线性序列，使得对于任意一条有向边 $<u, v>$，顶点 $u$ 都排在顶点 $v$ 的前面。这个线性序列就叫做拓扑序列。
 
 需要注意的是，只有有向无环图（DAG）才可以进行拓扑排序。无向图或者有向有环图都无法进行拓扑排序。
 
-![有向无环图](https://qcdn.itcharge.cn/images/202405092308713.png)
+![有向无环图](https://qcdn.itcharge.cn/images/202405092308713.svg)
 
 以上图为例，这是一个有向无环图（DAG）。$v_1 \rightarrow v_2 \rightarrow v_3 \rightarrow v_4 \rightarrow v_5 \rightarrow v_6$ 是其中一个拓扑序列。$v_1 \rightarrow v_2 \rightarrow v_3 \rightarrow v_4 \rightarrow v_6 \rightarrow v_5$ 也是一个拓扑序列。也就是说，同一个有向无环图可能有多个不同的拓扑序列。
 
@@ -28,6 +30,12 @@
 4. 遍历 $u$ 的所有邻接节点 $v$，将 $v$ 的入度减 $1$。如果 $v$ 的入度变为 $0$，就把 $v$ 加入 $S$。
 5. 重复上述步骤，直到 $S$ 为空。如果此时还有节点未被加入 $order$，说明图中有环，无法拓扑排序。
 6. 如果所有节点都被加入 $order$，那么 $order$ 就是该图的一个拓扑序列。
+
+下面用「课程表 II」的示例 2（`numCourses = 4`，`prerequisites = [[1,0],[2,0],[3,1],[3,2]]`）把整个过程走一遍：
+
+![课程表 II 示例：Kahn 算法的执行过程](https://qcdn.itcharge.cn/images/fig-6-03.svg)
+
+注意：队列里同时有多个入度为 $0$ 的点时，先取哪一个都可以，所以同一个图可能有多个合法的拓扑序——题目如果要求返回「任意一种」，就不必纠结顺序。
 
 #### 2.1.2 Kahn 算法的实现代码
 
@@ -75,12 +83,17 @@ class Solution:
         return self.topologicalSortingKahn(graph)
 ```
 
+两个实现细节：
+
+- 代码里用 `S.pop()` 从 `deque` 右端弹出，相当于把 `S` 当**栈**用；改成 `S.popleft()` 就是当**队列**用，两种得到的拓扑序都合法。
+- 复杂度：每个顶点最多入队、出队各一次，每条边在「减入度」时被检查一次，时间 $O(n + m)$；邻接表本身占 $O(n + m)$，队列最多 $O(n)$，总空间 $O(n + m)$。
+
 ### 2.2 基于 DFS 的拓扑排序算法
 
 > **DFS 拓扑排序的核心思想**：
 >
-> 1. 对于某个顶点 $u$，用深度优先搜索遍历所有从 $u$ 出发的有向边 $<u, v>$。只有当 $u$ 的所有相邻顶点 $v$ 都已经被搜索完毕后，才将 $u$ 加入拓扑序列。这样保证 $u$ 一定排在所有 $v$ 的前面。
-> 2. 因此，我们可以在每次递归回溯到顶点 $u$ 时，把 $u$ 加入一个栈（或列表），最后将栈中的元素逆序输出，就是一种拓扑排序。
+> 1. 对于某个顶点 $u$，用深度优先搜索遍历所有从 $u$ 出发的有向边 $<u, v>$。只有当 $u$ 的所有后继顶点 $v$ 都已经被搜索完毕后，才把 $u$ 记入后序列表——此时列表里 $u$ 排在所有后继的后面。
+> 2. 最后把整个后序列表**逆序**，$u$ 就排在了所有后继 $v$ 的前面，正好满足拓扑序的定义。
 
 #### 2.2.1 DFS 拓扑排序的具体步骤
 
@@ -154,6 +167,8 @@ class Solution:
         return self.topologicalSortingDFS(graph)
 ```
 
+> **`visited` 和 `onStack` 为什么要两个集合？** 只有「正在当前递归路径上」的点再次被遇到，才说明绕成了一个环；如果遇到的只是之前某条分支早已处理完的点，那只是多条路径汇合，并不构成环。这种「未访问 / 访问中 / 已完成」的三色标记，是给有向图判环的通用写法。另外别忘了对**每个**未访问的顶点都启动一次 DFS——图不连通，只从起点搜一遍会漏掉其他部分。
+
 ## 3. 拓扑排序的应用
 
 拓扑排序可以用来解决一些依赖关系的问题，比如项目的执行顺序，课程的选修顺序等。
@@ -166,7 +181,7 @@ class Solution:
 
 #### 3.1.2 题目大意
 
-**描述**：给定一个整数 $numCourses$，代表这学期必须选修的课程数量，课程编号为 $0 \sim numCourses - 1$。再给定一个数组 $prerequisites$ 表示先修课程关系，其中 $prerequisites[i] = [ai, bi]$ 表示如果要学习课程 $ai$ 则必须要先完成课程 $bi$。
+**描述**：给定一个整数 $numCourses$，代表这学期必须选修的课程数量，课程编号为 $0 \sim numCourses - 1$。再给定一个数组 $prerequisites$ 表示先修课程关系，其中 $prerequisites[i] = [a_i, b_i]$ 表示如果要学习课程 $a_i$ 则必须要先完成课程 $b_i$。
 
 **要求**：返回学完所有课程所安排的学习顺序。如果有多个正确的顺序，只要返回其中一种即可。如果无法完成所有课程，则返回空数组。
 
@@ -177,7 +192,7 @@ class Solution:
 - $prerequisites[i].length == 2$。
 - $0 \le ai, bi < numCourses$。
 - $ai \ne bi$。
-- 所有$[ai, bi]$ 互不相同。
+- 所有 $[a_i, b_i]$ 互不相同。
 
 **示例**：
 
@@ -212,6 +227,8 @@ class Solution:
 4. 遍历课程 $u$ 指向的所有后继课程 $v$，将 $v$ 的入度减 $1$。如果 $v$ 的入度变为 $0$，则将 $v$ 加入队列 $S$。
 5. 重复步骤 $3$ 和 $4$，直到队列为空。
 6. 最后判断 $order$ 的长度是否等于课程总数。如果相等，说明可以完成所有课程，返回 $order$；否则说明存在环，无法完成所有课程，返回空数组。
+
+> **建边方向别弄反**：`prerequisites[i] = [a, b]` 表示 $b$ 是 $a$ 的先修课，所以边应该从 $b$ 指向 $a$。下面的代码写的是 `for v, u in prerequisites: graph[u].append(v)`，即先修课 $u$ 指向后修课 $v$。
 
 ##### 思路 1：代码
 
@@ -259,10 +276,41 @@ class Solution:
 - **时间复杂度**：$O(n + m)$，其中 $n$ 为课程数，$m$ 为先修课程的要求数。
 - **空间复杂度**：$O(n + m)$。
 
-## 练习题目
+## 练一练
 
-- [0207. 课程表](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/course-schedule.md)
-- [0210. 课程表 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/course-schedule-ii.md)
-- [0802. 找到最终的安全状态](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/find-eventual-safe-states.md)
+### 0207. 课程表
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/course-schedule/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/course-schedule.md)
+
+- **题意**：共 `numCourses` 门课程，`prerequisites[i] = [a, b]` 表示学 `a` 之前必须先学 `b`，判断能否学完所有课程。
+- **提示**：把先修关系建成有向图，跑一遍 Kahn 算法：如果最后输出的顶点数等于课程总数，说明无环，返回 `true`；否则有环，返回 `false`。也可以用 2.2 节的 DFS 三色判环。
+
+### 0210. 课程表 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/course-schedule-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/course-schedule-ii.md)
+
+- **题意**：在 0207 的基础上，返回任意一种合法的学习顺序；如果有环则返回空数组。
+- **提示**：本篇 3.1 的例题。注意建边方向：`[a, b]` 表示 $b \to a$。用 `len(order) == numCourses` 判断有没有环；找不到无环方案时返回 `[]`。
+
+### 0802. 找到最终的安全状态
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/find-eventual-safe-states/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/find-eventual-safe-states.md)
+
+- **题意**：有向图中，从某个节点出发无论怎么走最终都能走到出度为 $0$ 的点，就称它是安全节点，求所有安全节点。
+- **提示**：反向图 + 拓扑排序：把出度为 $0$ 的点先入队；每弹出一个安全点，就沿反向边把它的前驱的「剩余出度」减 1，减到 0 的前驱也入队。最后所有入过队的点都是安全点。
+
+### 1203. 项目管理
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/sort-items-by-groups-respecting-dependencies/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1200-1299/sort-items-by-groups-respecting-dependencies.md)
+
+- **题意**：有 $n$ 个项目，`group[i]` 表示第 $i$ 个项目所属的小组（`-1` 表示不属于任何小组），`beforeItems[i]` 是必须排在项目 $i$ 之前的项目列表；要求同一小组的项目必须相邻，且组内、组间都不能违背先后关系，返回任意一种排列，无解返回空数组。
+- **提示**：做两层拓扑排序：先把每个小组看成一个节点，根据跨组依赖建「组图」并排序；再对每个小组内部的项目单独排序。不属于任何小组的项目各自当成一个独立小组处理。
+
+### 2050. 并行课程 III
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/parallel-courses-iii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2000-2099/parallel-courses-iii.md)
+
+- **题意**：$n$ 门课，`relations[i] = [a, b]` 表示 `a` 是 `b` 的先修课，每门课耗时 `time[i]`，可以同时修任意多门不冲突的课，求修完所有课需要的最少时间。
+- **提示**：Kahn 拓扑排序的变形：每门课的最早完成时间 = **所有先修课完成时间的最大值** + 自己的耗时。拓扑序保证处理某门课时它的先修课都已算完，最后取所有课程完成时间的最大值。
 
 - [拓扑排序题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%9B%BE%E7%9A%84%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F%E9%A2%98%E7%9B%AE)
