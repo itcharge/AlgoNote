@@ -1,4 +1,4 @@
-# LeetCode 题解（已完成 1565 道）
+# LeetCode 题解（已完成 1619 道）
 
 ### 第 1 ~ 99 题
 
@@ -1386,18 +1386,72 @@
 | 标题 | 题解 | 标签 | 难度 |
 | :--- | :--- | :--- | :--- |
 | [1502. 判断能否形成等差数列](https://leetcode.cn/problems/can-make-arithmetic-progression-from-sequence/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/can-make-arithmetic-progression-from-sequence.md) | 数组、排序 | 简单 |
+| [1503. 所有蚂蚁掉下来前的最后一刻](https://leetcode.cn/problems/last-moment-before-all-ants-fall-out-of-a-plank/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/last-moment-before-all-ants-fall-out-of-a-plank.md) | 脑筋急转弯、数组、模拟 | 中等 |
 | [1507. 转变日期格式](https://leetcode.cn/problems/reformat-date/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/reformat-date.md) | 字符串 | 简单 |
+| [1508. 子数组和排序后的区间和](https://leetcode.cn/problems/range-sum-of-sorted-subarray-sums/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/range-sum-of-sorted-subarray-sums.md) | 数组、双指针、二分查找、前缀和、排序 | 中等 |
+| [1509. 三次操作后最大值与最小值的最小差](https://leetcode.cn/problems/minimum-difference-between-largest-and-smallest-value-in-three-moves/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-difference-between-largest-and-smallest-value-in-three-moves.md) | 贪心、数组、排序 | 中等 |
+| [1510. 石子游戏 IV](https://leetcode.cn/problems/stone-game-iv/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/stone-game-iv.md) | 数学、动态规划、博弈 | 困难 |
+| [1512. 好数对的数目](https://leetcode.cn/problems/number-of-good-pairs/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-good-pairs.md) | 数组、哈希表、数学、计数 | 简单 |
+| [1513. 仅含 1 的子串数](https://leetcode.cn/problems/number-of-substrings-with-only-1s/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-substrings-with-only-1s.md) | 数学、字符串 | 中等 |
+| [1514. 概率最大的路径](https://leetcode.cn/problems/path-with-maximum-probability/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/path-with-maximum-probability.md) | 图、数组、最短路、堆（优先队列） | 中等 |
+| [1515. 服务中心的最佳位置](https://leetcode.cn/problems/best-position-for-a-service-centre/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/best-position-for-a-service-centre.md) | 几何、数组、数学、随机化 | 困难 |
+| [1518. 换水问题](https://leetcode.cn/problems/water-bottles/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/water-bottles.md) | 数学、模拟 | 简单 |
+| [1519. 子树中标签相同的节点数](https://leetcode.cn/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-nodes-in-the-sub-tree-with-the-same-label.md) | 树、深度优先搜索、广度优先搜索、哈希表、计数 | 中等 |
+| [1521. 找到最接近目标值的函数值](https://leetcode.cn/problems/find-a-value-of-a-mysterious-function-closest-to-target/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/find-a-value-of-a-mysterious-function-closest-to-target.md) | 位运算、线段树、数组、二分查找 | 困难 |
 | [1523. 在区间范围内统计奇数数目](https://leetcode.cn/problems/count-odd-numbers-in-an-interval-range/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/count-odd-numbers-in-an-interval-range.md) | 数学 | 简单 |
+| [1524. 和为奇数的子数组数目](https://leetcode.cn/problems/number-of-sub-arrays-with-odd-sum/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-sub-arrays-with-odd-sum.md) | 数组、数学、动态规划、前缀和 | 中等 |
+| [1525. 字符串的好分割数目](https://leetcode.cn/problems/number-of-good-ways-to-split-a-string/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-good-ways-to-split-a-string.md) | 位运算、哈希表、字符串、动态规划 | 中等 |
+| [1526. 形成目标数组的子数组最少增加次数](https://leetcode.cn/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-number-of-increments-on-subarrays-to-form-a-target-array.md) | 栈、贪心、数组、动态规划、单调栈 | 困难 |
+| [1528. 重新排列字符串](https://leetcode.cn/problems/shuffle-string/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/shuffle-string.md) | 数组、字符串 | 简单 |
+| [1529. 最少的后缀翻转次数](https://leetcode.cn/problems/minimum-suffix-flips/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-suffix-flips.md) | 贪心、字符串 | 中等 |
+| [1530. 好叶子节点对的数量](https://leetcode.cn/problems/number-of-good-leaf-nodes-pairs/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-good-leaf-nodes-pairs.md) | 树、深度优先搜索、二叉树 | 中等 |
+| [1531. 压缩字符串 II](https://leetcode.cn/problems/string-compression-ii/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/string-compression-ii.md) | 字符串、动态规划 | 困难 |
 | [1534. 统计好三元组](https://leetcode.cn/problems/count-good-triplets/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/count-good-triplets.md) | 数组、枚举 | 简单 |
+| [1535. 找出数组游戏的赢家](https://leetcode.cn/problems/find-the-winner-of-an-array-game/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/find-the-winner-of-an-array-game.md) | 数组、模拟 | 中等 |
+| [1536. 排布二进制网格的最少交换次数](https://leetcode.cn/problems/minimum-swaps-to-arrange-a-binary-grid/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-swaps-to-arrange-a-binary-grid.md) | 贪心、数组、矩阵 | 中等 |
+| [1539. 第 k 个缺失的正整数](https://leetcode.cn/problems/kth-missing-positive-number/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/kth-missing-positive-number.md) | 数组、二分查找 | 简单 |
+| [1540. K 次操作转变字符串](https://leetcode.cn/problems/can-convert-string-in-k-moves/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/can-convert-string-in-k-moves.md) | 哈希表、字符串 | 中等 |
+| [1541. 平衡括号字符串的最少插入次数](https://leetcode.cn/problems/minimum-insertions-to-balance-a-parentheses-string/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-insertions-to-balance-a-parentheses-string.md) | 栈、贪心、字符串 | 中等 |
+| [1542. 找出最长的超赞子字符串](https://leetcode.cn/problems/find-longest-awesome-substring/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/find-longest-awesome-substring.md) | 位运算、哈希表、字符串 | 困难 |
+| [1544. 整理字符串](https://leetcode.cn/problems/make-the-string-great/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/make-the-string-great.md) | 栈、字符串 | 简单 |
+| [1545. 找出第 N 个二进制字符串中的第 K 位](https://leetcode.cn/problems/find-kth-bit-in-nth-binary-string/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/find-kth-bit-in-nth-binary-string.md) | 递归、字符串、模拟 | 中等 |
+| [1546. 和为目标值且不重叠的非空子数组的最大数目](https://leetcode.cn/problems/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target.md) | 贪心、数组、哈希表、前缀和 | 中等 |
 | [1547. 切棍子的最小成本](https://leetcode.cn/problems/minimum-cost-to-cut-a-stick/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-cost-to-cut-a-stick.md) | 数组、动态规划、排序 | 困难 |
+| [1550. 存在连续三个奇数的数组](https://leetcode.cn/problems/three-consecutive-odds/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/three-consecutive-odds.md) | 数组 | 简单 |
 | [1551. 使数组中所有元素相等的最小操作数](https://leetcode.cn/problems/minimum-operations-to-make-array-equal/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-operations-to-make-array-equal.md) | 数学 | 中等 |
+| [1552. 两球之间的磁力](https://leetcode.cn/problems/magnetic-force-between-two-balls/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/magnetic-force-between-two-balls.md) | 数组、二分查找、排序 | 中等 |
+| [1553. 吃掉 N 个橘子的最少天数](https://leetcode.cn/problems/minimum-number-of-days-to-eat-n-oranges/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-number-of-days-to-eat-n-oranges.md) | 记忆化搜索、动态规划 | 困难 |
 | [1556. 千位分隔数](https://leetcode.cn/problems/thousand-separator/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/thousand-separator.md) | 字符串 | 简单 |
+| [1557. 可以到达所有点的最少点数目](https://leetcode.cn/problems/minimum-number-of-vertices-to-reach-all-nodes/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-number-of-vertices-to-reach-all-nodes.md) | 图 | 中等 |
+| [1558. 得到目标数组的最少函数调用次数](https://leetcode.cn/problems/minimum-numbers-of-function-calls-to-make-target-array/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-numbers-of-function-calls-to-make-target-array.md) | 贪心、位运算、数组 | 中等 |
+| [1559. 二维网格图中探测环](https://leetcode.cn/problems/detect-cycles-in-2d-grid/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/detect-cycles-in-2d-grid.md) | 深度优先搜索、广度优先搜索、并查集、数组、矩阵 | 中等 |
+| [1560. 圆形赛道上经过次数最多的扇区](https://leetcode.cn/problems/most-visited-sector-in-a-circular-track/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/most-visited-sector-in-a-circular-track.md) | 数组、模拟 | 简单 |
 | [1561. 你可以获得的最大硬币数目](https://leetcode.cn/problems/maximum-number-of-coins-you-can-get/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-number-of-coins-you-can-get.md) | 贪心、数组、数学、博弈、排序 | 中等 |
+| [1566. 重复至少 K 次且长度为 M 的模式](https://leetcode.cn/problems/detect-pattern-of-length-m-repeated-k-or-more-times/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/detect-pattern-of-length-m-repeated-k-or-more-times.md) | 数组、枚举 | 简单 |
 | [1567. 乘积为正数的最长子数组长度](https://leetcode.cn/problems/maximum-length-of-subarray-with-positive-product/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-length-of-subarray-with-positive-product.md) | 贪心、数组、动态规划 | 中等 |
+| [1568. 使陆地分离的最少天数](https://leetcode.cn/problems/minimum-number-of-days-to-disconnect-island/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-number-of-days-to-disconnect-island.md) | 深度优先搜索、广度优先搜索、数组、矩阵、强连通分量 | 困难 |
+| [1569. 将子数组重新排序得到同一个二叉搜索树的方案数](https://leetcode.cn/problems/number-of-ways-to-reorder-array-to-get-same-bst/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-ways-to-reorder-array-to-get-same-bst.md) | 树、并查集、二叉搜索树、记忆化搜索、数组、数学、分治、动态规划、二叉树、组合数学 | 困难 |
+| [1572. 矩阵对角线元素的和](https://leetcode.cn/problems/matrix-diagonal-sum/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/matrix-diagonal-sum.md) | 数组、矩阵 | 简单 |
+| [1573. 分割字符串的方案数](https://leetcode.cn/problems/number-of-ways-to-split-a-string/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-ways-to-split-a-string.md) | 数学、字符串 | 中等 |
+| [1574. 删除最短的子数组使剩余数组有序](https://leetcode.cn/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/shortest-subarray-to-be-removed-to-make-array-sorted.md) | 栈、数组、双指针、二分查找、单调栈 | 中等 |
+| [1575. 统计所有可行路径](https://leetcode.cn/problems/count-all-possible-routes/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/count-all-possible-routes.md) | 记忆化搜索、数组、动态规划 | 困难 |
+| [1576. 替换所有的问号](https://leetcode.cn/problems/replace-all-s-to-avoid-consecutive-repeating-characters/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/replace-all-s-to-avoid-consecutive-repeating-characters.md) | 字符串 | 简单 |
+| [1577. 数的平方等于两数乘积的方法数](https://leetcode.cn/problems/number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers.md) | 数组、哈希表、数学、双指针 | 中等 |
+| [1578. 使绳子变成彩色的最短时间](https://leetcode.cn/problems/minimum-time-to-make-rope-colorful/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-time-to-make-rope-colorful.md) | 贪心、数组、字符串、动态规划 | 中等 |
+| [1579. 保证图可完全遍历](https://leetcode.cn/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/remove-max-number-of-edges-to-keep-graph-fully-traversable.md) | 并查集、图 | 困难 |
 | [1582. 二进制矩阵中的特殊位置](https://leetcode.cn/problems/special-positions-in-a-binary-matrix/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/special-positions-in-a-binary-matrix.md) | 数组、矩阵 | 简单 |
+| [1583. 统计不开心的朋友](https://leetcode.cn/problems/count-unhappy-friends/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/count-unhappy-friends.md) | 数组、模拟 | 中等 |
 | [1584. 连接所有点的最小费用](https://leetcode.cn/problems/min-cost-to-connect-all-points/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/min-cost-to-connect-all-points.md) | 并查集、图、数组、最小生成树 | 中等 |
+| [1588. 所有奇数长度子数组的和](https://leetcode.cn/problems/sum-of-all-odd-length-subarrays/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/sum-of-all-odd-length-subarrays.md) | 数组、数学、前缀和 | 简单 |
+| [1589. 所有排列中的最大和](https://leetcode.cn/problems/maximum-sum-obtained-of-any-permutation/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-sum-obtained-of-any-permutation.md) | 贪心、数组、前缀和、排序 | 中等 |
+| [1590. 使数组和能被 P 整除](https://leetcode.cn/problems/make-sum-divisible-by-p/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/make-sum-divisible-by-p.md) | 数组、哈希表、前缀和 | 中等 |
+| [1591. 奇怪的打印机 II](https://leetcode.cn/problems/strange-printer-ii/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/strange-printer-ii.md) | 图、拓扑排序、数组、矩阵 | 困难 |
+| [1592. 重新排列单词间的空格](https://leetcode.cn/problems/rearrange-spaces-between-words/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/rearrange-spaces-between-words.md) | 字符串 | 简单 |
 | [1593. 拆分字符串使唯一子字符串的数目最大](https://leetcode.cn/problems/split-a-string-into-the-max-number-of-unique-substrings/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/split-a-string-into-the-max-number-of-unique-substrings.md) | 哈希表、字符串、回溯 | 中等 |
+| [1594. 矩阵的最大非负积](https://leetcode.cn/problems/maximum-non-negative-product-in-a-matrix/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-non-negative-product-in-a-matrix.md) | 数组、动态规划、矩阵 | 中等 |
 | [1595. 连通两组点的最小成本](https://leetcode.cn/problems/minimum-cost-to-connect-two-groups-of-points/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-cost-to-connect-two-groups-of-points.md) | 位运算、数组、动态规划、状态压缩、矩阵 | 困难 |
+| [1598. 文件夹操作日志搜集器](https://leetcode.cn/problems/crawler-log-folder/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/crawler-log-folder.md) | 栈、数组、字符串 | 简单 |
+| [1599. 经营摩天轮的最大利润](https://leetcode.cn/problems/maximum-profit-of-operating-a-centennial-wheel/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-profit-of-operating-a-centennial-wheel.md) | 数组、模拟 | 中等 |
 
 
 ### 第 1600 ~ 1699 题
