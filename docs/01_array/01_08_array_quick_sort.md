@@ -1,3 +1,5 @@
+快速排序是面试里出现频率最高的排序算法，也是大多数语言内置 `sort` 的核心（配合一些优化）。它的思路依然分治：随便挑一个元素当「基准」，把比它小的扔到左边、比它大的扔到右边——这趟操作叫**分区**，做完之后基准就落到了它最终应该在的位置，左右两段再各自递归。本节重点是手写分区、理解「为什么先动右指针」以及它为什么会退化到 $O(n^2)$。
+
 ## 1. 快速排序算法思想
 
 > **快速排序（Quick Sort）基本思想**：
@@ -24,37 +26,39 @@
 
 @tab <1>
 
-![分区操作 1](https://qcdn.itcharge.cn/images/20230818175908.png)
+![分区操作 1](https://qcdn.itcharge.cn/images/20230818175908.svg)
 
 @tab <2>
 
-![分区操作 2](https://qcdn.itcharge.cn/images/20230818175922.png)
+![分区操作 2](https://qcdn.itcharge.cn/images/20230818175922.svg)
 
 @tab <3>
 
-![分区操作 3](https://qcdn.itcharge.cn/images/20230818175952.png)
+![分区操作 3](https://qcdn.itcharge.cn/images/20230818175952.svg)
 
 @tab <4>
 
-![分区操作 4](https://qcdn.itcharge.cn/images/20230818180001.png)
+![分区操作 4](https://qcdn.itcharge.cn/images/20230818180001.svg)
 
 @tab <5>
 
-![分区操作 5](https://qcdn.itcharge.cn/images/20230818180009.png)
+![分区操作 5](https://qcdn.itcharge.cn/images/20230818180009.svg)
 
 @tab <6>
 
-![分区操作 6](https://qcdn.itcharge.cn/images/20230818180019.png)
+![分区操作 6](https://qcdn.itcharge.cn/images/20230818180019.svg)
 
 @tab <7>
 
-![分区操作 7](https://qcdn.itcharge.cn/images/20230818180027.png)
+![分区操作 7](https://qcdn.itcharge.cn/images/20230818180027.svg)
 
 :::
 
 完成一次分区后，数组被分为三部分：左子数组、基准值、右子数组。然后递归地对左右子数组进行排序。
 
-![快速排序算法步骤](https://qcdn.itcharge.cn/images/20230818153642.png)
+> **为什么必须让右指针先走**：基准值取的是区间最左边的元素 `nums[low]`。右指针先走，最终左右指针相遇的位置一定是一个**不大于基准**的元素，此时把它与 `nums[low]` 交换，基准左边全是小数、右边全是大数，分区才成立。如果让左指针先走，相遇位置可能是一个大于基准的数，交换后基准右边反而出现小数——分区就错了。
+
+![快速排序算法步骤](https://qcdn.itcharge.cn/images/20230818153642.svg)
 
 ## 3. 快速排序代码实现
 
@@ -109,6 +113,8 @@ class Solution:
 
 ## 4. 快速排序算法分析
 
+> **为什么会退化到 $O(n^2)$**：如果基准每次都是当前区间的最大或最小值（例如对已经有序的数组固定取第一个元素），分区后就只有一边有元素，递归深度变成 $n$，总比较次数为 $n + (n-1) + \dots + 1 = O(n^2)$。代码里用 `randomPartition()` 随机选基准再换到最左侧，就是为了避免这种「每次都切偏」的情况。
+
 | 指标 | 复杂度 | 说明 |
 |------|--------|------|
 | **最佳时间复杂度** | $O(n \log n)$ | 每次都能将数组平均分成两半 |
@@ -147,10 +153,28 @@ class Solution:
 
 快速排序是许多编程语言内置排序函数的实现基础，在实际应用中非常广泛。通过合理的优化策略，可以显著提高其性能和稳定性。
 
-## 练习题目
+## 练一练
 
-- [0912. 排序数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)
-- [0169. 多数元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/majority-element.md)
+### 0912. 排序数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/sort-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)
+
+- **题意**：给你一个整数数组 `nums`，请将它按升序排列并返回。
+- **提示**：直接套用本节带随机基准的快排即可过题；数组中含有大量重复元素时，普通分区仍可能退化，可以把「等于基准」的元素单独放到中间（三路快排）。
+
+### 0075. 颜色分类
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/sort-colors/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/sort-colors.md)
+
+- **题意**：数组里只有 `0`、`1`、`2` 三种数，请原地排序，使相同数字相邻并按 0、1、2 递增，不能用内置排序函数。
+- **提示**：这正是三路快排的一趟分区：`0` 放左边、`2` 放右边、`1` 自然留在中间；一个指针扫数组，遇到 `0` 与左边界交换、遇到 `2` 与右边界交换（此时向下一个位置继续），时间 $O(n)$。
+
+### 0169. 多数元素
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/majority-element/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/majority-element.md)
+
+- **题意**：给定大小为 `n` 的数组，返回出现次数大于 `n / 2` 的元素（多数元素一定存在）。
+- **提示**：一个直接的想法是排序后返回下标 `n // 2` 的元素（时间 $O(n \log n)$）；更优的是摩尔投票法：维护候选值 `cand` 和计数器 `cnt`，遇到相同数加 1、不同数减 1，减到 0 就换候选，最终剩下的就是多数元素，时间 $O(n)$、空间 $O(1)$。
 
 - [排序算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
 
