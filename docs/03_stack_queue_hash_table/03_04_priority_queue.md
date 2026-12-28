@@ -1,3 +1,5 @@
+普通队列是「先来先服务」，但很多场景偏偏不吃这一套：医院急诊按病情轻重先看、任务调度先跑优先级高的、Dijkstra 每次要挑出当前距离最小的点……这些都需要一种**按优先级出队**的队列——优先队列。这一篇会对比三种实现方式，告诉你为什么主流做法是用二叉堆，然后手写一个大顶堆版的优先队列、再用 Python 的 `heapq` 写一个带稳定性的版本，最后用「滑动窗口最大值」看它的实战。
+
 ## 1. 优先队列简介
 
 > **优先队列（Priority Queue）**：是一种为每个元素分配优先级的特殊队列结构。每次访问或移除元素时，总是优先处理优先级最高的元素。
@@ -9,7 +11,7 @@
 
 下图展示了优先队列的结构示意：
 
-![优先队列](https://qcdn.itcharge.cn/images/202405092258900.png)
+![优先队列](https://qcdn.itcharge.cn/images/202405092258900.svg)
 
 优先队列在实际开发和算法设计中有着广泛的应用，常见场景包括：
 
@@ -40,7 +42,11 @@
 | 数组     | $O(1)$      | $O(n)$                     |
 | 链表     | $O(n)$      | $O(1)$                     |
 
-综上，二叉堆是实现优先队列的主流高效方案。接下来将详细介绍基于二叉堆的优先队列实现。
+综上，二叉堆是实现优先队列的主流高效方案。
+
+> **为什么二叉堆能把两种操作都压到 $O(\log n)$**：堆是一棵完全二叉树，树高只有 $\log n$；入队只需沿着「新节点到根」这一条路向上调整，出队只需沿着「根到叶子」这一条路向下调整，两条路长度都不超过树高。数组的短板在出队（要扫一遍找最值），链表的短板在入队（要找到插入位置），而堆的入队和出队都是对数级，而且用数组就能存下整棵树，没有指针开销。
+
+接下来将详细介绍基于二叉堆的优先队列实现。
 
 ## 3. 二叉堆实现的优先队列
 
@@ -143,7 +149,7 @@ class Heapq:
         nums[0], nums[-1] = nums[-1], nums[0]
         top = nums.pop()  # 弹出最大值
         if size > 1:
-            # 重新调整堆
+            # 重新调整堆（弹出后堆长为 size - 1，最后一个元素下标为 size - 2）
             self.heapAdjust(nums, 0, size - 2)
         return top
 
@@ -203,13 +209,13 @@ class PriorityQueue:
         return heapq.heappop(self.queue)[-1]
 ```
 
-## 5. 经典例题：滑动窗口最大值
+## 4. 经典例题：滑动窗口最大值
 
-### 5.1.1 题目链接
+### 4.1.1 题目链接
 
 - [239. 滑动窗口最大值 - 力扣（LeetCode）](https://leetcode.cn/problems/sliding-window-maximum/)
 
-### 5.1.2 题目大意
+### 4.1.2 题目大意
 
 **描述**：给定一个整数数组 $nums$，再给定一个整数 $k$，表示为大小为 $k$ 的滑动窗口从数组的最左侧移动到数组的最右侧。我们只能看到滑动窗口内的 $k$ 个数字，滑动窗口每次只能向右移动一位。
 
@@ -241,11 +247,13 @@ class PriorityQueue:
 输出：[1]
 ```
 
-### 5.1.3 解题思路
+### 4.1.3 解题思路
 
 如果采用暴力解法，需要用两重循环遍历每个滑动窗口，时间复杂度为 $O(n \times k)$，在本题数据范围下会超时。
 
 可以利用优先队列（堆）高效求解：
+
+> **为什么要「只弹出堆顶的过期元素」**：数组里的旧元素留在堆里无法直接删除，但只要它没冒到堆顶，就不会影响「当前最大值」；等到它真的到达堆顶时，再用下标判断它是否已经滑出窗口并弹出。这种「先不删、用到时再检查」的思路叫**惰性删除**，省去了在堆中间删除元素的麻烦。
 
 ##### 思路 1：优先队列
 
@@ -275,15 +283,32 @@ class Solution:
 
 ##### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(n \times \log n)$。
-- **空间复杂度**：$O(k)$。
+- **时间复杂度**：$O(n \times \log n)$。每个元素最多入堆一次、出堆一次，堆操作是 $O(\log n)$，共 $n$ 个元素。
+- **空间复杂度**：$O(k)$。堆里最多同时存在窗口内的 $k$ 个元素（过期元素会在到达堆顶时被弹出）。
 
 
-## 练习题目
+## 练一练
 
-- [0215. 数组中的第K个最大元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/kth-largest-element-in-an-array.md)
-- [0347. 前 K 个高频元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/top-k-frequent-elements.md)
-- [0451. 根据字符出现频率排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/sort-characters-by-frequency.md)
+### 0215. 数组中的第K个最大元素
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/kth-largest-element-in-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/kth-largest-element-in-an-array.md)
+
+- **题意**：给定整数数组 `nums` 和整数 `k`，返回数组中第 `k` 个最大的元素（按排序后的顺序，不是第 `k` 个不同元素）。
+- **提示**：维护一个大小为 `k` 的**小顶堆**（Python 用 `heapq` 即可）：堆中元素不足 `k` 个时直接入堆；堆满后，只有新元素比堆顶大时才弹出堆顶并压入新元素。遍历结束堆顶就是答案，时间 $O(n \log k)$、空间 $O(k)$。
+
+### 0347. 前 K 个高频元素
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/top-k-frequent-elements/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/top-k-frequent-elements.md)
+
+- **题意**：给你一个整数数组 `nums` 和一个整数 `k`，返回其中出现频率前 `k` 高的元素（顺序不限）。
+- **提示**：先用哈希表统计每个元素的频率；再把 `(频率, 元素)` 放进优先队列，用小顶堆保留频率最高的 `k` 个（或把频率取负，用基础堆按频率弹出一部分）。时间 $O(n \log k)$。
+
+### 0451. 根据字符出现频率排序
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/sort-characters-by-frequency/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/sort-characters-by-frequency.md)
+
+- **题意**：给定一个字符串 `s`，根据字符出现的频率对字符按降序排序，返回排序后的字符串；频率相同的字符，顺序可以不同。
+- **提示**：先用哈希表统计频次，再用「桶排序」把频次相同的字符放进同一个桶，从高到低拼起来，时间 $O(n)$；也可以用堆：把 `(频次, 字符)` 压入大顶堆，反复弹出并拼接。动手前先想清楚：**这里要的是按优先级排序，恰好是优先队列最擅长的场景**。
 
 - [优先队列题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97%E9%A2%98%E7%9B%AE)
 
