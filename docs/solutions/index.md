@@ -1,3 +1,12 @@
+## 题解库怎么查
+
+题解库按题号每 100 题一组存放，收录 1600+ 篇题解（含 LeetCode 主站、LCR 与面试题）。
+
+- **按题号查**：直接进入下面的区间目录，或看 [0.5 题解列表（按题号排序）](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_05_solutions_list.md)；
+- **按专题查**：[0.6 分类刷题列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md)；
+- **按面试频率查**：[0.7 面试最常考 100 题](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_07_interview_100_list.md)、[0.8 面试最常考 200 题](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_08_interview_200_list.md)；
+- 正文每篇末尾的「练一练」也直接链接到对应题解。
+
 ## 本章内容
 
 - [第 1 ~ 99 题](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/)
