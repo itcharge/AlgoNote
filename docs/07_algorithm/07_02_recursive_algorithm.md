@@ -1,3 +1,5 @@
+递归是很多算法的「底座」：树的遍历、深度优先搜索、分治、回溯，甚至动态规划的递推关系，写起来都离不开「自己调用自己」。初学者常觉得递归「绕」，其实它只有两件事——把大问题交给同结构的子问题，再等子问题把结果还回来。这一篇用阶乘和斐波那契数列讲清「递推」与「回归」，给出写递归的三步法，并指出两个最常见的坑：栈溢出和重复计算。
+
 ## 1. 递归简介
 
 > **递归（Recursion）**：是一种将复杂问题分解为与原问题结构相同的子问题，并通过重复求解这些子问题来获得最终解答的方法。在大多数编程语言中，递归通常通过函数自身的调用来实现。
@@ -48,6 +50,8 @@ fact(6)
    - $fact(5)$：通过 $fact(4)$ 的结果 $24$，计算 $fact(5) = 5 \times 24 = 120$，返回 $120$。
    - $fact(6)$：通过 $fact(5)$ 的结果 $120$，计算 $fact(6) = 6 \times 120 = 720$，最终返回 $720$。
 
+值得注意的是，$fact(n)$ 的递推公式里并没有写明什么时候停下来——这就是为什么递归必须显式地写出**终止条件**（这里 `if n == 0: return 1`），否则函数会不断调用自己，永远递推下去。
+
 整个递归过程分为两步：
 
 1. 向下递推：不断分解问题，直到满足终止条件（$n == 0$）。
@@ -55,9 +59,9 @@ fact(6)
 
 如下图所示：
 
-![递推过程](https://qcdn.itcharge.cn/images/20220407160648.png)
+![递推过程](https://qcdn.itcharge.cn/images/20220407160648.svg)
 
-![回归过程](https://qcdn.itcharge.cn/images/20220407160659.png)
+![回归过程](https://qcdn.itcharge.cn/images/20220407160659.svg)
 
 简而言之，递归包含「递推过程」和「回归过程」：
 
@@ -140,6 +144,8 @@ def recursion(大规模问题):
 
 如果递归深度不可控或递归算法难以避免栈溢出，建议将递归改写为非递归（迭代）算法，即用循环和显式栈模拟递归过程，从根本上解决栈空间受限的问题。
 
+> **以 Python 为例**：默认的递归深度约为 $1000$ 层，超过会抛出 `RecursionError: maximum recursion depth exceeded`。虽然可以用 `sys.setrecursionlimit()` 调大上限，但真正的限制来自操作系统的栈空间，调得过大可能直接导致进程崩溃，所以更稳妥的办法仍是控制递归深度或改写为迭代。
+
 ### 4.2 避免重复运算
 
 递归算法常常会遇到重复计算的问题，尤其是在分治结构中多个子问题重叠时。例如，斐波那契数列的递归定义如下：
@@ -154,9 +160,25 @@ $$
 
 如下图所示，计算 $f(5)$ 时，$f(3)$ 会被多次递归计算，$f(2)$、$f(1)$、$f(0)$ 也会被重复计算，导致效率极低。
 
-![斐波那契数列的递归过程](https://qcdn.itcharge.cn/images/20230307164107.png)
+![斐波那契数列的递归过程](https://qcdn.itcharge.cn/images/20230307164107.svg)
 
 为避免重复运算，可以引入缓存机制（如哈希表、数组或集合）记录已经计算过的子问题结果。这种做法称为「记忆化递归」或「递归 + 备忘录」，也是动态规划的核心思想之一。每次递归调用前，先检查缓存中是否已有结果，如果有则直接返回，无需再次递归，从而显著提升效率。
+
+以斐波那契数列为例，加上一个字典做缓存，写法几乎不用改动：
+
+```python
+def fib(n, memo=None):
+    if memo is None:
+        memo = {}
+    if n in memo:          # 算过了，直接取结果
+        return memo[n]
+    if n < 2:              # 终止条件
+        return n
+    memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+    return memo[n]
+```
+
+加缓存后每个子问题只计算一次，时间复杂度从指数级降到了 $O(n)$，代价是额外用了 $O(n)$ 的空间存放结果。
 
 ## 5. 递归的应用
 
@@ -265,7 +287,7 @@ class Solution:
 
 #### 5.2.3 解题思路
 
-##### 思路 1： 递归算法
+##### 思路 1：递归算法
 
 按照递归解题的「三步走」策略，整理递归解法如下：
 
@@ -303,14 +325,49 @@ class Solution:
 
 递归尤其适合链式、树形与分治类问题，如二叉树深度、DFS 等。建议先保证正确性，再视场景用缓存或迭代 / DP手段优化时间与空间开销。
 
-## 练习题目
+## 练一练
 
-- [0509. 斐波那契数](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/fibonacci-number.md)
-- [0070. 爬楼梯](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/climbing-stairs.md)
-- [0226. 翻转二叉树](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/invert-binary-tree.md)
-- [0206. 反转链表](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/reverse-linked-list.md)
-- [0092. 反转链表 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/reverse-linked-list-ii.md)
-- [0779. 第K个语法符号](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/k-th-symbol-in-grammar.md)
+### 0509. 斐波那契数
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/fibonacci-number/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/fibonacci-number.md)
+
+- **题意**：计算第 $n$ 个斐波那契数，其中 $F(0) = 0$，$F(1) = 1$，$F(n) = F(n - 1) + F(n - 2)$。
+- **提示**：按「三步法」：递推公式 $f(n) = f(n-1) + f(n-2)$，终止条件 $f(0) = 0$、$f(1) = 1$。直接递归会重复计算，加上备忘录（或改写为迭代）更高效。
+
+### 0070. 爬楼梯
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/climbing-stairs/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/climbing-stairs.md)
+
+- **题意**：每次可以爬 1 或 2 个台阶，问爬到第 `n` 阶共有多少种不同的方法。
+- **提示**：最后一步要么从第 `n-1` 阶走 1 步，要么从第 `n-2` 阶走 2 步，所以 `f(n) = f(n-1) + f(n-2)`，终止条件 `f(1) = 1`、`f(2) = 2`——和斐波那契是同一个递推式。
+
+### 0226. 翻转二叉树
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/invert-binary-tree/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/invert-binary-tree.md)
+
+- **题意**：把二叉树中每个节点的左右子树交换，返回翻转后的根节点。
+- **提示**：假设左右子树都已经翻转好了，只需交换当前节点的左右指针；空节点直接返回。这也是「先递归子问题，再合并结果」的典型例子。
+
+### 0206. 反转链表
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/reverse-linked-list/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/reverse-linked-list.md)
+
+- **题意**：把给定的单链表反转，并返回反转后的头节点。
+- **提示**：递归写法：先反转 `head.next` 之后的链表，此时 `head.next` 成了新链表的尾节点，把它的 `next` 指向 `head`，再让 `head.next` 指向空；终止条件是 `head` 为空或只剩一个节点。
+
+### 0092. 反转链表 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/reverse-linked-list-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/reverse-linked-list-ii.md)
+
+- **题意**：反转链表中从位置 `left` 到位置 `right` 的这段节点，其余部分保持原样。
+- **提示**：可以借助虚拟头节点定位到 `left` 的前一个节点，用「头插法」把区间内的节点逐个插到最前面；递归写法则是把问题转化为「反转前 `n` 个节点」的子问题。
+
+### 0779. 第 K 个语法符号
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/k-th-symbol-in-grammar/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/k-th-symbol-in-grammar.md)
+
+- **题意**：每一行都由上一行生成：把上一行的每个 `0` 替换成 `01`、每个 `1` 替换成 `10`。返回第 `n` 行的第 `k` 个字符（从 1 开始编号）。
+- **提示**：第 `n` 行的前半段就是第 `n-1` 行；若 `k` 落在后半段，则它等于第 `n-1` 行第 `k - 2^(n-2)` 个字符取反。按这个规律递归或迭代即可，无需生成整行。
 
 - [递归算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E9%80%92%E5%BD%92%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
 
