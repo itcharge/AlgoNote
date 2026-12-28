@@ -1,3 +1,5 @@
+栈像一摞盘子：你只能从最上面放盘子、拿盘子，想拿下面的得先把上面的移走。这个「后进先出」的限制看似僵硬，却正好适合处理「最近发生的、还没处理完的事」——比如括号配对、表达式求值，以及后面要学的递归和深度优先搜索。这一篇先讲栈的结构和两种实现，再看两道经典例题。
+
 ## 1. 栈简介
 
 > **栈（Stack）**：也叫做「堆栈」，一种线性表数据结构，只允许在表的一端进行插入和删除操作。
@@ -27,7 +29,7 @@
 
 下图展示了栈的结构和操作方式：
 
-![栈结构](https://qcdn.itcharge.cn/images/202405092243204.png)
+![栈结构](https://qcdn.itcharge.cn/images/202405092243204.svg)
 
 ## 2. 栈的实现方式
 
@@ -44,7 +46,7 @@
 
 #### 2.1.1 顺序栈的基本描述
 
-![栈的顺序存储](https://qcdn.itcharge.cn/images/202405092243306.png)
+![栈的顺序存储](https://qcdn.itcharge.cn/images/202405092243306.svg)
 
 我们约定 $self.top$ 指向当前栈顶元素的位置。
 
@@ -95,11 +97,11 @@ class Stack:
         return self.stack[self.top]
 ```
 
-- **时间复杂度**：入栈、出栈、查看栈顶均为 O(1)
+- **时间复杂度**：入栈、出栈、查看栈顶均为 $O(1)$。
 
 ### 2.2 链式栈（链表实现）
 
-![栈的链式存储](https://qcdn.itcharge.cn/images/202509292200369.png)
+![栈的链式存储](https://qcdn.itcharge.cn/images/202509292200369.svg)
 
 顺序栈在存储空间上存在一定局限性：当栈满或需要扩容时，往往需要移动大量元素，效率较低。为了解决这一问题，可以采用链式存储结构实现栈。在 Python 中，我们通常通过自定义链表节点 $Node$ 来实现链式栈。采用链式存储结构的栈被称为 **「链式栈」**。
 
@@ -152,7 +154,9 @@ class Stack:
         return self.top.value
 ```
 
-- **时间复杂度**：入栈、出栈、查看栈顶均为 O(1)
+- **时间复杂度**：入栈、出栈、查看栈顶均为 $O(1)$，只是改一下 `self.top` 指针。
+
+> **为什么插在链表头部？** 因为栈只在栈顶进出。如果插在链表尾部，每次入栈、出栈都要从头走到尾，$O(n)$；插在头部时，`self.top` 就是栈顶，改一个指针就完成了。
 
 ### 2.3 两种实现方式对比
 
@@ -194,7 +198,7 @@ class Stack:
 输出：True
 ```
 
-#### 3.2.3 解题思路
+#### 3.1.3 解题思路
 
 ##### 思路 1：栈
 
@@ -251,8 +255,8 @@ class Solution:
 
 ##### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(n)$。
-- **空间复杂度**：$O(1)$。
+- **时间复杂度**：$O(n)$，每个字符只处理一次。
+- **空间复杂度**：$O(n)$。最坏情况字符串全是左括号，栈里要存下约 $n/2$ 个字符。
 
 ### 3.2 经典例题：表达式求值问题
 
@@ -304,6 +308,10 @@ class Solution:
 3. 如果遇到运算符 `+`、`-`、`*`、`/`，则更新 $op$。
 4. 最后，将栈中所有数字求和，返回结果。
 
+**为什么最后只要把所有元素加起来？** 因为我们把「乘除」提前结算了：`+` 和 `-` 把数字（负数带负号）原样压栈，`*` 和 `/` 马上弹出栈顶、算好后再压回去。这样遍历结束时，栈里留下的每一项都是最终结果里的一项「加数」，直接相加就行。
+
+> **除法细节**：题目要求整数除法向零取整，比如 `-3 / 2` 应该是 `-1`。Python 的 `//` 是向下取整，`-3 // 2` 会得到 `-2`，所以代码用 `int(top / num)`。由于栈顶可能是减法产生的负数，这一点要特别注意。
+
 ##### 思路 1：代码
 
 ```python
@@ -349,14 +357,49 @@ class Solution:
 - **时间复杂度**：$O(n)$。
 - **空间复杂度**：$O(n)$。
 
-## 练习题目
+## 练一练
 
-- [0155. 最小栈](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/min-stack.md)
-- [0020. 有效的括号](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/valid-parentheses.md)
-- [0227. 基本计算器 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/basic-calculator-ii.md)
-- [0150. 逆波兰表达式求值](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/evaluate-reverse-polish-notation.md)
-- [0394. 字符串解码](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/decode-string.md)
-- [0946. 验证栈序列](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/validate-stack-sequences.md)
+### 0155. 最小栈
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/min-stack/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/min-stack.md)
+
+- **题意**：设计一个栈，支持 `push`、`pop`、`top`，还要支持在 $O(1)$ 时间内取出当前栈中的最小值。
+- **提示**：再开一个「辅助栈」，每次入栈时把「当前最小值」也存一份，出栈时两个栈一起出。
+
+### 0020. 有效的括号
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/valid-parentheses/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/valid-parentheses.md)
+
+- **题意**：判断只含 `()[]{}` 的字符串中的括号是否合法配对。
+- **提示**：就是 3.1 的例题，重点是右括号到来时「栈顶必须是对应左括号」，以及最后栈必须为空。
+
+### 0227. 基本计算器 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/basic-calculator-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/basic-calculator-ii.md)
+
+- **题意**：计算只含非负整数和 `+ - * /`、不含括号的表达式（空格分隔）。
+- **提示**：就是 3.2 的例题，注意多位数字的解析和除法的取整方向。
+
+### 0150. 逆波兰表达式求值
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/evaluate-reverse-polish-notation/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/evaluate-reverse-polish-notation.md)
+
+- **题意**：给定后缀表达式（逆波兰表达式）的 token 数组，求表达式的值。
+- **提示**：遇到数字就入栈，遇到运算符就弹出两个数（先弹出的是右操作数）计算，再把结果压回栈。
+
+### 0394. 字符串解码
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/decode-string/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/decode-string.md)
+
+- **题意**：把形如 `3[a2[c]]` 的编码字符串解码成 `accaccacc`。
+- **提示**：遇到 `[` 就把当前的「重复次数」和「前缀字符串」压栈，遇到 `]` 时弹出并展开。
+
+### 0946. 验证栈序列
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/validate-stack-sequences/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/validate-stack-sequences.md)
+
+- **题意**：给定入栈序列 `pushed` 和出栈序列 `popped`，判断 `popped` 是否可能是该栈的出栈顺序。
+- **提示**：按 `pushed` 顺序逐个入栈，每入一个就检查栈顶是否等于当前期望的 `popped[j]`，能弹出就尽量弹。
 
 - [栈基础题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%A0%88%E5%9F%BA%E7%A1%80%E9%A2%98%E7%9B%AE)
 
