@@ -96,13 +96,13 @@ def dfs(u, parent):
 
 因此定义 `dfs(node)` 返回：**以 node 为端点、向子树内部延伸的最大路径和**（也就是 node 对父节点的贡献值）。写成公式：
 
-$$贡献(node) = node.val + \max(0,\ 贡献(left),\ 贡献(right))$$
+$$\text{贡献}(node) = node.val + \max(0,\ \text{贡献}(left),\ \text{贡献}(right))$$
 
 注意这里的 $\max(0, \dots)$：如果某个子树的贡献是负数，带上它只会让路径和变小，不如在 `node` 处停住，所以负数贡献直接舍弃。
 
 在每个节点处，顺便用「左贡献 + $node.val$ + 右贡献」尝试拼出一条以 `node` 为拐点的完整路径，并更新全局最大值 `ans`：
 
-$$ans = \max(ans,\ 左贡献 + node.val + 右贡献)$$
+$$ans = \max(ans,\ \text{左贡献} + node.val + \text{右贡献})$$
 
 具体步骤如下：
 
