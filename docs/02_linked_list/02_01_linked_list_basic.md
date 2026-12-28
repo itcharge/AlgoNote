@@ -1,3 +1,5 @@
+上一节讲数组时说过：数组的元素挨着放，按一下标就能直接找到，但想插一个数到中间，得把后面所有元素都往后挪。链表换了一个思路——**把元素散落在内存各处，用指针把彼此串起来**。代价是不能按下标直接访问，好处是插入、删除时只要改几个指针。这一篇把链表的三种形态，以及增删改查五个基本操作写清楚。
+
 ## 1. 链表简介
 
 ### 1.1 链表定义
@@ -8,7 +10,7 @@
 
 以单链表为例，其结构如下图：
 
-![链表](https://qcdn.itcharge.cn/images/202405092229936.png)
+![链表](https://qcdn.itcharge.cn/images/202405092229936.svg)
 
 如上图所示，链表通过指针将一组任意的存储单元串联起来。每个数据元素及其所在的存储单元构成一个「链节点」。为了将所有节点连接成链，每个链节点除了存放数据元素本身，还需要额外存储一个指向其直接后继节点的指针，称为「后继指针 $next$」。
 
@@ -27,7 +29,7 @@
 
 - **双向链表的特点**：可以从任意节点高效地访问其前驱和后继节点，支持双向遍历，插入和删除操作更加灵活。
 
-![双向链表](https://qcdn.itcharge.cn/images/202405092230869.png)
+![双向链表](https://qcdn.itcharge.cn/images/202405092230869.svg)
 
 ### 1.3 循环链表
 
@@ -35,7 +37,7 @@
 
 - **循环链表的特点**：无论从哪个节点出发，都可以遍历到链表中的任意节点，实现了节点间的循环访问。
 
-![循环链表](https://qcdn.itcharge.cn/images/202405092230094.png)
+![循环链表](https://qcdn.itcharge.cn/images/202405092230094.svg)
 
 下面我们将以最基础的「单链表」为例，详细讲解链表的基本操作。
 
@@ -164,9 +166,11 @@ def find(self, val):
 5. 将 $node.next$ 指向 $cur.next$，即新节点的后继为原本的第 $index$ 个节点。
 6. 将 $cur.next$ 指向 $node$，完成插入操作。
 
+> **顺序不能反**：第 5、6 步是先让新节点接上原来的后继，再让前驱改指新节点。如果先执行第 6 步，`cur.next` 就丢了，后面的整条链表都找不回来。
+
 > 注意：如果 $index = 1$，即在头节点前插入，需要特殊处理（如使用虚拟头节点或单独判断）。
 
-![插入节点](https://qcdn.itcharge.cn/images/202405092232900.png)
+![插入节点](https://qcdn.itcharge.cn/images/202405092232900.svg)
 
 **「插入节点」** 的实现代码如下：
 
@@ -243,7 +247,7 @@ def change(self, index, val):
 1. 使用指针变量 $cur$ 遍历至第 $i - 1$ 个节点（即待删除节点的前驱）。
 2. 将 $cur$ 的 $next$ 指针指向第 $i$ 个节点的下一个节点，从而跳过并移除第 $i$ 个节点。
 
-![删除元素](https://qcdn.itcharge.cn/images/202405092233332.png)
+![删除元素](https://qcdn.itcharge.cn/images/202405092233332.svg)
 
 **「删除元素」** 的实现代码如下：
 
@@ -255,12 +259,12 @@ def removeInside(self, index):
     cur = self.head
 
     # 遍历链表，cur 移动到第 index - 1 个节点（即待删除节点的前驱）
-    while cur.next and count < index - 1:
+    while cur and cur.next and count < index - 1:
         count += 1
         cur = cur.next
 
-    # 如果 cur 为空，说明 index 越界，返回错误
-    if not cur:
+    # 如果 cur 为空，或者 cur 没有后继（要删的节点不存在），说明 index 越界
+    if not cur or not cur.next:
         return 'Error'
 
     # del_node 指向待删除的节点
@@ -315,14 +319,49 @@ def removeInside(self, index):
 - **实现其他数据结构**：栈、队列、哈希表等的基础
 - **算法优化**：某些算法中链表结构能提供更好的性能
 
-## 练习题目
+## 练一练
 
-- [0707. 设计链表](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/design-linked-list.md)
-- [0206. 反转链表](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/reverse-linked-list.md)
-- [0203. 移除链表元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/remove-linked-list-elements.md)
-- [0328. 奇偶链表](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/odd-even-linked-list.md)
-- [0234. 回文链表](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/palindrome-linked-list.md)
-- [0138. 随机链表的复制](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/copy-list-with-random-pointer.md)
+### 0707. 设计链表
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/design-linked-list/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/design-linked-list.md)
+
+- **题意**：设计一个链表类，支持按索引取值、在头部/尾部/指定索引插入节点、按索引删除节点等操作。
+- **提示**：本篇 2.2～2.7 的综合练习。加一个虚拟头节点 `dummy`，可以省掉「在头部操作」的单独判断。
+
+### 0206. 反转链表
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/reverse-linked-list/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/reverse-linked-list.md)
+
+- **题意**：给定单链表头节点，把整条链表反转，返回新的头节点。
+- **提示**：遍历时用 `prev` 记前一个节点，先把 `cur.next` 存起来，再让 `cur.next = prev`，三个指针一起往后挪。
+
+### 0203. 移除链表元素
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/remove-linked-list-elements/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/remove-linked-list-elements.md)
+
+- **题意**：删除链表中所有值等于 `val` 的节点，返回新的头节点。
+- **提示**：头节点本身也可能被删，用 `dummy` 虚拟头节点就能把「删头节点」和「删中间节点」统一成 `prev.next = prev.next.next`。
+
+### 0328. 奇偶链表
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/odd-even-linked-list/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/odd-even-linked-list.md)
+
+- **题意**：把链表中奇数位置的节点排在一起、偶数位置的节点排在一起，返回重排后的链表。
+- **提示**：拆成两条链表（奇链表、偶链表），各用一个尾指针往后接，最后把偶链表接到奇链表尾部。
+
+### 0234. 回文链表
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/palindrome-linked-list/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/palindrome-linked-list.md)
+
+- **题意**：判断链表节点的值是否构成回文（正着读和倒着读一样）。
+- **提示**：先求中点，反转后半段，再和前半段逐个比较；反转和找中点都会在后面几篇学到。
+
+### 0138. 随机链表的复制
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/copy-list-with-random-pointer/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/copy-list-with-random-pointer.md)
+
+- **题意**：复制一条带 `random` 指针的链表（`random` 可指向任意节点或空），返回深拷贝后的头节点。
+- **提示**：用哈希表记录「旧节点 → 新节点」的对应关系，或者先把新节点插在旧节点后面，复制完 `random` 再拆开。
 
 - [链表基础题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E9%93%BE%E8%A1%A8%E5%9F%BA%E7%A1%80%E9%A2%98%E7%9B%AE)
 
