@@ -1,3 +1,5 @@
+上一章讲的二分查找有个前提：数组得先**有序**。而现实里的数据往往是无序的——这一章就用 7 篇的篇幅回答「怎么把数组排好序」。这一篇先不写代码，只做三件事：把 10 种常见排序按复杂度分成三档、把它们在时间 / 空间 / 稳定性上的差别列成一张对照表、再给出「什么场景选什么排序」的建议。后面 01_03 ~ 01_12 每一篇都会回到这张表上来，建议先记住表里的三档划分。
+
 数组排序是计算机科学中最基本的问题之一。排序算法有很多种，每种算法都有其特点和适用场景。
 
 ## 1. 排序算法的分类
@@ -16,6 +18,11 @@
 3. 按照稳定性分类
    - **稳定排序算法**：相等元素的相对顺序在排序后保持不变，如冒泡排序、插入排序、归并排序、计数排序、桶排序、基数排序
    - **不稳定排序算法**：相等元素的相对顺序在排序后可能改变，如选择排序、快速排序、堆排序
+4. 按照是否依赖元素比较分类
+   - **比较排序**：通过两两比较元素的大小决定顺序，前面 7 种都属于这一类；基于比较的排序，平均时间复杂度不可能低于 $O(n \log n)$
+   - **非比较排序**：不比较元素大小，而是利用「计数」「分桶」「按位分配」等数值特征，理论上可以做到 $O(n)$，但只适用于整数、取值范围可控的数据
+
+![排序算法全景图：三档复杂度、稳定性与选择建议](https://qcdn.itcharge.cn/images/fig-1-03.svg)
 
 ## 2. 排序算法的评价指标
 
@@ -26,7 +33,26 @@
 3. **稳定性**：相等元素的相对顺序是否保持不变
 4. **原地性**：是否需要在原数组之外开辟额外空间
 
+> **稳定性为什么重要**：假设订单先按「下单时间」排好序，现在想按「金额」再排一次，金额相同的订单希望保持原来的时间顺序。这时只要用一次**稳定排序**，同金额的订单就会沿用上一次的相对顺序；换成不稳定排序，这个顺序可能被打乱。
+
 ## 3. 常见排序算法
+
+先把对照表放在这里（表中「本篇」列即各算法的详细讲解页）：
+
+| 算法 | 最好时间 | 最坏时间 | 平均时间 | 空间 | 稳定性 | 本篇 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 冒泡排序 | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | 稳定 | [1.3 数组冒泡排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_03_array_bubble_sort.md) |
+| 选择排序 | $O(n^2)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | 不稳定 | [1.4 数组选择排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_04_array_selection_sort.md) |
+| 插入排序 | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | 稳定 | [1.5 数组插入排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_05_array_insertion_sort.md) |
+| 希尔排序 | $O(n \log n)$ | $O(n^2)$ | 依增量序列而定 | $O(1)$ | 不稳定 | [1.6 数组希尔排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_06_array_shell_sort.md) |
+| 归并排序 | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | $O(n)$ | 稳定 | [1.7 数组归并排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_07_array_merge_sort.md) |
+| 快速排序 | $O(n \log n)$ | $O(n^2)$ | $O(n \log n)$ | $O(\log n)$ | 不稳定 | [1.8 数组快速排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_08_array_quick_sort.md) |
+| 堆排序 | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | $O(1)$ | 不稳定 | [1.9 数组堆排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_09_array_heap_sort.md) |
+| 计数排序 | $O(n + k)$ | $O(n + k)$ | $O(n + k)$ | $O(k)$ | 稳定 | [1.10 数组计数排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_10_array_counting_sort.md) |
+| 桶排序 | $O(n + k)$ | $O(n^2)$ | $O(n + k)$ | $O(n + k)$ | 稳定 | [1.11 数组桶排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_11_array_bucket_sort.md) |
+| 基数排序 | $O(n \times k)$ | $O(n \times k)$ | $O(n \times k)$ | $O(n + k)$ | 稳定 | [1.12 数组基数排序](https://github.com/ITCharge/AlgoNote/tree/main/docs/01_array/01_12_array_radix_sort.md) |
+
+> 表中 $n$ 为元素个数，$k$ 在计数 / 桶排序里是数值范围或桶的个数、在基数排序里是最大数的位数。快速排序的空间复杂度来自递归栈：平均 $O(\log n)$，最坏 $O(n)$。
 
 常见的排序算法包括：
 
@@ -64,7 +90,41 @@
    - **实时系统**：优先考虑时间复杂度稳定的算法
    - **内存受限环境**：选择空间复杂度低的算法
 
-## 5. 总结
+## 5. 这一章怎么读
+
+7 篇正文 + 3 篇进阶选读不必平均用力，建议按下面的顺序推进：
+
+1. **先写对三个简单排序**（1.3 冒泡、1.4 选择、1.5 插入）：重点不是背代码，而是能手推每一趟的数组状态，理解「已排序区间 / 未排序区间」的观点。
+2. **再吃透三个 $O(n \log n)$ 排序**（1.7 归并、1.8 快速、1.9 堆排序）：它们都是面试高频，必须能**不看题解手写**；其中归并和快排是分治思想的样板，堆排序是后面「优先队列 / 堆」的基础。
+3. **最后看三个非比较排序**（1.10 计数、1.11 桶、1.12 基数）：理解它们的适用条件即可，遇到「数据范围小、元素是整数」的题目时可以当工具用。
+4. **刷题顺序**：先用 [0912. 排序数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md) 验证自己写的排序能不能过，再去做归并的应用（逆序对）、快排的应用（第 K 大）、堆的应用（前 K 个）。
+
+## 6. 总结
 
 排序算法的核心目标是将数据按指定顺序排列。常见排序算法各有优缺点，选择时需结合数据规模、数据特性和实际需求。一般来说，小规模数据可用插入、冒泡等简单算法；大规模或高性能场景优先考虑快速排序、归并排序等高效算法。如果有稳定性或空间限制等特殊要求，应优先选择满足条件的算法。理解各种排序的原理和适用场景，有助于在实际开发中做出最优选择。
+
+## 练一练
+
+### 0912. 排序数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/sort-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)
+
+- **题意**：给你一个整数数组 `nums`，请将它按升序排列并返回。
+- **提示**：这是检验排序实现的通用题，冒泡、选择、插入都会超时；请用归并、快速（随机基准）或堆排序，时间复杂度 $O(n \log n)$。
+
+### 0088. 合并两个有序数组
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/merge-sorted-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/merge-sorted-array.md)
+
+- **题意**：两个按非递减顺序排列的数组 `nums1` 和 `nums2`（`nums1` 后部预留了空间），把 `nums2` 合并进 `nums1`，使合并后仍有序。
+- **提示**：这就是归并排序「合并两个有序数组」这一步的实战。正向合并需要额外数组，从两个数组的末尾往前比较、把较大者放进 `nums1` 尾部，可以做到原地 $O(1)$ 空间。
+
+### 0215. 数组中的第K个最大元素
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/kth-largest-element-in-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/kth-largest-element-in-an-array.md)
+
+- **题意**：给定整数数组 `nums` 和整数 `k`，返回数组中第 `k` 个最大的元素（按排序后的顺序，不是第 `k` 个不同元素）。
+- **提示**：两种主流做法：① 维护一个大小为 `k` 的小顶堆，遍历完堆顶就是答案，时间 $O(n \log k)$；② 用快速排序的划分操作，若基准最终落在下标 `n - k` 就直接返回，否则只递归一侧，平均 $O(n)$。
+
+- [排序算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
 
