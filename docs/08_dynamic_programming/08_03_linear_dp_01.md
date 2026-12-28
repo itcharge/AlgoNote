@@ -1,8 +1,10 @@
+动态规划（DP）是刷题中最高频、也最让人头疼的一类题。它的核心思路是：把大问题按顺序拆成若干步，每一步只关心「到这一步为止的最优值是多少」，并把它记在一张表里，后面的步骤直接查表，不再重复计算。当这张表的阶段能按 0、1、2……这样线性地往后排时，就叫**线性 DP**。这一篇先讲清单串线性 DP 的状态定义（三种常见的下标口径），再用最长递增子序列、最大子数组和、最长斐波那契子序列三道题，带你走完「阶段划分 → 定义状态 → 状态转移 → 初始条件 → 最终结果」这套标准流程。
+
 ## 1. 线性动态规划简介
 
 > **线性动态规划（线性 DP）**：指的是将问题的阶段按线性顺序划分，并基于此进行状态转移的动态规划方法。如下图所示：
 
-![线性 DP](https://qcdn.itcharge.cn/images/20240514110630.png)
+![线性 DP](https://qcdn.itcharge.cn/images/20240514110630.svg)
 
 即使状态有多个维度，只要每个维度的阶段划分都是线性的，也属于线性 DP。例如，背包问题、区间 DP、数位 DP 等都属于线性 DP 的范畴。
 
@@ -91,7 +93,7 @@
 
 ###### 5. 最终结果
 
-最终答案为 $dp$ 数组中的最大值，即 $\max(dp)$，表示整个数组的最长递增子序列长度。
+最终答案为 $dp$ 数组中的最大值，即 $\max(dp)$，表示整个数组的最长递增子序列长度。注意最长子序列不一定以最后一个元素结尾，所以不能直接返回 $dp[n - 1]$。
 
 ##### 思路 1：动态规划代码
 
@@ -114,17 +116,23 @@ class Solution:
 - **时间复杂度**：$O(n^2)$。外层和内层循环各遍历一次数组，整体为 $O(n^2)$，最后取最大值为 $O(n)$，因此总时间复杂度为 $O(n^2)$。
 - **空间复杂度**：$O(n)$。仅需一个长度为 $n$ 的一维数组存储状态，故空间复杂度为 $O(n)$。
 
+下面用示例 1 把 $dp$ 数组算一遍：
+
+![最长递增子序列的示例：dp 数组的每一项是怎么来的](https://qcdn.itcharge.cn/images/fig-8-01.svg)
+
 ##### 思路 2：进阶的线性 DP + 二分查找
 
 ###### 1. 算法思想
 
-使用 **数组作为可实时更新内部的单调栈**，结合 **贪心法** 和 **二分查找** 来优化时间复杂度。
+维护一个数组 `tails`，它本身严格递增，再结合**贪心**与**二分查找**把时间复杂度降到 $O(n \log n)$。
 
 核心思想：
 - $tails[k]$ 表示长度为 $k+1$ 的 LIS 的最小末尾元素（无闲置索引，动态扩展）
 - 对于每个元素 $x$，使用二分查找在 $tails$ 中找到第一个 $\ge x$ 的位置
 - 如果 $x$ 比所有元素都大，则追加到 $tails$ 末尾，形成新的 LIS 长度
 - 否则，用较小的 $x$ 更新 $tails[k]$，优化同长度 LIS 的末尾元素（变得更小）
+
+为什么可以这样贪心？我们只关心一件事：**长度相同的递增子序列，末尾元素能有多小**。末尾越小，后面越容易接上更大的数。所以对每个长度 $k$，只保留「末尾最小的那一个」，这就是 `tails[k]` 的含义。容易验证 `tails` 是严格递增的（更长的子序列末尾一定更大），于是每次都能用二分查找定位，不用从头扫。
 
 ###### 2. 算法步骤
 
@@ -142,10 +150,7 @@ import bisect
 
 class Solution:
     def lengthOfLIS(self, nums: List[int]) -> int:
-        if len(nums) == 1:
-            return 1
-        
-        # tails[k] 表示长度为 k+1 的 LIS 的最小末尾元素（无闲置索引，动态扩展）
+        # tails[k] 表示长度为 k+1 的递增子序列的最小末尾元素（长度动态扩展）
         tails = list()
         for x in nums:
             # 二分查找：在tails中找首个≥x的位置
@@ -238,6 +243,8 @@ nums[i], & dp[i - 1] < 0 \\
 dp[i-1] + nums[i], & dp[i-1] \ge 0
 \end{cases}
 $$
+
+这个分段写法也可以合并成一行：$dp[i] = \max(nums[i],\ dp[i - 1] + nums[i])$——要么从当前元素重新开始，要么把当前元素接在前面的最优子数组后面，两者取大。注意和 LIS 对比：LIS 的 $dp[i]$ 存的是「长度」，这里的 $dp[i]$ 存的是「和」，状态含义不同，但「以 $i$ 结尾」的思路是一样的。
 
 ###### 4. 初始条件
 
@@ -344,7 +351,7 @@ class Solution:
 
 #### 3.3.3 解题思路
 
-##### 思路 1： 暴力枚举（超时）
+##### 思路 1：暴力枚举（超时）
 
 假设 $arr[i]$、$arr[j]$、$arr[k]$ 是数组 $arr$ 中的三个元素，且满足 $arr[i] + arr[j] = arr[k]$，那么 $arr[i]$、$arr[j]$、$arr[k]$ 就组成了一个斐波那契式子序列。
 
@@ -386,6 +393,8 @@ class Solution:
 
 - **时间复杂度**：$O(n^3)$，其中 $n$ 为数组 $arr$ 的元素个数。
 - **空间复杂度**：$O(1)$。
+
+为什么说它会超时？外层两重循环枚举开头两项是 $O(n^2)$，内层还要线性往后找下一项，又乘一个 $O(n)$。$n = 1000$ 时大约是 $10^9$ 次操作，Python 肯定跑不完。
 
 ##### 思路 2：哈希表
 
@@ -450,6 +459,8 @@ class Solution:
 遍历所有 $dp[i][j]$，取最大值 $ans$ 作为答案。由于题目要求子序列长度至少为 $3$，如果 $ans \ge 3$，返回 $ans$，否则返回 $0$。
 
 > **补充说明**：状态转移时应结合哈希表优化，快速判断 $arr[i] + arr[j]$ 是否存在于数组中，以提升效率。
+>
+> **为什么两层循环的顺序就能保证算对？** 因为转移是往「更靠后的下标」走的：`dp[j][k]` 里 $k > j$，等外层循环推进到 $i = j$ 时，所有从更小下标转移过来的长度都已经算好了。
 
 ##### 思路 3：代码
 
@@ -488,15 +499,44 @@ class Solution:
 ##### 思路 3：复杂度分析
 
 - **时间复杂度**：$O(n^2)$，其中 $n$ 为数组 $arr$ 的元素个数。
-- **空间复杂度**：$O(n)$。
+- **空间复杂度**：$O(n^2)$，因为 `dp` 是一个 $n \times n$ 的二维数组（哈希表另占 $O(n)$）。
 
-## 练习题目
+## 练一练
 
-- [0300. 最长递增子序列](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/longest-increasing-subsequence.md)
-- [0053. 最大子数组和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/maximum-subarray.md)
-- [0198. 打家劫舍](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/house-robber.md)
-- [0213. 打家劫舍 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/house-robber-ii.md)
-- [0873. 最长的斐波那契子序列的长度](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/length-of-longest-fibonacci-subsequence.md)
+### 0300. 最长递增子序列
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/longest-increasing-subsequence/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/longest-increasing-subsequence.md)
+
+- **题意**：给定整数数组 `nums`，找出其中最长严格递增子序列的长度（子序列不要求连续）。
+- **提示**：本篇 3.1 的例题。`dp[i]` 表示以 `nums[i]` 结尾的 LIS 长度，枚举 $j < i$ 且 `nums[j] < nums[i]`，用 `dp[j] + 1` 更新 `dp[i]`，答案为 `max(dp)`。时间 $O(n^2)$、空间 $O(n)$；进阶可写 `tails + 二分` 做到 $O(n \log n)$。
+
+### 0053. 最大子数组和
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/maximum-subarray/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/maximum-subarray.md)
+
+- **题意**：给定整数数组，找出和最大的连续子数组（至少含一个元素），返回这个最大和。
+- **提示**：本篇 3.2 的例题。`dp[i]` 表示以 `nums[i]` 结尾的最大子数组和：若 `dp[i - 1] < 0` 就从 `nums[i]` 重新开始，否则接上 `dp[i - 1] + nums[i]`；答案取全部 `dp[i]` 的最大值。用一个滚动变量即可把空间压到 $O(1)$。
+
+### 0198. 打家劫舍
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/house-robber/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/house-robber.md)
+
+- **题意**：一排房屋，第 $i$ 间有 `nums[i]` 元现金，相邻两间不能同时偷，求能偷到的最大金额。
+- **提示**：`dp[i]` 表示只考虑前 $i$ 间房时能偷到的最大金额：不偷第 $i$ 间是 `dp[i - 1]`，偷第 $i$ 间则是 `dp[i - 2] + nums[i]`，两者取大。初始化 `dp[0] = 0`、`dp[1] = nums[0]`；同样可用两个滚动变量优化空间。
+
+### 0213. 打家劫舍 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/house-robber-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/house-robber-ii.md)
+
+- **题意**：房屋围成一圈（第一间和最后一间也相邻），相邻房屋不能同时偷，求最大金额。
+- **提示**：首尾不能同时偷，于是分两种情况：偷第一间 → 最后一间不能偷，对 `nums[0..n-2]` 做 0198；不偷第一间 → 对 `nums[1..n-1]` 做 0198。两种情况取最大值即可。注意 $n = 1$ 时直接返回 `nums[0]`。
+
+### 0873. 最长的斐波那契子序列的长度
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/length-of-longest-fibonacci-subsequence.md)
+
+- **题意**：给定严格递增的正整数数组 `arr`，求最长的斐波那契式子序列的长度（长度至少为 3，不存在返回 0）。
+- **提示**：本篇 3.3 的例题。只记录一个结尾位置不够，需要同时记录最后两项：`dp[i][j]` 表示以 `arr[i]`、`arr[j]` 结尾的斐波那契子序列最大长度，初始为 2；如果 `arr[i] + arr[j]` 也在数组中（用哈希表 $O(1)$ 定位下标 $k$），就更新 `dp[j][k] = max(dp[j][k], dp[i][j] + 1)`。时间 $O(n^2)$，空间 $O(n^2)$。
 
 - [单串线性 DP 问题题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%8D%95%E4%B8%B2%E7%BA%BF%E6%80%A7-dp-%E9%97%AE%E9%A2%98)
 
