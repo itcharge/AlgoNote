@@ -1,3 +1,5 @@
+很多数组题，暴力解法都是两重循环——把所有组合试一遍，复杂度 $O(n^2)$。双指针是一类把循环「压缩」成一次遍历的技巧：让两个指针分工合作，已经走过的部分不必回头，总步数不超过 $2n$，复杂度就降到了 $O(n)$。这一篇按三种经典配合方式来讲：对撞指针、快慢指针、分离双指针。
+
 ## 1. 双指针简介
 
 > **双指针（Two Pointers）**：在遍历序列时，同时用两个指针协同访问元素，以高效解决问题。常见类型有三种：同序列相向移动的「对撞指针」、同序列同向移动的「快慢指针」、以及分别指向不同序列的「分离双指针」。
@@ -8,7 +10,7 @@
 
 > **对撞指针**：即用两个指针 $left$ 和 $right$，分别指向序列的首尾，$left$ 向右、$right$ 向左移动，直到两指针相遇（$left == right$）或满足特定条件。
 
-![对撞指针](https://qcdn.itcharge.cn/images/202405092155032.png)
+![对撞指针](https://qcdn.itcharge.cn/images/202405092155032.svg)
 
 ### 2.1 对撞指针求解步骤
 
@@ -127,6 +129,13 @@ class Solution:
 3. 直到 $left$ 和 $right$ 移动到相同位置停止检测。
 4. 如果最终仍没找到，则返回 $[-1, -1]$。
 
+**为什么可以这样移动？** 关键在数组是升序的：
+
+- 如果 $numbers[left] + numbers[right] > target$，说明当前的和太大了。$numbers[left]$ 已经是区间里最小的数，连它加上 $numbers[right]$ 都超出目标，那么 $numbers[right]$ 和区间里任何其他数相加只会更大。所以 $numbers[right]$ 不可能出现在答案里，可以放心让 $right$ 左移。
+- 如果 $numbers[left] + numbers[right] < target$，同理，$numbers[left]$ 和区间里任何数相加都不够大，让它留在区间里没有意义，让 $left$ 右移。
+
+每一步都排除了一个确定不可能的元素，所以两个指针相向而行，最多一共走 $n$ 步就结束。
+
 ##### 思路 2：代码
 
 ```python
@@ -147,14 +156,14 @@ class Solution:
 
 ##### 思路 2：复杂度分析
 
-- **时间复杂度**：$O(n)$。
+- **时间复杂度**：$O(n)$。$left$ 只向右、$right$ 只向左，两者移动的总步数不超过 $n$。
 - **空间复杂度**：$O(1)$。只用到了常数空间存放若干变量。
 
 ## 3. 快慢指针
 
 > **快慢指针**：指两个指针从同一侧出发，步长不同，快指针（fast）移动更快，慢指针（slow）移动较慢。它们以不同速度遍历序列，直到快指针到达末尾、两指针相遇或满足特定条件时停止。
 
-![快慢指针](https://qcdn.itcharge.cn/images/202405092156465.png)
+![快慢指针](https://qcdn.itcharge.cn/images/202405092156465.svg)
 
 ### 3.1 快慢指针求解步骤
 
@@ -231,6 +240,8 @@ return 最终结果
 3. 每轮 $fast$ 右移一位，直到遍历结束。
 4. 最终返回 $slow + 1$，即去重后数组长度。
 
+可以这样理解两个指针的分工：$slow$ 像「整理好的新数组的队尾」，它左边（含自己）始终是已经去重好的部分；$fast$ 在前面探路，遇到一个和队尾不一样的新值，就把它搬到 $slow$ 后面。因为 $fast$ 永远不落后于 $slow$，搬动的元素都是已经看过的，不会覆盖还没遍历的内容，所以可以放心原地修改。
+
 ##### 思路 1：代码
 
 ```python
@@ -259,14 +270,14 @@ class Solution:
 
 ##### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(n)$。
-- **空间复杂度**：$O(1)$。
+- **时间复杂度**：$O(n)$。$fast$ 从头到尾遍历一次，$slow$ 最多也走 $n$ 步。
+- **空间复杂度**：$O(1)$。只用了两个指针变量，直接复用原数组。
 
 ## 4. 分离双指针
 
 > **分离双指针**：指的是分别在两个不同数组上各设置一个指针，两个指针独立地在各自数组中移动，以协同完成特定任务。
 
-![分离双指针](https://qcdn.itcharge.cn/images/202405092157828.png)
+![分离双指针](https://qcdn.itcharge.cn/images/202405092157828.svg)
 
 ### 4.1 分离双指针求解步骤
 
@@ -329,7 +340,6 @@ while left_1 < len(nums1) and left_2 < len(nums2):
 ```python
 输入：nums1 = [1,2,2,1], nums2 = [2,2]
 输出：[2]
-示例 2：
 ```
 
 - 示例 2：
@@ -343,6 +353,8 @@ while left_1 < len(nums1) and left_2 < len(nums2):
 #### 4.4.3 解题思路
 
 ##### 思路 1：分离双指针
+
+**为什么排序后两个指针一起走就能求交集？** 排序后每个数组都从小到大排列。比较当前两个指针指向的数：如果 $nums1[left\_1] < nums2[left\_2]$，那么 $nums1[left\_1]$ 比 $nums2$ 剩下所有数都小，不可能出现在交集中，直接跳过它；反之就跳过 $nums2[left\_2]$；只有两数相等时才是一个公共元素。这样每个数只看一次。
 
 1. 先对 $nums1$ 和 $nums2$ 排序。
 2. 用两个指针 $left\_1$、$left\_2$ 分别从两个数组头部开始遍历。
@@ -381,7 +393,7 @@ class Solution:
 ##### 思路 1：复杂度分析
 
 - **时间复杂度**：$O(m \log m + n \log n)$，其中 $m$ 和 $n$ 分别为两个数组的长度。排序用时 $O(m \log m + n \log n)$，双指针遍历用时 $O(m + n)$，因此总的时间复杂度为 $O(m \log m + n \log n)$。
-- **空间复杂度**：$O(\min(m, n))$。
+- **空间复杂度**：$O(\min(m, n))$。结果数组最多存放较短数组的全部元素。
 
 ## 5. 双指针总结
 
@@ -393,14 +405,49 @@ class Solution:
 
 双指针算法能够显著降低时间复杂度，通常可将暴力解法的 $O(n^2)$ 优化为 $O(n)$。其核心在于利用数据的有序性或问题的单调性，通过灵活移动指针，快速排除不符合条件的情况，从而减少无效计算。熟练掌握双指针技巧，可以高效解决大量数组和链表相关的问题。
 
-## 练习题目
+## 练一练
 
-- [0344. 反转字符串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/reverse-string.md)
-- [0345. 反转字符串中的元音字母](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/reverse-vowels-of-a-string.md)
-- [0015. 三数之和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/3sum.md)
-- [0027. 移除元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/remove-element.md)
-- [0080. 删除有序数组中的重复项 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/remove-duplicates-from-sorted-array-ii.md)
-- [0925. 长按键入](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/long-pressed-name.md)
+### 0344. 反转字符串
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/reverse-string/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/reverse-string.md)
+
+- **题意**：给定字符数组 `s`，原地反转它，不返回新数组。
+- **提示**：对撞指针的入门题：`left`、`right` 分别指向首尾，交换后向中间靠拢。
+
+### 0345. 反转字符串中的元音字母
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/reverse-vowels-of-a-string/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/reverse-vowels-of-a-string.md)
+
+- **题意**：只反转字符串中的元音字母（`a、e、i、o、u`），辅音保持原位。
+- **提示**：左右指针向中间走，遇到非元音就跳过，两边都是元音时交换。
+
+### 0015. 三数之和
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/3sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/3sum.md)
+
+- **题意**：找出数组中所有和为 `0` 且不重复的三元组。
+- **提示**：先排序，固定第一个数，另外两个数用对撞指针找；别忘了跳过重复元素。
+
+### 0027. 移除元素
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/remove-element/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/remove-element.md)
+
+- **题意**：原地移除数组中所有等于 `val` 的元素，返回移除后的新长度。
+- **提示**：快慢指针：`fast` 负责检查每个元素，不等于 `val` 就写到 `slow` 的位置。
+
+### 0080. 删除有序数组中的重复项 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/remove-duplicates-from-sorted-array-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/remove-duplicates-from-sorted-array-ii.md)
+
+- **题意**：原地删除有序数组中重复出现超过 2 次的元素，每个元素最多保留 2 个，返回新长度。
+- **提示**：在 3.4 的去重思路上改条件：新元素只要和 `slow - 2` 位置的元素不同，就可以保留。
+
+### 0925. 长按键入
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/long-pressed-name/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/long-pressed-name.md)
+
+- **题意**：朋友想输入 `name`，但有的键可能被长按（同一个字母重复出现），判断实际输入 `typed` 是否可能由 `name` 长按得到。
+- **提示**：两个指针分别扫 `name` 和 `typed`，字符相同就一起前进；否则检查 `typed` 当前位置是否与前一个字符相同（说明是长按多出来的）。
 
 - [双指针题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%8F%8C%E6%8C%87%E9%92%88%E9%A2%98%E7%9B%AE)
 
