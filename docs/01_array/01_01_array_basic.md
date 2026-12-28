@@ -1,3 +1,5 @@
+数组是学算法的第一块积木。它看着简单，但后面要学的二分查找、双指针、滑动窗口，全都依赖它的一个特点：**按下标就能直接找到**。这一篇把数组的基础讲清楚：数组长什么样、下标怎么用、找地址为什么这么快，以及增删改查四种操作各自快不快。
+
 ## 1. 数组简介
 
 ### 1.1 数组定义
@@ -8,11 +10,13 @@
 
 以整数数组为例，其存储方式如下图所示：
 
-![数组](https://qcdn.itcharge.cn/images/202405091955166.png)
+![数组：一段连续的内存空间，元素一个挨着一个](https://qcdn.itcharge.cn/images/202405091955166.svg)
 
 如上图，假设数组包含 $n$ 个元素，每个元素都有唯一的下标索引，范围从 $0$ 到 $n - 1$。每个下标对应一个数据元素。
 
 可以看出，数组在计算机中本质上是一段连续的内存区域。每个元素都占用相同大小的存储单元，这些单元都有自己的内存地址，并且在物理内存中是依次排列的。
+
+> **新手提醒**：长度为 $n$ 的数组，最后一个下标是 $n - 1$，不是 $n$。访问 `nums[n]` 就已经越界，程序会报错。
 
 我们可以从两个角度理解数组的定义：
 
@@ -31,13 +35,23 @@
 
 寻址公式为：**下标 $i$ 的元素地址 = 首地址 + $i$ × 单个元素占用的字节数**
 
+![按下标就能算出地址：下标 i 表示从首地址往右偏移了几个格子](https://qcdn.itcharge.cn/images/fig-1-01.svg)
+
+举个例子：假如数组首地址是 1000，每个整数占 4 字节，那么：
+
+- `nums[0]` 在 1000；
+- `nums[1]` 在 1004；
+- `nums[3]` 在 1000 + 3 × 4 = 1012。
+
+计算机不用从头一个个数，只要做一次乘法和一次加法就能定位到目标元素。所以**按下标读取一个元素，花的时间是固定的**，和数组有多长没有关系，时间复杂度记为 $O(1)$。
+
 ### 1.3 多维数组
 
 前面介绍的是只有一个维度的数组，称为一维数组，其每个数据元素都通过单一的下标进行访问。但在实际应用中，许多数据具有二维或多维结构，一维数组已无法满足需求，因此引入了多维数组的概念。
 
 以二维数组为例，其结构如下图所示：
 
-![二维数组](https://qcdn.itcharge.cn/images/202405091957859.png)
+![二维数组：可以理解为「数组的数组」，按行和列排列](https://qcdn.itcharge.cn/images/202405091957859.svg)
 
 二维数组由 $m$ 行 $n$ 列的数据元素组成，本质上可以理解为「数组的数组」，即每个元素本身也是一个数组。第一维表示行，第二维表示列。在内存中，二维数组通常采用行优先或列优先的存储方式。
 
@@ -68,9 +82,15 @@ arr[2] = new int[]{6, 7, 8, 9};
 arr = ['python', 'java', ['asp', 'php'], 'c']
 ```
 
+> **本书约定**：后面章节说的「数组」，在 Python 代码里大多直接用列表 `list` 表示，代码统一按 Python 3.9+ 编写。
+
 ## 2. 数组的基本操作
 
 数组的基本操作主要包括增、删、改、查四类，下面我们分别介绍数组在这四种操作下的实现方式。
+
+![数组的四种基本操作：按下标读、改很快，动位置的插、删较慢](https://qcdn.itcharge.cn/images/fig-1-02.svg)
+
+一句话先记住结论：**数组强在「按下标一步定位」，弱在「在中间腾位置」**。
 
 ### 2.1 访问元素
 
@@ -79,7 +99,6 @@ arr = ['python', 'java', ['asp', 'php'], 'c']
 > 1. 首先检查下标 $index$ 是否在合法范围内，即 $0 \le index \le len(nums) - 1$，超出该范围属于非法访问。
 > 2. 如果下标合法，则可直接通过下标获取对应元素的值。
 > 3. 如果下标不合法，则抛出异常或返回特殊值。
-
 
 ```python
 # 从数组 nums 中读取下标为 i 的数据元素值
@@ -130,7 +149,7 @@ print(find_element(arr, 9))  # 输出: -1 (未找到)
 > 3. 将 $index$ 及其后的元素整体向后移动一位。
 > 4. 在 $index$ 位置插入 $val$。
 
-![插入元素](https://qcdn.itcharge.cn/images/20210916224032.png)
+![插入元素：下标 2 及其后的元素整体右移一格，4 落进下标 2，长度 +1](https://qcdn.itcharge.cn/images/20210916224032.svg)
 
 ```python
 def insert_element(nums: list[int], index: int, val: int):
@@ -158,14 +177,14 @@ print(f"插入后数组: {arr}")   # 输出: [0, 5, 4, 2, 3, 7, 1, 6]
 
 「在数组中间位置插入元素」的操作中，由于移动元素的操作次数跟元素个数有关，因此，「在数组中间位置插入元素」的最坏和平均时间复杂度都是 $O(n)$。
 
+> **为什么代码要从后往前挪**：如果从下标 2 开始往后挪，`nums[3]` 会先被 `nums[2]` 覆盖掉，原来的 3 就丢了。从最后一个元素往前挪，每个位置都先腾空，才不会覆盖还没搬走的数据。
+
 ### 2.4 改变元素
 
 > **将数组中第 $index$ 个元素值改为 $val$**：
 >
 > 1. 检查 $index$ 是否在 $0 \le index \le len(nums) - 1$ 范围内。
 > 2. 将第 $index$ 个元素值赋值为 $val$。
-
-![改变元素](https://qcdn.itcharge.cn/images/20210916224722.png)
 
 ```python
 def change_element(nums: list[int], index: int, val: int):
@@ -193,7 +212,7 @@ print(f"修改后数组: {arr}")   # 输出: [0, 5, 4, 3, 7, 1, 6]
 > 2. 将 $index + 1$ 位置及其后的元素整体向前移动一位。
 > 3. 删除最后一个元素（或更新数组长度）。
 
-![删除元素](https://qcdn.itcharge.cn/images/20210916234013.png)
+![删除元素：下标 3～6 的元素依次左移一格，末尾那格作废，长度 -1](https://qcdn.itcharge.cn/images/20210916234013.svg)
 
 ```python
 def delete_element(nums: list[int], index: int):
@@ -223,14 +242,59 @@ print(f"删除后数组: {arr}")   # 输出: [0, 5, 3, 7, 1, 6]
 
 数组的访问和修改操作时间复杂度为 $O(1)$，而插入和删除操作由于需要移动元素，时间复杂度为 $O(n)$。
 
-## 4. 练习题目
+| 操作 | 时间复杂度 | 原因 |
+| --- | --- | --- |
+| 访问 `nums[i]` | $O(1)$ | 用寻址公式一步算出地址 |
+| 修改 `nums[i] = v` | $O(1)$ | 直接覆盖对应格子 |
+| 在中间插入 | $O(n)$ | 后面的元素要整体右移 |
+| 在中间删除 | $O(n)$ | 后面的元素要整体左移 |
+| 查找某个值 | $O(n)$ | 无序时只能从头依次比较 |
 
-- [0066. 加一](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/plus-one.md)
-- [0724. 寻找数组的中心下标](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/find-pivot-index.md)
-- [0189. 轮转数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/rotate-array.md)
-- [0048. 旋转图像](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/rotate-image.md)
-- [0054. 螺旋矩阵](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/spiral-matrix.md)
-- [0498. 对角线遍历](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/diagonal-traverse.md)
+## 4. 练一练
+
+下面 6 道题都只用到这一篇的内容。建议先做前两道「简单」题，再挑战后面四道「中等」题；做不出来可以点开题解对照思路。
+
+### 0066. 加一
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/plus-one/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/plus-one.md)
+
+- **题意**：给定一个非负整数数组，每一位对应整数的一位数字，返回这个整数加 1 后的结果。
+- **提示**：逢十进一，例如 `[9, 9]` 加一后变成 `[1, 0, 0]`；注意最高位进位的处理。
+
+### 0724. 寻找数组的中心下标
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/find-pivot-index/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/find-pivot-index.md)
+
+- **题意**：给定数组 `nums`，找到一个位置，使「它左边元素之和」等于「它右边元素之和」，找不到返回 `-1`。
+- **提示**：左边有多个中心下标时返回最靠左的那个；用前缀和可以把每次求和变成 $O(1)$。
+
+### 0189. 轮转数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/rotate-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/rotate-array.md)
+
+- **题意**：把数组中的元素向右轮转 $k$ 个位置，$k$ 为非负数。
+- **提示**：$k$ 可能比数组长度还大，先对长度取模；再想想怎么用额外数组或反转技巧实现。
+
+### 0048. 旋转图像
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/rotate-image/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/rotate-image.md)
+
+- **题意**：将一个 $n \times n$ 的二维矩阵顺时针旋转 90°。
+- **提示**：二维数组按行、按列访问是这一篇的延伸，可以试试先转置再翻转每一行。
+
+### 0054. 螺旋矩阵
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/spiral-matrix/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/spiral-matrix.md)
+
+- **题意**：给定一个 $m \times n$ 的矩阵，按照顺时针螺旋的顺序，返回矩阵中的所有元素。
+- **提示**：用上下左右四个边界把访问范围一点点收紧。
+
+### 0498. 对角线遍历
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/diagonal-traverse/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/diagonal-traverse.md)
+
+- **题意**：给定 $m \times n$ 的矩阵，以对角线遍历的顺序，用一个数组返回矩阵中的所有元素。
+- **提示**：注意每次到达边界时要换方向，以及奇偶层的遍历方向不同。
 
 - [数组基础题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%95%B0%E7%BB%84%E5%9F%BA%E7%A1%80%E9%A2%98%E7%9B%AE)
 
