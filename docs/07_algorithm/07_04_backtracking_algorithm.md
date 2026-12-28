@@ -1,3 +1,5 @@
+排列、组合、子集、N 皇后、数独、单词搜索……这些题有个共同点：要你枚举所有可能的方案，或者找出第一个满足条件的方案。它们大多没有现成公式，只能「试」——但试不是瞎试：按顺序做选择，走得通就往下一层，走不通就退回来换一个选择，试过的方案不再重复。这个「做选择 → 递归 → 撤销选择」的套路就是**回溯**。它的代码框架只有十来行，难的是画出决策树，想清楚每一层的可选列表、约束条件和终止条件。这一篇从全排列入门，归纳出通用模板，再用子集和 N 皇后两道题把模板用熟。
+
 ## 1. 回溯算法简介
 
 > **回溯算法（Backtracking）**：回溯算法是一种系统地搜索所有可能解的算法，通过递归和试错的方式逐步构建解的过程。当发现当前路径无法满足题目要求或无法得到有效解时，算法会撤销上一步的选择（即「回溯」），返回到上一个决策点，尝试其他可能的路径。回溯法的核心思想是「走不通就退回，换条路再试」，而每次需要回退的节点称为「回溯点」。
@@ -40,7 +42,7 @@
 
 上述决策过程可以用一棵决策树形象表示：
 
-![全排列问题的决策树](https://qcdn.itcharge.cn/images/20220425102048.png)
+![全排列问题的决策树](https://qcdn.itcharge.cn/images/20220425102048.svg)
 
 从全排列的决策树结构可以看出：
 
@@ -84,9 +86,13 @@ class Solution:
         return res
 ```
 
+> **两个可以改进的地方**：
+> - 用 `nums[i] in path` 判断某个数是否已用过，每次都要扫一遍 `path`，是 $O(n)$；可以另开一个布尔数组 `used` 记录每个下标是否用过，判断变成 $O(1)$。
+> - 如果数组里有重复元素（例如「全排列 II」0047），重复值会生成一模一样的排列。做法是先排序，再在**同一层**跳过相同的值，只让第一个出现的位置参与选择。
+
 ## 3. 回溯算法通用模板
 
-结合前文全排列问题的回溯实现，我们可以总结出一套简洁高效的回溯算法通用模板，具体如下：
+结合前文全排列问题的回溯实现，可以总结出一套回溯算法的通用模板（模板中的中文是占位符，不是能直接运行的代码，实际使用时换成具体条件）：
 
 ```python
 res = []    # 存放所有符合条件结果的集合
@@ -115,6 +121,12 @@ def backtracking(nums):
 # 调用回溯函数，开始搜索
 backtracking(nums)
 ```
+
+写回溯时，有三件事最容易出错：
+
+1. **拷贝而不是引用**：`res.append(path[:])` 里的 `[:]` 不能省，直接 `append(path)` 存进去的是同一个列表的引用，后面 `pop` 会把已经存好的结果一起改掉。
+2. **选择与撤销要对称**：加了什么就减什么，改了什么就还原什么（例如把格子改成 `'#'`，回溯时要改回来），否则一条分支搜完会污染其他分支的状态。
+3. **剪枝放在 for 循环里**：提前跳过那些「一定得不到合法解」的选择（比如和已经超过 target），能决定程序能不能跑过大数据用例。
 
 ## 4. 回溯算法的基本步骤
 
@@ -233,7 +245,7 @@ def backtrack(参数):
 
 下面结合回溯算法的三大步骤，梳理子集问题的解题思路：
 
-![子集的决策树](https://qcdn.itcharge.cn/images/20220425210640.png)
+![子集的决策树](https://qcdn.itcharge.cn/images/20220425210640.svg)
 
 1. **明确所有选择**：对于数组的每个位置，都可以选择是否将该元素加入当前子集。决策树的每一层对应一个元素的选择与否。
 2. **明确终止条件**：
@@ -260,6 +272,8 @@ def backtrack(参数):
       - 当 $index \ge len(nums)$ 时，递归自然终止，无需额外处理。
 
 简而言之，回溯法通过「选择 - 递归 - 回溯」三步，系统地枚举所有子集，并通过合理的约束避免重复。
+
+> **另一种画法**：对每个元素做「选」或「不选」两个分支，得到的是一棵深度为 $n$ 的满二叉树，共 $2^n$ 个叶子。两种画法都能收集到全部子集；上面「从 `index` 往后挑一个」的写法天然保证每种组合只出现一次，和组合问题（从 $n$ 个数里取 $k$ 个）的框架完全一致，更值得掌握。
 
 ##### 思路 1：代码
 
@@ -327,7 +341,9 @@ class Solution:
 解释：如下图所示，4 皇后问题存在 2 个不同的解法。
 ```
 
-![](https://assets.leetcode.com/uploads/2020/11/13/queens.jpg)
+![4 皇后问题的两个解](https://qcdn.itcharge.cn/images/fig-7-01.svg)
+
+图中每行一个字符串表示棋盘的一行，`'Q'` 为皇后、`'.'` 为空位。
 
 #### 5.2.3 解题思路
 
@@ -339,7 +355,7 @@ class Solution:
 
 下面结合回溯算法的「三步走」思想，梳理 N 皇后问题的解题流程：
 
-![N 皇后问题的解题流程](https://qcdn.itcharge.cn/images/20220426095225.png)
+![N 皇后问题的解题流程](https://qcdn.itcharge.cn/images/20220426095225.svg)
 
 1. **明确所有选择**：对于当前行，依次尝试将皇后放在每一列的不同位置，每个位置都代表一次选择，整个过程可用决策树表示（如上图）。
 2. **明确终止条件**：
@@ -445,6 +461,8 @@ class Solution:
 - **时间复杂度**：$O(n!)$，其中 $n$ 是皇后数量。
 - **空间复杂度**：$O(n^2)$，其中 $n$ 是皇后数量。递归调用层数不会超过 $n$，每个棋盘的空间复杂度为 $O(n^2)$，所以空间复杂度为 $O(n^2)$。
 
+> **剪枝与加速**：`isValid` 每次沿三个方向扫描，是 $O(n)$。可以开三个集合（或布尔数组）记录已占用的列 `col`、主对角线 `row - col`、副对角线 `row + col`，判断冲突和更新状态都变成 $O(1)$，把检查这一步从 $O(n)$ 降到常数。这里的扫描写法是为了直观；数据范围 $n \le 9$ 时已经足够快。
+
 ## 6. 总结
 
 回溯算法是一种通过递归和试错来系统地搜索所有可能解的算法。其核心思想是「走不通就退回，换条路再试」，通过深度优先搜索的方式遍历决策树，当发现当前路径无法满足条件时，会撤销上一步的选择并尝试其他可能性。
@@ -453,19 +471,74 @@ class Solution:
 
 回溯算法在解决组合、排列、子集等经典问题中表现出色，如全排列、N皇后、子集生成等。其通用模板简洁明了，通过明确所有选择、确定终止条件、转化为代码实现三个步骤，可以高效地解决各种回溯类问题。
 
-虽然回溯算法能够保证找到所有解，但其时间复杂度通常较高，特别是在解空间较大时。因此，在实际应用中需要结合剪枝等优化技巧来提高效率，避免不必要的搜索路径。
+虽然回溯算法能够保证找到所有解，但其时间复杂度通常很高，特别是在解空间较大时。因此，实际应用中必须结合剪枝等优化技巧，提前砍掉不可能的搜索路径。
 
-## 练习题目
+最后回答一个常见疑问：**什么时候用回溯，什么时候用动态规划？** 如果题目要你「列出所有方案」或「找第一个可行方案」，而且可以用决策树把「每一步做哪个选择」描述清楚，就用回溯；如果题目只问「最优值或方案数」，且子问题会被大量重复用到，那更适合动态规划（见第 8 章）。像 5.1 的子集：要列出所有子集用回溯，问「选 k 个数的方案数」则用组合数或 DP。
 
-- [0046. 全排列](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/permutations.md)
-- [0047. 全排列 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/permutations-ii.md)
-- [0022. 括号生成](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/generate-parentheses.md)
-- [0017. 电话号码的字母组合](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/letter-combinations-of-a-phone-number.md)
-- [0039. 组合总和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/combination-sum.md)
-- [0040. 组合总和 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/combination-sum-ii.md)
-- [0078. 子集](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/subsets.md)
-- [0090. 子集 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/subsets-ii.md)
-- [0079. 单词搜索](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/word-search.md)
+## 练一练
+
+### 0046. 全排列
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/permutations/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/permutations.md)
+
+- **题意**：给定不含重复数字的数组 `nums`，返回它所有可能的全排列。
+- **提示**：本篇第 2 节的例题。`path` 记录当前排列，长度等于 $n$ 时拷贝进结果；每一层遍历所有数字，跳过已经在 `path` 里的。时间 $O(n \cdot n!)$。
+
+### 0047. 全排列 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/permutations-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/permutations-ii.md)
+
+- **题意**：给定可能包含重复数字的数组 `nums`，返回所有**不重复**的全排列。
+- **提示**：先排序，让相同的数字相邻；再用 `used` 数组标记每个下标是否用过。去重条件：同一层里，如果 `i > 0`、`nums[i] == nums[i - 1]` 且 `used[i - 1]` 为假，就跳过——这表示「重复值中的前一个还没用，就不该先用后一个」。
+
+### 0022. 括号生成
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/generate-parentheses/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/generate-parentheses.md)
+
+- **题意**：给出 $n$ 对括号，写出所有由 $n$ 对括号组成的合法组合。
+- **提示**：逐位构造字符串，用 `left`、`right` 记录已经用掉的左、右括号数：`left < n` 时才能放 `'('`；`right < left` 时才能放 `')'`（保证任意前缀的左括号不少于右括号）。当 `left == right == n` 时收集一个合法序列。
+
+### 0017. 电话号码的字母组合
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/letter-combinations-of-a-phone-number.md)
+
+- **题意**：数字 2~9 各自对应电话按键上的若干字母，给一个数字字符串，返回它能表示的所有字母组合。
+- **提示**：每个数字对应的字母集合就是这一层的「可选列表」；递归参数是当前处理到第几个数字，走到末尾时收集结果。典型的「多叉树」回溯，没有额外约束。
+
+### 0039. 组合总和
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/combination-sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/combination-sum.md)
+
+- **题意**：给定无重复的正整数数组 `candidates` 和目标数 `target`，找出所有和为 `target` 的组合（同一个数字可以无限次使用）。
+- **提示**：为了不出现「顺序不同但内容相同」的重复组合，递归时用 `start` 限制下一层只能从当前下标往后选。同一个数可以重复用，所以递归传 `i` 而不是 `i + 1`；用剩余值 `target - candidates[i]` 做剪枝，减到负数就不必继续。
+
+### 0040. 组合总和 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/combination-sum-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/combination-sum-ii.md)
+
+- **题意**：`candidates` 可能含重复元素，每个数字只能用一次，找出所有和为 `target` 的不同组合。
+- **提示**：和 0039 一样用 `start`，但递归传 `i + 1`（不能重复用）；先排序，同一层跳过相邻的重复值：`if i > start and candidates[i] == candidates[i - 1]: continue`。把 0039 和 0040 对比着写一遍，组合问题的去重套路就清楚了。
+
+### 0078. 子集
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/subsets/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/subsets.md)
+
+- **题意**：给定元素互不相同的数组 `nums`，返回它所有可能的子集。
+- **提示**：本篇 5.1 的例题。每次进入递归先把当前 `path` 收集起来（包括空集和中间状态），再从 `index` 往后挑一个元素递归，传 `i + 1`。
+
+### 0090. 子集 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/subsets-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/subsets-ii.md)
+
+- **题意**：数组 `nums` 可能包含重复元素，返回所有**不重复**的子集。
+- **提示**：先排序，在 0078 的基础上加同一层去重：`if i > index and nums[i] == nums[i - 1]: continue`。含义是同一层里重复的值只由第一个位置去选，避免 {2} 被重复收集。
+
+### 0079. 单词搜索
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/word-search/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/word-search.md)
+
+- **题意**：给定 $m \times n$ 的字符网格和单词 `word`，判断 `word` 能否由上下左右相邻格子的字母依次拼出，同一个格子不能重复使用。
+- **提示**：枚举每个格子作为起点，DFS 匹配 `word[k]`；匹配成功后把当前格子临时改成 `'#'` 标记已用，四个方向继续递归，回溯时改回原字母。这是回溯在二维网格上的标准应用。
 
 - [回溯算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
 
