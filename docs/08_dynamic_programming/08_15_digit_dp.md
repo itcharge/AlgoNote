@@ -1,82 +1,109 @@
+上一篇（8.14 计数 DP）里我们数的方案是「路径」「树的形态」，这一篇要数的对象变成了**满足某些数位条件的整数有多少个**：比如 $[1, n]$ 中各位数字互不相同的数有多少个、$[0, n]$ 中二进制表示不含连续两个 $1$ 的数有多少个。
+
+这类问题的区间上界可能是 $10^9$、$10^{18}$，一个个枚举肯定不行；但它们的条件都只和**数字的每一位**有关。于是我们可以把数拆成一个个数位，从左到右逐位确定，每位的选择受「上界」和「前面留下的信息」约束，再用记忆化把重复的子问题合并——这就是**数位 DP**。
+
+读完这篇你应该能回答：
+
+1. 为什么区间 $[l, r]$ 的计数能变成「两个前缀相减」？
+2. 数位 DP 里的 `isLimit` 和 `isNum` 分别在管什么？模板代码为什么长那样？
+3. 为什么数位 DP 的复杂度只和「位数」有关，和 $n$ 有多大无关？
+
 ## 1. 数位 DP 简介
 
-### 1.1 数位 DP 简介
+### 1.1 基本概念
 
-> **数位动态规划**：简称为「数位 DP」，是一种与数位相关的一类计数类动态规划问题，即在数位上进行动态规划。这里的数位指的是个位、十位、百位、千位等。
+> **数位动态规划**：简称为「数位 DP」，是一类与数位相关的计数类动态规划问题，即在数位上进行动态规划。这里的数位指的是个位、十位、百位、千位等。
 
-数位 DP 一般用于求解给定区间 $[left, right]$ 中，满足特定条件的数值个数，或者用于求解满足特定条件的第 $k$ 小数。
+数位 DP 一般用于求解：给定区间 $[left, right]$ 中，满足特定条件的数值个数；或者用于求解满足特定条件的第 $k$ 小数。
 
 数位 DP 通常有以下几个特征：
 
-1. 题目会提供一个查询区间（有时也会只提供区间上界）来作为统计限制。
-2. 题目中给定区间往往很大（比如 $10^9$），无法采用朴素的方法求解。
-3. 题目中给定的给定的限定条件往往与数位有关。
-4. 要求统计满足特定条件的数值个数，或者用于求解满足特定条件的第 $k$ 小数。
+1. 题目会提供一个查询区间（有时只提供区间上界）作为统计限制；
+2. 题目给定的区间往往很大（比如 $10^9$、$10^{18}$），无法采用朴素枚举；
+3. 题目给定的限定条件往往与数位有关（数位和、数字出现次数、相邻位关系等）；
+4. 要求统计满足条件的数值个数，或求满足条件的第 $k$ 小数。
 
-题目要求一段区间 $[left, right]$ 内满足特定条件的数值个数，如果能找到方法计算出前缀区间 $[0, n]$ 内满足特定条件的数值个数，那么我们就可以利用「前缀和思想」，分别计算出区间 $[0, left - 1]$ 与区间 $[0, right]$ 内满足特定条件的数值个数，然后将两者相减即为所求答案。即：$res[left, right] = res[0, right] - res[0, left - 1]$。
+### 1.2 前缀和思想：区间 → 上界
 
-在使用「前缀和思想」思想后，问题转换为计算区间 $[0, n]$ 内满足特定条件的数值个数。
+如果区间 $[left, right]$ 内满足条件的数的个数不好直接算，但「$[0, n]$（或 $[1, n]$）内满足条件的数的个数」好算，那么利用前缀和思想：
 
-接下来就要用到数位 DP 的基本思想。
+$$res[left, right] = res[0, right] - res[0, left - 1]$$
 
-> **数位 DP 的基本思想**：将区间数字拆分为数位，然后逐位进行确定。
+问题就转化为：计算区间 $[0, n]$（或 $[1, n]$）内满足条件的数值个数。这样题目只需要处理**一个上界**，数位 DP 的逐位确定也就有了明确的「天花板」。
 
-我们通过将区间上的数字按照数位进行拆分，然后逐位确定每一个数位上的可行方案，从而计算出区间内的可行方案个数。
+> 例如 2719 统计整数数目：给出两个字符串 $num1$、$num2$，求区间 $[num1, num2]$ 内「数位和在 $[min\_sum, max\_sum]$」的整数个数，答案就是 `f(num2) - f(num1 - 1)`（其中 `num1 - 1` 需要做字符串减法）。注意取模时相减要 `+ MOD` 防止负数。
 
-数位 DP 可以通过「记忆化搜索」的方式实现，也可以通过「迭代递推」的方式实现。因为数位 DP 中需要考虑的参数很多，使用「记忆化搜索」的方式更加方便传入参数，所以这里我们采用「记忆化搜索」的方式来实现。
+### 1.3 核心思想：逐位确定 + 记忆化
 
-在使用「记忆化搜索」的时候，需要考虑的参数有：
+> **数位 DP 的基本思想**：将区间数字拆分为数位，然后逐位确定。
 
-1. 当前枚举的数位位置（$pos$）。
-2. 前一位数位（或前几位数位）的情况，比如前几位的总和（$total$）、某个数字出现次数（$cnt$）、前几位所选数字集合（通常使用「状态压缩」的方式，即用一个二进制整数 $state$ 来表示）等等。
-3. 前一位数位（或前几位数位）是否等于上界的前几位数字（$isLimit$），用于限制本次搜索的数位范围。
-4. 前一位数位是否填了数字（$isNum$），如果前一位数位填了数字，则当前位可以从 $0$ 开始填写数字；如果前一位没有填写数字，则当前位可以跳过，或者从 $1$ 开始填写数字。
-5. 当前位数位所能选择的最小数字（$minX$）和所能选择的最大数字（$maxX$）。
+我们按**从高位到低位**的顺序构造一个不超过上界 $n$ 的数：每一位上，根据前一位留下的信息（已经用了哪些数字、上一位是不是 1、数位和是多少……）以及「是否还贴着 $n$ 的前缀」，枚举这一位能填的数字 $d$，把方案数累加给下一位。
 
-对应代码如下：
+因为参数较多（位置、前面留下的状态、是否受限等），数位 DP 用**记忆化搜索**实现最方便：把递归函数的参数当作状态缓存起来，相同的状态只算一次。
+
+![数位 DP：把数字拆成数位，一位一位地填](https://qcdn.itcharge.cn/images/fig-8-16.svg)
+
+递归函数的参数一般有四个：
+
+1. **当前枚举到的数位位置 `pos`**：从 $0$（最高位）到 $L - 1$（最低位），$L$ 是 $n$ 的位数。
+2. **前面留下的信息 `state`**：比如已用数字的集合（用一个 10 位二进制整数表示）、上一位填了什么、目前的数位和等等。不同的题目这个参数不同。
+3. **`isLimit`（是否贴着上界）**：为 `True` 时，当前位的数字不能超过 $n$ 在这一位上的数字；为 `False` 时，当前位最大可以填 $9$。
+4. **`isNum`（是否已经开始填数字）**：用来处理前导 $0$。为 `True` 表示前面已经填过非零数字，当前位可以填 $0 \sim 9$；为 `False` 表示前面全是空位（相当于还没开始写这个数），当前位既可以继续跳过，也可以只从 $1$ 开始填。这样「构造出来的数」就一定是正整数，不会把 `005` 当成 `5` 重复计数。
+
+对应的通用模板如下（以「数位上的数字不能重复」作为 `state` 的示例）：
 
 ```python
-class Solution:
-    def digitDP(self, n: int) -> int:
-        # 将 n 转换为字符串 s
-        s = str(n)
-        
-        @cache
-        # pos: 第 pos 个数位
-        # state: 之前选过的数字集合。
-        # isLimit: 表示是否受到选择限制。如果为真，则第 pos 位填入数字最多为 s[pos]；如果为假，则最大可为 9。
-        # isNum: 表示 pos 前面的数位是否填了数字。
-        # 如果为真，则当前位不可跳过；如果为假，则当前位可跳过。
-        def dfs(pos, state, isLimit, isNum):
-            if pos == len(s):
-                # isNum 为 True，则表示当前方案符合要求
-                return int(isNum)
-            
-            ans = 0
-            if not isNum:
-                # 如果 isNumb 为 False，则可以跳过当前数位
-                ans = dfs(pos + 1, state, False, False)
-            
-            # 如果前一位没有填写数字，则最小可选择数字为 0，否则最少为 1（不能含有前导 0）。
-            minX = 0 if isNum else 1
-            # 如果受到选择限制，则最大可选择数字为 s[pos]，否则最大可选择数字为 9。
-            maxX = int(s[pos]) if isLimit else 9
-            
-            # 枚举可选择的数字
-            for x in range(minX, maxX + 1): 
-                # x 不在选择的数字集合中，即之前没有选择过 x
-                if (state >> x) & 1 == 0:
-                    ans += dfs(pos + 1, state | (1 << x), isLimit and x == maxX, True)
-            return ans
-    
-        return dfs(0, 0, True, False)
+from functools import cache
+
+
+def solve(n):
+    s = str(n)
+    L = len(s)
+
+    @cache
+    def dfs(pos, state, is_limit, is_num):
+        if pos == L:
+            # 至少填过一个数字，才是一个合法的正整数
+            return int(is_num)
+
+        ans = 0
+        if not is_num:
+            # 当前位仍然可以跳过（继续保留前导空位）
+            # 跳过之后，构造出来的数位数一定比 n 少，所以不再受上界限制
+            ans = dfs(pos + 1, state, False, False)
+
+        # 如果还没开始填数字，这一位不能填 0（否则还处于前导空位）
+        low = 0 if is_num else 1
+        # 贴着上界时，这一位最大只能填 s[pos]；否则最大填 9
+        high = int(s[pos]) if is_limit else 9
+
+        for d in range(low, high + 1):
+            if (state >> d) & 1 == 0:  # 数字 d 之前没用过
+                ans += dfs(
+                    pos + 1,
+                    state | (1 << d),
+                    is_limit and d == high,  # 只有贴着上界且填了最大值，下一位才继续受限
+                    True,                    # 已经开始了，下一位可以填 0
+                )
+        return ans
+
+    return dfs(0, 0, True, False)
 ```
 
-接下来，我们通过一道简单的例题来具体了解一下数位 DP 以及解题思路。
+模板里有两个小细节值得注意：
 
-### 1.2 统计特殊整数
+- **`low` 由 `isNum` 决定**：`isNum=False` 时，这一位若填数字就必须从 $1$ 开始（否则前导 $0$ 会让同一个数被数两次）；`True` 时这一位可以填 $0$。
+- **`is_limit and d == high`**：如果这一位本来就不受限（`is_limit=False`），那么下一位也不受限；如果受限且这一位填到了上限，下一位继续受限；填得比上限小，则下一位解除限制。这里写 `d == high` 而不是 `d == s[pos]`，可以避免在 `is_limit=False` 时误把限制重新加回来。
 
-#### 1.2.1 题目大意
+### 1.4 数位 DP 的复杂度
+
+记忆化之后，状态总数 = 位置数 $\times$ 状态数 $\times$ 2（`isLimit`）$\times$ 2（`isNum`），每个状态枚举至多 $10$ 个数字。以 $n \le 2 \times 10^9$ 为例，位数 $L \le 10$，常用的数字集合状态 $2^{10} = 1024$，状态总数约 $10 \times 1024 \times 4$，非常小。所以数位 DP 的复杂度只与**位数**和**状态大小**有关，和 $n$ 本身的大小无关。
+
+## 2. 例题 1：统计特殊整数（2376）
+
+### 2.1 题目描述
+
+- [2376. 统计特殊整数 - 力扣](https://leetcode.cn/problems/count-special-integers/)
 
 **描述**：给定一个正整数 $n$。
 
@@ -89,99 +116,82 @@ class Solution:
 
 **示例**：
 
-- 示例 1：
+- 示例 1：`n = 20`，输出 `19`。$1$ 到 $20$ 之间的整数，除了 `11` 以外都是特殊整数（`20` 的两位 $2$ 和 $0$ 也不同）。
+- 示例 2：`n = 5`，输出 `5`。$1$ 到 $5$ 的所有整数都是特殊整数。
+
+### 2.2 解题思路：数位 DP + 数字集合状态
+
+将 $n$ 转换为字符串 $s$，定义递归函数 `dfs(pos, state, is_limit, is_num)` 表示：从第 `pos` 位开始填、前面已用数字集合为 `state`、当前是否受限（`is_limit`）、前面是否已经开始填数字（`is_num`）时，后面能构造出的合法方案数。
+
+- `state` 是一个 10 位的二进制数，第 $d$ 位为 $1$ 表示数字 $d$ 已经在前面出现过；
+- 当前位选数字 $d$ 的前提是 `state` 中第 $d$ 位为 $0$（没有出现过）。
+
+具体步骤如下：
+
+1. 从 `dfs(0, 0, True, False)` 开始递归，表示从最高位开始、还没有用过任何数字、贴着上界、还没开始填。
+2. 如果 `pos == len(s)`，说明所有数位都已确定：此时如果 `is_num == True`，返回 $1$（是一个合法的正整数）；否则返回 $0$（全程都跳过，得到的是空串）。
+3. 如果 `is_num == False`，说明前面还没有填任何数字，当前位可以**继续跳过**，方案数为 `dfs(pos + 1, state, False, False)`。注意这里要把 `is_limit` 传成 `False`：跳过一位意味着最终构造出的数位数比 $n$ 少，一定严格小于 $n$，后面不再受 $n$ 的限制。
+4. 枚举当前位要填的数字 $d$：
+   - 下限 `low = 0 if is_num else 1`；
+   - 上限 `high = int(s[pos]) if is_limit else 9`；
+   - 如果 `(state >> d) & 1 == 0`，说明数字 $d$ 还没用过，可以填，方案数累加 `dfs(pos + 1, state | (1 << d), is_limit and d == high, True)`。
+5. 最终答案就是 `dfs(0, 0, True, False)`。
+
+> 原文说明中有几处笔误：步骤里的 `dfs(i + 1, state, False, False)` 应为 `dfs(pos + 1, ...)`；「`minX` 由 `isNum` 和 `isLimit` 共同决定」应为「`minX` 只由 `isNum` 决定，`maxX` 由 `isLimit` 决定」；模板注释「前一位没有填写数字，则最小可选择数字为 0」写反了（未开始时最小是 1，已经开始后最小才是 0）。这里已统一修正。
+
+以 $n = 20$ 为例，结合上面的图看三类分支：
+
+- 跳过十位（`isNum` 仍为 `False`）：个位填 $1 \sim 9$，得到 $1 \sim 9$，共 $9$ 个；
+- 十位填 $1$（`isLimit` 变为 `False`）：个位可以填 $0 \sim 9$，但不能是 $1$（否则重复），得到 $10, 12, \dots, 19$，共 $9$ 个；
+- 十位填 $2$（`isLimit` 仍为 `True`）：个位只能填 $\le 0$，即 $0$，得到 $20$，共 $1$ 个。
+
+合计 $9 + 9 + 1 = 19$。
+
+### 2.3 代码
 
 ```python
-输入：n = 20
-输出：19
-解释：1 到 20 之间所有整数除了 11 以外都是特殊整数。所以总共有 19 个特殊整数。
+from functools import cache
+
+
+def count_special_numbers(n):
+    s = str(n)
+    L = len(s)
+
+    @cache
+    def dfs(pos, state, is_limit, is_num):
+        if pos == L:
+            return int(is_num)  # 至少填过一个数字才算正整数
+
+        ans = 0
+        if not is_num:
+            # 继续跳过前导空位；位数变少后一定小于 n，不再受限
+            ans = dfs(pos + 1, state, False, False)
+
+        low = 0 if is_num else 1
+        high = int(s[pos]) if is_limit else 9
+        for d in range(low, high + 1):
+            if (state >> d) & 1 == 0:  # d 之前没有用过
+                ans += dfs(pos + 1, state | (1 << d), is_limit and d == high, True)
+        return ans
+
+    return dfs(0, 0, True, False)
+
+
+print(count_special_numbers(20))   # 19
+print(count_special_numbers(5))    # 5
+print(count_special_numbers(100))  # 90（100 含重复的 0，不算；1~99 中不重复的共 90 个）
 ```
 
-- 示例 2：
+### 2.4 复杂度分析
 
-```python
-输入：n = 5
-输出：5
-解释：1 到 5 所有整数都是特殊整数。
-```
+- **时间复杂度**：$O(L \times 10 \times 2^{10})$，其中 $L = \lfloor \log_{10} n \rfloor + 1$ 是 $n$ 的位数。状态数为 `pos`（$L$ 种）$\times$ `state`（$2^{10}$ 种）$\times$ `is_limit` $\times$ `is_num`，每个状态最多枚举 $10$ 个数字。
+- **空间复杂度**：$O(L \times 2^{10})$，即记忆化缓存的规模（递归栈深度为 $L$）。
 
-#### 1.2.2 解题思路
+## 3. 例题 2：至少有 1 位重复的数字（1012）
 
-##### 思路 1：动态规划 + 数位 DP
-
-将 $n$ 转换为字符串 $s$，定义递归函数 `def dfs(pos, state, isLimit, isNum):` 表示构造第 $pos$ 位及之后所有数位的合法方案数。接下来按照如下步骤进行递归。
-
-1. 从 `dfs(0, 0, True, False)` 开始递归。 `dfs(0, 0, True, False)` 表示：
-	1. 从位置 $0$ 开始构造。
-	2. 初始没有使用数字（即前一位所选数字集合为 $0$）。
-	3. 开始时受到数字 $n$ 对应最高位数位的约束。
-	4. 开始时没有填写数字。
-2. 如果遇到  $pos == len(s)$，表示到达数位末尾，此时：
-	1. 如果 $isNum == True$，说明当前方案符合要求，则返回方案数 $1$。
-	2. 如果 $isNum == False$，说明当前方案不符合要求，则返回方案数 $0$。
-3. 如果 $pos \ne len(s)$，则定义方案数 $ans$，令其等于 $0$，即：$ans = 0$。
-4. 如果遇到 $isNum == False$，说明之前位数没有填写数字，当前位可以跳过，这种情况下方案数等于 $pos + 1$ 位置上没有受到 $pos$ 位的约束，并且之前没有填写数字时的方案数，即：`ans = dfs(i + 1, state, False, False)`。
-5. 如果 $isNum == True$，则当前位必须填写一个数字。此时：
-	1. 根据 $isNum$ 和 $isLimit$ 来决定填当前位数位所能选择的最小数字（$minX$）和所能选择的最大数字（$maxX$），
-	2. 然后根据 $[minX, maxX]$ 来枚举能够填入的数字 $x$。
-	3. 如果之前没有选择 $x$，即 $x$ 不在之前选择的数字集合 $state$ 中，则方案数累加上当前位选择 $x$ 之后的方案数，即：`ans += dfs(pos + 1, state | (1 << x), isLimit and x == maxX, True)`。
-		1. `state | (1 << x)` 表示之前选择的数字集合 $state$ 加上 $x$。
-		2. `isLimit and x == maxX` 表示 $pos + 1$ 位受到之前位限制和 $pos$ 位限制。
-		3. $isNum == True$ 表示 $pos$ 位选择了数字。
-
-##### 思路 1：代码
-
-```python
-class Solution:
-    def countSpecialNumbers(self, n: int) -> int:
-        # 将 n 转换为字符串 s
-        s = str(n)
-        
-        @cache
-        # pos: 第 pos 个数位
-        # state: 之前选过的数字集合。
-        # isLimit: 表示是否受到选择限制。如果为真，则第 pos 位填入数字最多为 s[pos]；如果为假，则最大可为 9。
-        # isNum: 表示 pos 前面的数位是否填了数字。
-        # 如果为真，则当前位不可跳过；如果为假，则当前位可跳过。
-        def dfs(pos, state, isLimit, isNum):
-            if pos == len(s):
-                # isNum 为 True，则表示当前方案符合要求
-                return int(isNum)
-            
-            ans = 0
-            if not isNum:
-                # 如果 isNumb 为 False，则可以跳过当前数位
-                ans = dfs(pos + 1, state, False, False)
-            
-            # 如果前一位没有填写数字，则最小可选择数字为 0，否则最少为 1（不能含有前导 0）。
-            minX = 0 if isNum else 1
-            # 如果受到选择限制，则最大可选择数字为 s[pos]，否则最大可选择数字为 9。
-            maxX = int(s[pos]) if isLimit else 9
-            
-            # 枚举可选择的数字
-            for x in range(minX, maxX + 1): 
-                # x 不在选择的数字集合中，即之前没有选择过 x
-                if (state >> x) & 1 == 0:
-                    ans += dfs(pos + 1, state | (1 << x), isLimit and x == maxX, True)
-            return ans
-    
-        return dfs(0, 0, True, False)
-```
-
-##### 思路 1：复杂度分析
-
-- **时间复杂度**：$O(\log n \times 10 \times 2^{10})$，其中 $n$ 为给定整数。
-- **空间复杂度**：$O(\log n \times 2^{10})$。
-
-## 2. 数位 DP 的应用
-
-### 2.1 至少有 1 位重复的数字
-
-#### 2.1.1 题目链接
+### 3.1 题目描述
 
 - [1012. 至少有 1 位重复的数字 - 力扣](https://leetcode.cn/problems/numbers-with-repeated-digits/)
-
-#### 2.1.2 题目大意
 
 **描述**：给定一个正整数 $n$。
 
@@ -193,100 +203,40 @@ class Solution:
 
 **示例**：
 
-- 示例 1：
+- 示例 1：`n = 20`，输出 `1`。$[1, 20]$ 中具有至少 $1$ 位重复数字的正整数只有 `11`。
+- 示例 2：`n = 100`，输出 `10`。分别是 `11, 22, 33, 44, 55, 66, 77, 88, 99, 100`。
+
+### 3.2 解题思路：正难则反
+
+直接统计「至少有 1 位重复」的数不好做，因为「重复」是一个否定条件，很难在构造过程中判断「最后是否重复了」。正难则反：
+
+> $[1, n]$ 中至少有一位重复的数字个数 = $n$（$[1, n]$ 一共 $n$ 个正整数）$-$ $[1, n]$ 中各位数字都不同的数字个数。
+
+而「各位数字都不同」的计数，就是上一题 2376 的 `count_special_numbers(n)`，无需再写一遍数位 DP。
+
+### 3.3 代码
 
 ```python
-输入：n = 20
-输出：1
-解释：具有至少 1 位重复数字的正数（<= 20）只有 11。
+# 复用上一题的 count_special_numbers(n)
+def num_dup_digits_at_most_n(n):
+    return n - count_special_numbers(n)
+
+
+print(num_dup_digits_at_most_n(20))   # 1
+print(num_dup_digits_at_most_n(100))  # 10
 ```
 
-- 示例 2：
+原文在这里把整套 `dfs` 又完整复制了一遍，只是最后 `return n - dfs(0, 0, True, False)`。直接复用上一题函数即可，也更能体现「同一个数位状态 + 不同的收尾」的区别。
 
-```python
-输入：n = 100
-输出：10
-解释：具有至少 1 位重复数字的正数（<= 100）有 11，22，33，44，55，66，77，88，99 和 100。
-```
+### 3.4 复杂度分析
 
-#### 2.1.3 解题思路
+与 2376 完全相同：时间复杂度 $O(L \times 10 \times 2^{10})$，空间复杂度 $O(L \times 2^{10})$，其中 $L \le 10$。
 
-##### 思路 1：动态规划 + 数位 DP
+## 4. 例题 3：数字 1 的个数（233）
 
-正向求解在 $[1, n]$ 范围内具有至少 $1$ 位重复数字的正整数的个数不太容易，我们可以反向思考，先求解出在 $[1, n]$ 范围内各位数字都不重复的正整数的个数 $ans$，然后 $n - ans$ 就是题目答案。
-
-将 $n$ 转换为字符串 $s$，定义递归函数 `def dfs(pos, state, isLimit, isNum):` 表示构造第 $pos$ 位及之后所有数位的合法方案数。接下来按照如下步骤进行递归。
-
-1. 从 `dfs(0, 0, True, False)` 开始递归。 `dfs(0, 0, True, False)` 表示：
-   1. 从位置 $0$ 开始构造。
-   2. 初始没有使用数字（即前一位所选数字集合为 $0$）。
-   3. 开始时受到数字 $n$ 对应最高位数位的约束。
-   4. 开始时没有填写数字。
-2. 如果遇到  $pos == len(s)$，表示到达数位末尾，此时：
-   1. 如果 $isNum == True$，说明当前方案符合要求，则返回方案数 $1$。
-   2. 如果 $isNum == False$，说明当前方案不符合要求，则返回方案数 $0$。
-3. 如果 $pos \ne len(s)$，则定义方案数 $ans$，令其等于 $0$，即：$ans = 0$。
-4. 如果遇到 $isNum == False$，说明之前位数没有填写数字，当前位可以跳过，这种情况下方案数等于 $pos + 1$ 位置上没有受到 $pos$ 位的约束，并且之前没有填写数字时的方案数，即：`ans = dfs(i + 1, state, False, False)`。
-5. 如果 $isNum == True$，则当前位必须填写一个数字。此时：
-   1. 根据 $isNum$ 和 $isLimit$ 来决定填当前位数位所能选择的最小数字（$minX$）和所能选择的最大数字（$maxX$），
-   2. 然后根据 $[minX, maxX]$ 来枚举能够填入的数字 $d$。
-   3. 如果之前没有选择 $d$，即 $d$ 不在之前选择的数字集合 $state$ 中，则方案数累加上当前位选择 $d$ 之后的方案数，即：`ans += dfs(pos + 1, state | (1 << d), isLimit and d == maxX, True)`。
-      1. `state | (1 << d)` 表示之前选择的数字集合 $state$ 加上 $d$。
-      2. `isLimit and d == maxX` 表示 $pos + 1$ 位受到之前位限制和 $pos$ 位限制。
-      3. $isNum == True$ 表示 $pos$ 位选择了数字。
-6. 最后的方案数为 `n - dfs(0, 0, True, False)`，将其返回即可。
-
-##### 思路 1：代码
-
-```python
-class Solution:
-    def numDupDigitsAtMostN(self, n: int) -> int:
-        # 将 n 转换为字符串 s
-        s = str(n)
-        
-        @cache
-        # pos: 第 pos 个数位
-        # state: 之前选过的数字集合。
-        # isLimit: 表示是否受到选择限制。如果为真，则第 pos 位填入数字最多为 s[pos]；如果为假，则最大可为 9。
-        # isNum: 表示 pos 前面的数位是否填了数字。
-        # 如果为真，则当前位不可跳过；如果为假，则当前位可跳过。
-        def dfs(pos, state, isLimit, isNum):
-            if pos == len(s):
-                # isNum 为 True，则表示当前方案符合要求
-                return int(isNum)
-            
-            ans = 0
-            if not isNum:
-                # 如果 isNumb 为 False，则可以跳过当前数位
-                ans = dfs(pos + 1, state, False, False)
-            
-            # 如果前一位没有填写数字，则最小可选择数字为 0，否则最少为 1（不能含有前导 0）。
-            minX = 0 if isNum else 1
-            # 如果受到选择限制，则最大可选择数字为 s[pos]，否则最大可选择数字为 9。
-            maxX = int(s[pos]) if isLimit else 9
-            
-            # 枚举可选择的数字
-            for d in range(minX, maxX + 1): 
-                # d 不在选择的数字集合中，即之前没有选择过 d
-                if (state >> d) & 1 == 0:
-                    ans += dfs(pos + 1, state | (1 << d), isLimit and d == maxX, True)
-            return ans
-    
-        return n - dfs(0, 0, True, False)
-```
-
-##### 思路 1：复杂度分析
-
-- **时间复杂度**：$O(\log n \times 10 \times 2^{10})$。
-- **空间复杂度**：$O(\log n \times 2^{10})$。
-
-### 2.2 数字 1 的个数
-
-#### 2.2.1 题目链接
+### 4.1 题目描述
 
 - [233. 数字 1 的个数 - 力扣](https://leetcode.cn/problems/number-of-digit-one/)
-
-#### 2.2.2 题目大意
 
 **描述**：给定一个整数 $n$。
 
@@ -298,82 +248,124 @@ class Solution:
 
 **示例**：
 
-- 示例 1：
+- 示例 1：`n = 13`，输出 `6`。
+- 示例 2：`n = 0`，输出 `0`。
+
+### 4.2 解题思路：换一种「累加」方式
+
+这道题和前面两题不一样：前面数的是「有多少个数」，这里数的是「所有数里 $1$ 一共出现了多少次」。我们依然逐位构造数字，但在递归参数里带一个 `cnt`，表示**当前已经构造出来的前缀里出现了几个 $1$**；递归到边界时把 `cnt` 返回。由于每个完整的构造路径对应一个数（$[0, n]$ 中的每个数恰好被构造一次），把所有叶子的 `cnt` 加起来，正好就是所有数中 $1$ 的总个数。
+
+这里有两个简化：
+
+- **不需要 `isNum`**：我们允许前导 $0$（把所有数补成 $L$ 位），因为前导 $0$ 不是 $1$，不会影响 $1$ 的计数；而每个数补上前导 $0$ 后仍然唯一对应一个 $L$ 位串。
+- **不需要 `state`**：题目只关心某一位是不是 1，不关心数字集合或相邻关系。
+
+具体步骤如下：
+
+1. 从 `dfs(0, 0, True)` 开始：从最高位开始、当前已出现 $0$ 个 $1$、贴着上界。
+2. 如果 `pos == len(s)`，返回 `cnt`（这个数构造完毕，它贡献了 `cnt` 个 $1$）。
+3. 当前位可以填 $0 \sim high$，其中 `high = int(s[pos]) if is_limit else 9`；不要考虑前导 $0$，所以下限就是 $0$。
+4. 枚举 $d$，累加 `dfs(pos + 1, cnt + (1 if d == 1 else 0), is_limit and d == high)`。
+5. 最终结果为 `dfs(0, 0, True)`。
+
+> 原文这一节的思路说明是从 2376 复制过来后没改干净：里面还出现了 `isNum`、`state`、`ans = dfs(i + 1, ...)` 等不存在的参数。上面已按实际代码重写。
+
+### 4.3 代码
 
 ```python
-输入：n = 13
-输出：6
+from functools import cache
+
+
+def count_digit_one(n):
+    s = str(n)
+    L = len(s)
+
+    @cache
+    def dfs(pos, cnt, is_limit):
+        if pos == L:
+            return cnt  # 这个数构造完毕，贡献了 cnt 个 1
+
+        ans = 0
+        high = int(s[pos]) if is_limit else 9
+        for d in range(high + 1):  # 前导 0 不影响 1 的个数，下限直接是 0
+            ans += dfs(pos + 1, cnt + (1 if d == 1 else 0), is_limit and d == high)
+        return ans
+
+    return dfs(0, 0, True)
+
+
+print(count_digit_one(13))  # 6
+print(count_digit_one(0))   # 0
 ```
 
-- 示例 2：
+以 $n = 13$ 为例，$[0, 13]$ 中 $1$ 的个数：$1$ 出现 $1$ 次（数字 1），$10$ 出现 $1$ 次，$11$ 出现 $2$ 次，$12$ 出现 $1$ 次，$13$ 出现 $1$ 次，合计 $1 + 1 + 2 + 1 + 1 = 6$。
 
-```python
-输入：n = 0
-输出：0
-```
+### 4.4 复杂度分析
 
-#### 2.2.3 解题思路
+- **时间复杂度**：状态为 `(pos, cnt, is_limit)`，其中 `cnt` 的取值范围是 $0 \sim pos$，因此状态总数为 $O(L^2)$，每个状态枚举至多 $10$ 个数字，时间复杂度 $O(10 \times L^2)$。
+- **空间复杂度**：$O(L^2)$。
 
-##### 思路 1：动态规划 + 数位 DP
+由于 $L \le 10$，实际状态数不到 200 个。也可以换一种写法：让 `dfs` 返回一个二元组 `(方案数, 这些方案里 1 的总个数)`，这样状态只剩 `(pos, is_limit)`，复杂度降到 $O(10 \times L)$——两种写法本质相同，只是「把 `cnt` 放在参数里传下去」还是「把贡献在返回时累加」的区别。
 
-将 $n$ 转换为字符串 $s$，定义递归函数 `def dfs(pos, cnt, isLimit):` 表示构造第 $pos$ 位及之后所有数位中数字 $1$ 出现的个数。接下来按照如下步骤进行递归。
+## 5. 数位 DP 的常见变形
 
-1. 从 `dfs(0, 0, True)` 开始递归。 `dfs(0, 0, True)` 表示：
-   1. 从位置 $0$ 开始构造。
-   2. 初始数字 $1$ 出现的个数为 $0$。
-   3. 开始时受到数字 $n$ 对应最高位数位的约束。
-2. 如果遇到  $pos == len(s)$，表示到达数位末尾，此时：返回数字 $1$ 出现的个数 $cnt$。
-3. 如果 $pos \ne len(s)$，则定义方案数 $ans$，令其等于 $0$，即：$ans = 0$。
-4. 如果遇到 $isNum == False$，说明之前位数没有填写数字，当前位可以跳过，这种情况下方案数等于 $pos + 1$ 位置上没有受到 $pos$ 位的约束，并且之前没有填写数字时的方案数，即：`ans = dfs(i + 1, state, False, False)`。
-5. 如果 $isNum == True$，则当前位必须填写一个数字。此时：
-   1. 因为不需要考虑前导 $0$ 所以当前位数位所能选择的最小数字（$minX$）为 $0$。
-   2. 根据 $isLimit$ 来决定填当前位数位所能选择的最大数字（$maxX$）。
-   3. 然后根据 $[minX, maxX]$ 来枚举能够填入的数字 $d$。
-   4. 方案数累加上当前位选择 $d$ 之后的方案数，即：`ans += dfs(pos + 1, cnt + (d == 1), isLimit and d == maxX)`。
-      1. `cnt + (d == 1)` 表示之前数字 $1$ 出现的个数加上当前位为数字 $1$ 的个数。
-      2. `isLimit and d == maxX` 表示 $pos + 1$ 位受到之前位 $pos$ 位限制。
-6. 最后的方案数为 `dfs(0, 0, True)`，将其返回即可。
+| 题目条件 | `state`（除了 pos / isLimit / isNum） | 说明 |
+| :--- | :--- | :--- |
+| 数字不能重复（2376、1012） | 10 位掩码 `state \| (1 << d)` | 用位运算记录用过的数字 |
+| 相邻位不能相同 / 不能连续为 1（0600） | 上一位是否为 1（或用到的上一个数字） | 只与上一位有关 |
+| 数位和限制（2719） | 当前数位和 `sum` | 可加上 `sum <= max_sum` 剪枝；注意取模 |
+| 只能使用给定数字集合（0902） | 无需 state，枚举集合内数字 | 注意集合里没有 0 时如何跳过前导位 |
+| 区间查询 $[l, r]$ | 无 | 用 `f(r) - f(l - 1)` |
 
-##### 思路 1：代码
+数位 DP 的「状态」决定了它的复杂度，写代码前先想清楚：**我的 `dfs` 需要前面留下哪些信息？这些信息一共能取多少种值？** 只要两者都不大（位数 $\le 20$、状态数 $\le$ 几万），记忆化搜索就够快了。
 
-```python
-class Solution:
-    def countDigitOne(self, n: int) -> int:
-        # 将 n 转换为字符串 s
-        s = str(n)
-        
-        @cache
-        # pos: 第 pos 个数位
-        # cnt: 之前数字 1 出现的个数。
-        # isLimit: 表示是否受到选择限制。如果为真，则第 pos 位填入数字最多为 s[pos]；如果为假，则最大可为 9。
-        def dfs(pos, cnt, isLimit):
-            if pos == len(s):
-                return cnt
-            
-            ans = 0            
-            # 不需要考虑前导 0，则最小可选择数字为 0
-            minX = 0
-            # 如果受到选择限制，则最大可选择数字为 s[pos]，否则最大可选择数字为 9。
-            maxX = int(s[pos]) if isLimit else 9
-            
-            # 枚举可选择的数字
-            for d in range(minX, maxX + 1): 
-                ans += dfs(pos + 1, cnt + (d == 1), isLimit and d == maxX)
-            return ans
-    
-        return dfs(0, 0, True)
-```
+## 6. 常见易错点
 
-##### 思路 1：复杂度分析
+1. **区间查询忘记减去左端点**：题目问 $[left, right]$，代码却直接返回 `dfs(str(right))`，漏了 `- dfs(str(left - 1))`；相减后记得取模 `(a - b) % MOD`，避免负数。
+2. **`isLimit` 更新写成 `d == int(s[pos])`**：当 `is_limit` 已经是 `False` 时，这样写有可能因为 `d` 恰好等于 `s[pos]` 又把限制加回来；正确写法是 `is_limit and d == high`（或 `is_limit and d == int(s[pos])`）。
+3. **跳过当前位时忘记把 `isLimit` 置 `False`**：跳过意味着构造的数位数比 $n$ 少，必然小于 $n$；如果继续传 `True`，后面每一位都会被 $n$ 的对应位限制，结果偏小。
+4. **`low` 写死为 0**：还没开始填数字（`isNum=False`）时，这一位如果填数字必须从 $1$ 开始，否则前导 $0$ 会让同一个数被重复计数；只有 `isNum=True` 后才能填 $0$。
+5. **终止条件忘了检查 `isNum`**：`if pos == L: return 1` 会把「全跳过」的空串也算成一个数（相当于把 0 多算一次），对 $[1, n]$ 的计数就会多 1；应返回 `int(is_num)`。
+6. **前导 $0$ 被计入了 `state`**：如果把前导空位当成填了数字 $0$，那么数字 $0$ 会被提前标记为「已使用」；用 `isNum` 区分后再决定是否把 $d$ 加入 `state` 才能避免。
+7. **`@cache` 的参数不可哈希或包含可变对象**：记忆化函数的参数必须全部是不可变、可哈希的（整数、布尔值、字符串等）；如果状态里用了列表，要改成元组或改用位掩码整数。
+8. **前导 0 的处理不能照抄**：233 允许前导 0（因为 0 不影响 1 的个数），2376 不允许（因为 0 会被当成用过的数字）；做题时要分析「前导 0 会不会影响题目条件」，再决定要不要 `isNum`。
+9. **数位 DP 复杂度误判为 $O(n)$**：它的状态数与 $n$ 的数值无关，只与 `位数 × 状态数 × 10` 有关；推导复杂度时要按「状态数 × 每状态转移数」来算，而不是按 $n$ 来算。
+10. **涉及取模的大数区间**：比如 2719 的 $num2$ 长达 22 位，先做「字符串减一」得到 $num1 - 1$，再分别算前缀并相减；字符串长度作为 $L$，不要转成整数再转回来（会溢出或变慢）。
 
-- **时间复杂度**：$O(\log n)$。
-- **空间复杂度**：$O(\log n)$。
+## 7. 总结
 
-## 练习题目
+- **数位 DP 适用场景**：统计 $[l, r]$ 中满足「与数位有关」的条件的数的个数（或和）。区间用前缀和思想拆成 `f(r) - f(l - 1)`。
+- **核心模板**：记忆化搜索 `dfs(pos, state, is_limit, is_num)`，从高位到低位逐位枚举数字；`is_limit` 管上界，`is_num` 管前导 0，`state` 管前面留下的信息。
+- **三个要素**：`state` 怎么定义（决定状态数）、终止条件怎么写（是否检查 `is_num`）、`is_limit` 怎么传递（`is_limit and d == high`）。
+- **多样性**：条件不同，`state` 不同（数字集合、上一位、数位和……）；「数个数」与「数贡献（233）」的累加方式也不同，但骨架一致。
+- **复杂度**：$O(L \times \text{状态数} \times 10)$，只与位数 $L \approx \log_{10} n$ 有关，所以 $n$ 到 $10^{18}$ 也能轻松处理。
 
-- [0357. 统计各位数字都不同的数字个数](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/count-numbers-with-unique-digits.md)
-- [0788. 旋转数字](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/rotated-digits.md)
-- [2719. 统计整数数目](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2700-2799/count-of-integers.md)
+## 练一练
+
+### 0357. 统计各位数字都不同的数字个数（中等）｜[力扣原题](https://leetcode.cn/problems/count-numbers-with-unique-digits/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/count-numbers-with-unique-digits.md)
+
+- **题意**：给你一个整数 $n$，统计并返回各位数字都不同的数字 $x$ 的个数，其中 $0 \le x < 10^n$。
+- **提示**：可以从「位数」直接推导：$x = 0$ 有 $1$ 个；$k$ 位数（$1 \le k \le n$）的首位有 $9$ 种选法（$1 \sim 9$），后面 $k - 1$ 位依次有 $9, 8, \dots, 10 - k$ 种选法，共 $9 \times 9 \times 8 \times \dots$ 个；把这些按 $k$ 累加即可。也可以直接用 2376 的数位 DP 令上界为 $10^n - 1$（注意 $n \le 9$ 时答案在范围内）。
+
+### 0788. 旋转数字（中等）｜[力扣原题](https://leetcode.cn/problems/rotated-digits/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/rotated-digits.md)
+
+- **题意**：称一个数为「好数」，如果它每一位旋转 $180^\circ$ 后仍是一个有效的数字，并且得到的数和原数不同。旋转后仍是自身的数字有 `0、1、8`；`2` 和 `5` 互为镜像，`6` 和 `9` 互为镜像；其他数字旋转后无效。给定 $n$，求 $[1, n]$ 中好数的个数（$n \le 10000$）。
+- **提示**：好数的每一位只能来自 `{0, 1, 2, 5, 6, 8, 9}`（旋转后仍有效），且至少包含一个 `{2, 5, 6, 9}`（旋转后会变）。数位 DP：状态为 `(pos, is_limit, is_num, has_change)`，其中 `has_change` 表示是否已经出现过 `2/5/6/9`；枚举的数字只能在允许集合内，到终点的合法条件是 `is_num and has_change`。
+
+### 0600. 不含连续1的非负整数（困难）｜[力扣原题](https://leetcode.cn/problems/non-negative-integers-without-consecutive-ones/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/non-negative-integers-without-consecutive-ones.md)
+
+- **题意**：给定一个正整数 $n$，请你返回在范围 $[0, n]$ 内的非负整数中，其二进制表示不包含**连续的 1** 的整数个数。
+- **提示**：把 $n$ 转成二进制字符串做数位 DP。状态 `(pos, prev_one, is_limit)`：若上一位已经是 1，这一位只能填 0；否则可以填 0 或 1，填 1 时把 `prev_one` 置为 True。由于二进制下允许前导 0（不影响「没有连续 1」的判断，而且 $[0, n]$ 补齐到同样位数一一对应），终点返回 1 即可；当然 $n = 0$ 返回 1（只含 0 本身）。
+
+### 0902. 最大为 N 的数字组合（困难）｜[力扣原题](https://leetcode.cn/problems/numbers-at-most-n-given-digit-set/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/numbers-at-most-n-given-digit-set.md)
+
+- **题意**：给定一个按非递减顺序排列的数字数组 `digits`（元素是字符 `'1'` 到 `'9'`），可以使用任意次 `digits` 中的数字来写整数。返回可以生成的小于等于 $n$ 的正整数个数。
+- **提示**：`digits` 中没有 `0`，所以构造出的数不能补前导 $0$，要保留「跳过前导位」的逻辑（类似 `isNum`）。用数位 DP：状态 `(pos, is_limit, is_num)`；跳过时必须继续跳过（不能填 0）；开始后只能填 `digits` 里且不超过 `high` 的数。也可以直接分段统计：位数少于 $n$ 的共有 $\sum_{k=1}^{L-1} |digits|^k$ 个，位数等于 $L$ 的用逐位比较（数位 DP）计算。
+
+### 2719. 统计整数数目（困难）｜[力扣原题](https://leetcode.cn/problems/count-of-integers/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2700-2799/count-of-integers.md)
+
+- **题意**：给定两个数字字符串 `num1` 和 `num2`，以及整数 `min_sum` 和 `max_sum`。如果整数 $x$ 满足 `num1 <= x <= num2` 且 `min_sum <= digit_sum(x) <= max_sum`，则称它是好整数。返回好整数的数目，答案对 $10^9 + 7$ 取模。
+- **提示**：拆成 `f(num2) - f(num1 - 1)`，其中 `num1 - 1` 要对字符串做减法（去掉末尾的 0 并借位）。数位 DP：状态 `(pos, digit_sum, is_limit, is_num)`，递归时若 `digit_sum > max_sum` 可以直接返回 0 剪枝；到终点时检查 `is_num` 且 `digit_sum >= min_sum`。相邻状态只保留 `is_limit` 为 False 的缓存（`is_limit=True` 的路径只有一条，不缓存也可），答案每步都取模。
 
 - [数位 DP 题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%95%B0%E4%BD%8D-dp-%E9%A2%98%E7%9B%AE)
 
