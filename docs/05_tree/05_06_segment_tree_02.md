@@ -1,12 +1,29 @@
+上一节我们把线段树的骨架搭好了：数组存储、建树、单点更新、区间查询，以及带懒惰标记的区间加 / 区间赋值。但真正做题时，题目不会直接告诉你「请用 3.3 节的模板」——它会换一张面孔出现：有时问区间最值，有时问最长连续 1，有时是矩形面积并，有时坐标范围大到一个数组根本开不下。这一节做两件事：**第一，把线段树最常见几类题型认出来**（它们无非是「节点里多存几个值」「合并方式换一下」「懒惰标记换个含义」）；**第二，学会动态开点**——值域 $[0, 10^9]$ 时不用把树全部建出来，只创建被访问到的节点。读完这一节，遇到区间题你就能判断它该往线段树里塞什么信息。
+
 ## 1. 线段树常见题型
 
-线段树是一种高效的数据结构，常用于处理区间相关的查询与修改。以下是线段树常见的几类题型及其简要说明：
+线段树是一种高效的数据结构，常用于处理区间相关的查询与修改。题型看似千变万化，但按「每个节点存什么、怎么合并、有没有懒标」拆开看，常见的就是下面几类：
+
+| 题型 | 节点维护的信息 | 合并方式 | 懒惰标记 |
+| :--- | :--- | :--- | :--- |
+| 区间最值（RMQ） | 区间最大值 / 最小值 | 取 $\max$ / $\min$ | 一般不需要（除非有区间修改） |
+| 单点更新 + 区间查询 | 区间和 / 最值 | 相加 / 取最值 | 不需要 |
+| 区间更新 + 区间查询 | 区间和 + 懒标 | 相加 | 加法标记 / 赋值标记 |
+| 区间合并 | 长度、前缀、后缀、最优值 | 见 1.4 的公式 | 视题目（常见为区间赋值） |
+| 扫描线 | 覆盖次数、覆盖长度 | 覆盖次数 > 0 取整段长度 | 覆盖次数（区间增减） |
+| 动态开点 | 和普通线段树一样 | 同上 | 同上，只是孩子指针按需创建 |
 
 ### 1.1 区间最大 / 最小值查询（RMQ）
 
 > **RMQ（Range Maximum / Minimum Query）问题**：给定长度为 $n$ 的数组 $nums$，多次询问区间 $[q_{left}, q_{right}]$ 内的最大值或最小值。
 
-假设有 $q$ 次查询，朴素算法每次需遍历区间，整体时间复杂度为 $O(q \times n)$；而采用线段树后，每次查询仅需 $O(\log n)$，总复杂度降为 $O(q \times \log n)$，大大提升了效率。
+假设有 $q$ 次查询，朴素算法每次需遍历区间，整体时间复杂度为 $O(q \times n)$；而采用线段树后，每个节点存自己区间的最大值（或最小值），建树时自底向上取 $\max$，查询时按 5.5 节 3.2 的框架把命中的整节点取 $\max$ 合并，每次查询仅需 $O(\log n)$，总复杂度降为 $O(q \times \log n)$，大大提升了效率。
+
+几个要点：
+
+- **不需要懒惰标记**：如果只有查询（以及单点修改），没有任何「整段加减」操作，标记数组可以省掉。
+- **无交集时的返回值要想清楚**：求和可以返回 $0$，但最大值不行（数组里可能有负数，返回 $0$ 会把真实答案覆盖掉）。要么像 5.5 节那样「只在有交集时才递归」，要么对最大值用 $-\infty$、对最小值用 $+\infty$ 作为单位元。
+- **与其它做法的比较**：静态数组（没有修改）的 RMQ 可以用 $O(n \log n)$ 预处理、$O(1)$ 查询的稀疏表（ST 表）；固定长度滑动窗口最值可以用单调队列。线段树的优势是**支持在线修改**，通用性最强。
 
 ### 1.2 单点更新与区间查询
 
@@ -15,7 +32,12 @@
 > 1. 支持对数组中某一元素进行修改（单点更新）。
 > 2. 支持查询任意区间 $[q_{left}, q_{right}]$ 的聚合值（如区间和、最大/最小值等）。
 
-这类问题直接使用「5.5 线段树（一）」中的「3.1 单点更新」和「3.2 区间查询」即可解决。
+这类问题直接使用「5.5 线段树（一）」中的「3.1 单点更新」和「3.2 区间查询」即可解决：单点修改沿根到叶走的是一条路径，回溯时把路径上的节点重新合并；区间查询把区间拆成 $O(\log n)$ 个整节点，按顺序合并。
+
+这是线段树最「本分」的用法，典型题目有 0307（单点修改 + 区间和）、0673（按值域维护「最长长度 + 个数」）。写的时候注意两件事：
+
+- 单点修改是「覆盖成新值」还是「加上增量」要分清。如果是「加上增量」，可以把它看成 `range_add(pos, pos, delta)`；如果是覆盖，就当成 `range_set(pos, pos, val)`。
+- 树里节点存的信息要满足「父节点能由左右孩子合并得到」。例如要同时求最大值和最大值出现的次数，节点就存 `(最大值, 次数)`，合并时取较大者、相等时次数相加。
 
 ### 1.3 区间更新与区间查询
 
@@ -24,202 +46,274 @@
 > 1. 支持对某一连续区间的所有元素进行批量修改（区间更新）。
 > 2. 支持查询任意区间 $[q_{left}, q_{right}]$ 的聚合值（如区间和、最大/最小值等）。
 
-此类问题直接使用「5.5 线段树（一）」中的「3.3 区间更新」与「3.2 区间查询」即可解决。
+此类问题直接使用「5.5 线段树（一）」中的「3.3 区间更新」与「3.2 区间查询」即可解决。核心是把整段命中的节点打上标记、等访问孩子时再下推。
+
+扩展到不同题目时，只需要改「标记的含义」和「节点值怎么随标记变化」：
+
+- **区间加、查询区间和**：节点存区间和，`_apply_add` 里 `sum += val * 区间长度`，标记表示「每个元素还欠加多少」。
+- **区间加、查询区间最大值**：节点存最大值，`_apply_add` 里 `mx += val`（整段都加同一个数，最大值也加这个数），回溯时 `mx = max(左.mx, 右.mx)`。0731、0732 两题就是这种模型。
+- **区间赋值（覆盖）**：标记表示「整段要变成 val」，节点的区间和变成 `val * 长度`、或最大值 / 最小值都变成 `val`；赋值标记会覆盖孩子原有的标记。
+- 如果**同时**有区间赋值和区间加法（如 5.5 节的完整实现），一定要区分两种标记并遵守「先 set 后 add」的叠加顺序。
 
 ### 1.4 区间合并与区间查询
 
 > **区间合并与区间查询问题**：
 >
-> 1. 支持对某一连续区间的所有元素进行批量修改（区间更新）。
-> 2. 支持查询区间 $[q_{left}, q_{right}]$ 内，满足特定条件的连续最长子区间（如最长连续 1、最长连续递增/递减等）。
+> 1. 支持对某一连续区间的所有元素进行批量修改（区间更新，常见为赋值为 0 / 1）。
+> 2. 支持查询区间 $[q_{left}, q_{right}]$ 内，满足特定条件的连续最长子区间（如最长连续 1、最长连续递增段等）。
 
-这类问题在解决时，需在「5.5 线段树（一）」中「3.3 区间更新」和「3.2 区间查询」的基础上，扩展每个节点维护的信息。例如，节点需额外记录区间内的前缀/后缀/最大连续长度等统计量。在向上合并时，需根据左右子节点的这些信息进行合并计算，从而支持高效的区间合并与查询操作。
+这类题比前面难一点：节点只存一个「最优值」是不够的，因为答案可能横跨左右孩子的交界处。以「最长连续 1」为例，每个节点需要存四个量：
+
+- `len`：区间长度；
+- `pre`：区间内**从最左端开始**连续 1 的个数（最长 1 前缀）；
+- `suff`：区间内**到最右端结束**连续 1 的个数（最长 1 后缀）；
+- `best`：区间内最长连续 1 的个数。
+
+![区间合并示意图](https://qcdn.itcharge.cn/images/fig-5-05.svg)
+
+如上图，数组 $[1, 1, 0, 1 \mid 1, 1, 1, 0]$ 分成左右两半：
+
+- 左半 $[0, 3]$：`pre = 2`、`suff = 1`、`best = 2`；
+- 右半 $[4, 7]$：`pre = 3`、`suff = 0`、`best = 3`；
+- 跨越两半的连续段长度 $= 左.suff + 右.pre = 1 + 3 = 4$，所以整个区间的 `best = max(2, 3, 4) = 4`。
+
+合并公式如下（已知左右孩子的信息，求父节点）：
+
+```text
+pre  = 左.pre   （若 左.pre < 左.len）
+     = 左.len + 右.pre（若 左.pre == 左.len，说明左半全是 1，前缀可以延伸进右半）
+suff = 右.suff  （若 右.suff < 右.len）
+     = 右.len + 左.suff（若 右.suff == 右.len，说明右半全是 1，后缀可以延伸到左半）
+best = max(左.best, 右.best, 左.suff + 右.pre)
+```
+
+写成代码就是父节点的 `_pull`（拉取左右孩子信息合并）：
+
+```python
+def _pull(self, idx):
+    lc, rc = idx * 2 + 1, idx * 2 + 2
+    llen, rlen = self.length[lc], self.length[rc]
+    # 左孩子有多长：若左孩子本身全是 1，前缀能连上右孩子的前缀
+    if self.pre[lc] == llen:
+        self.pre[idx] = llen + self.pre[rc]
+    else:
+        self.pre[idx] = self.pre[lc]
+    # 同理处理后缀
+    if self.suff[rc] == rlen:
+        self.suff[idx] = rlen + self.suff[lc]
+    else:
+        self.suff[idx] = self.suff[rc]
+    # 最优值要么全在左、全在右，要么横跨交界
+    self.best[idx] = max(self.best[lc], self.best[rc], self.suff[lc] + self.pre[rc])
+```
+
+配合区间赋值（把一段全改成 1 或全改成 0）的懒惰标记时：如果整段被赋值为 1，则 `pre = suff = best = len`；如果被赋值为 0，则 `pre = suff = best = 0`。注意这里的查询**不能返回一个数**，而要返回一个四元组 `(len, pre, suff, best)`，再把左右两段按上面的公式合并——这正好体现「合并顺序不能乱」：左段在前、右段在后。
 
 ### 1.5 扫描线问题
 
 > **扫描线问题**：通过模拟一条虚拟的扫描线（通常为垂直或水平线）在平面上移动，动态处理与其相交的几何对象，从而高效解决如图形面积、周长等几何统计问题。
->
-> 核心思想是：让扫描线从一端出发，依次经过所有关键事件点（如矩形的边界），每到一个事件点时，更新与扫描线相交的区间集合，并据此统计所需信息。随着扫描线的推进，所有对象都被处理，最终得到完整解答。
 
-这类问题往往涉及大范围的坐标区间，因此通常需要对坐标进行离散化（如将 $y$ 坐标映射为 $0, 1, 2, \ldots$），以便用线段树等数据结构高效维护区间信息。具体做法是：将每条竖线（或水平线）的端点作为区间边界，利用线段树动态维护区间的覆盖情况（如 $x$ 坐标、左/右边界等），在扫描过程中实时合并区间并统计相关量（如总覆盖长度、重叠次数等）。
+核心思想是：让扫描线从一端出发，依次经过所有关键事件点（如矩形的左右边界），每到一个事件点时，更新与扫描线相交的区间集合，并据此统计所需信息。随着扫描线的推进，所有对象都被处理，最终得到完整解答。
+
+以「求若干个矩形覆盖的总面积（重叠部分只算一次）」（0850 题）为例：
+
+1. 把每个矩形拆成两个事件：在 $x_1$ 处把 $y$ 区间 $[y_1, y_2)$ 的覆盖次数 $+1$，在 $x_2$ 处把同一区间的覆盖次数 $-1$；
+2. 把所有 $y$ 端点排序去重，得到 $m$ 个端点，相邻端点之间的 $m - 1$ 个**小段**就是叶子——线段树的下标代表「段」，不是「点」；
+3. 线段树每个节点维护两个值：`cover`（这个节点管理的区间被完整覆盖了多少次）和 `covered_len`（这个节点管理的区间里被覆盖的总长度）。合并规则是：
+   - 若 `cover > 0`：`covered_len = ys[right + 1] - ys[left]`（整段都被盖住）；
+   - 否则：若是叶子则 `covered_len = 0`，否则 `covered_len = 左.covered_len + 右.covered_len`；
+4. 按 $x$ 从小到大扫描事件：每到一个 $x$，先用上一步的 `covered_len` 乘以它与上一个 $x$ 的距离累加到面积里，再处理这个 $x$ 上的所有事件（区间 $+1 / -1$），最后更新 `covered_len`。
+
+这里要注意两个细节：**同一 $x$ 上要先处理 $+1$ 再处理 $-1$**（避免中间状态出现负数覆盖），而且同一 $x$ 上的事件应该**全部处理完**再计算下一段宽度。时间复杂度 $O(n \log n)$（$n$ 个矩形，$O(n)$ 个事件，每次更新 $O(\log n)$）。这类题往往涉及很大的坐标范围，需要先做坐标离散化（见 2.2 节）。
 
 ## 2. 线段树的拓展
 
 ### 2.1 动态开点线段树
 
-在某些场景下，线段树需要维护的区间范围极大（如 $[1, 10^9]$），但实际被访问和修改的节点却非常有限。
+在某些场景下，线段树需要维护的区间范围极大（比如 $[0, 10^9]$），但实际被访问和修改的节点却非常有限，操作次数可能只有 $10^5$ 次。
 
-如果仍采用传统的数组实现方式，则需要分配 $4 \times n$ 的空间，导致空间浪费严重，效率低下。
+如果仍采用传统的数组实现方式，则需要分配 $4 \times n$ 的空间（这里 $n$ 是值域长度 $10^9$），根本开不下。为了解决这一问题，可以采用 **动态开点** 的线段树实现思路：
 
-为了解决这一问题，可以采用 **动态开点** 的线段树实现思路：
+- 初始时仅创建一个根节点，代表整个区间 $[0, R]$；
+- 只有在访问或修改到某个子区间时，才动态地为该子区间分配（`new`）一个节点；
+- 每个节点记录自己管理的左右边界 $[left, right]$ 和左右孩子的指针。
 
-- 初始时仅创建一个根节点，表示整个区间。
-- 只有在访问或修改到某个子区间时，才动态地为该区间分配节点。
+![动态开点线段树示意图](https://qcdn.itcharge.cn/images/fig-5-06.svg)
 
-这种方式极大地节省了空间，仅为实际需要的区间分配内存，适合处理稀疏访问、超大区间的问题。
+如上图，左边数组写法要把整棵树的所有位置都预留出来；右边的动态开点在若干次操作后只创建了真正走到的节点——没访问过的分支根本没有节点，什么时候需要走到它，什么时候再创建。每次操作最多新建从根到叶的一条路径，长度是 $\log_2 R$（$R = 10^9$ 时约 $30$ 层），所以空间复杂度是 $O(q \log R)$ 而不是 $O(R)$。
 
-动态开点线段树的基本实现如下：
+这是一个支持「区间加法 + 区间和查询」的动态开点实现：
 
 ```python
-# 动态开点线段树节点类
-class TreeNode:
-    def __init__(self, left=-1, right=-1, val=0):
-        self.left = left                            # 区间左边界
-        self.right = right                          # 区间右边界
-        self.mid = left + (right - left) // 2       # 区间中点
-        self.leftNode = None                        # 左子节点
-        self.rightNode = None                       # 右子节点
-        self.val = val                              # 区间聚合值
-        self.lazy_tag = None                        # 懒惰标记（延迟更新）
+class Node:
+    """动态开点线段树的节点：记录自己管理的区间和左右孩子指针。"""
 
-# 动态开点线段树
-class SegmentTree:
-    def __init__(self, function):
-        self.tree = TreeNode(0, int(1e9))           # 根节点，维护区间 [0, 1e9]
-        self.function = function                    # 区间聚合函数（如 sum, max, min）
+    def __init__(self, left, right):
+        self.left = left              # 区间左端点
+        self.right = right            # 区间右端点
+        self.val = 0                  # 区间和
+        self.lazy_add = 0             # 加法懒惰标记
+        self.left_child = None        # 左孩子，用到时才创建
+        self.right_child = None       # 右孩子，用到时才创建
 
-    def __pushup(self, node):
-        """
-        向上更新当前节点的区间值，由左右子节点聚合得到
-        """
-        leftNode = node.leftNode
-        rightNode = node.rightNode
-        if leftNode and rightNode:
-            node.val = self.function(leftNode.val, rightNode.val)
-        elif leftNode:
-            node.val = leftNode.val
-        elif rightNode:
-            node.val = rightNode.val
-        # 如果左右子节点都不存在，val 保持不变
 
-    def update_point(self, i, val):
-        """
-        单点更新：将下标 i 的元素修改为 val
-        """
-        self.__update_point(i, val, self.tree)
+class DynamicSegmentTree:
+    """维护 [0, bound] 上的区间加与区间和查询。"""
 
-    def __update_point(self, i, val, node):
-        """
-        递归实现单点更新
-        """
-        if node.left == node.right:
-            node.val = val                          # 叶子节点，直接赋值
-            node.lazy_tag = None                    # 清除懒惰标记
+    def __init__(self, bound):
+        self.root = Node(0, bound)    # 一开始只有根节点
+
+    def _apply_add(self, node, val):
+        """把 node 管理的整个区间每个位置加上 val。"""
+        node.val += val * (node.right - node.left + 1)
+        node.lazy_add += val
+
+    def _push_down(self, node):
+        """把 node 上的加法标记推给两个孩子（孩子不存在就先创建）。"""
+        if node.lazy_add == 0 or node.left == node.right:
+            return
+        mid = (node.left + node.right) // 2
+        if node.left_child is None:
+            node.left_child = Node(node.left, mid)
+        if node.right_child is None:
+            node.right_child = Node(mid + 1, node.right)
+        self._apply_add(node.left_child, node.lazy_add)
+        self._apply_add(node.right_child, node.lazy_add)
+        node.lazy_add = 0
+
+    def _pull(self, node):
+        """由左右孩子重新计算 node.val；不存在的孩子按 0 处理。"""
+        node.val = 0
+        if node.left_child is not None:
+            node.val += node.left_child.val
+        if node.right_child is not None:
+            node.val += node.right_child.val
+
+    def range_add(self, ql, qr, val):
+        self._range_add(self.root, ql, qr, val)
+
+    def _range_add(self, node, ql, qr, val):
+        if qr < node.left or node.right < ql:       # 无交集
+            return
+        if ql <= node.left and node.right <= qr:    # 完全覆盖
+            self._apply_add(node, val)
             return
 
-        self.__pushdown(node)                       # 下推懒惰标记，保证更新正确
+        self._push_down(node)
+        mid = (node.left + node.right) // 2
+        if ql <= mid:
+            if node.left_child is None:
+                node.left_child = Node(node.left, mid)
+            self._range_add(node.left_child, ql, qr, val)
+        if qr > mid:
+            if node.right_child is None:
+                node.right_child = Node(mid + 1, node.right)
+            self._range_add(node.right_child, ql, qr, val)
+        self._pull(node)
 
-        if i <= node.mid:
-            if not node.leftNode:
-                node.leftNode = TreeNode(node.left, node.mid)
-            self.__update_point(i, val, node.leftNode)
-        else:
-            if not node.rightNode:
-                node.rightNode = TreeNode(node.mid + 1, node.right)
-            self.__update_point(i, val, node.rightNode)
-        self.__pushup(node)                         # 向上更新
+    def range_sum(self, ql, qr):
+        return self._range_sum(self.root, ql, qr)
 
-    def query_interval(self, q_left, q_right):
-        """
-        区间查询：[q_left, q_right] 区间的聚合值
-        """
-        return self.__query_interval(q_left, q_right, self.tree)
-
-    def __query_interval(self, q_left, q_right, node):
-        """
-        递归实现区间查询
-        """
-        if node.left > q_right or node.right < q_left:
-            # 当前节点区间与查询区间无交集
+    def _range_sum(self, node, ql, qr):
+        if qr < node.left or node.right < ql:
             return 0
-        if node.left >= q_left and node.right <= q_right:
-            # 当前节点区间被查询区间完全覆盖
+        if ql <= node.left and node.right <= qr:
             return node.val
 
-        self.__pushdown(node)                       # 下推懒惰标记
+        self._push_down(node)
+        total = 0
+        mid = (node.left + node.right) // 2
+        if ql <= mid and node.left_child is not None:
+            total += self._range_sum(node.left_child, ql, qr)
+        if qr > mid and node.right_child is not None:
+            total += self._range_sum(node.right_child, ql, qr)
+        return total
 
-        res_left = 0
-        res_right = 0
-        if q_left <= node.mid:
-            if not node.leftNode:
-                node.leftNode = TreeNode(node.left, node.mid)
-            res_left = self.__query_interval(q_left, q_right, node.leftNode)
-        if q_right > node.mid:
-            if not node.rightNode:
-                node.rightNode = TreeNode(node.mid + 1, node.right)
-            res_right = self.__query_interval(q_left, q_right, node.rightNode)
-        return self.function(res_left, res_right)   # 返回左右子树元素值的聚合计算结果
 
-    def update_interval(self, q_left, q_right, val):
-        """
-        区间更新：将 [q_left, q_right] 区间内所有元素增加 val
-        """
-        self.__update_interval(q_left, q_right, val, self.tree)
-
-    def __update_interval(self, q_left, q_right, val, node):
-        """
-        递归实现区间更新（区间加法）
-        """
-        if node.left > q_right or node.right < q_left:
-            # 当前节点区间与更新区间无交集
-            return
-
-        if node.left >= q_left and node.right <= q_right:
-            # 当前节点区间被更新区间完全覆盖
-            interval_size = node.right - node.left + 1
-            if node.lazy_tag is not None:
-                node.lazy_tag += val
-            else:
-                node.lazy_tag = val
-            node.val += val * interval_size
-            return
-
-        self.__pushdown(node)                       # 下推懒惰标记
-
-        if q_left <= node.mid:
-            if not node.leftNode:
-                node.leftNode = TreeNode(node.left, node.mid)
-            self.__update_interval(q_left, q_right, val, node.leftNode)
-        if q_right > node.mid:
-            if not node.rightNode:
-                node.rightNode = TreeNode(node.mid + 1, node.right)
-            self.__update_interval(q_left, q_right, val, node.rightNode)
-
-        self.__pushup(node)                         # 向上更新
-
-    def __pushdown(self, node):
-        """
-        懒惰标记下推：将当前节点的延迟更新传递给左右子节点
-        """
-        if node.lazy_tag is None:
-            return
-
-        # 动态创建左右子节点
-        if not node.leftNode:
-            node.leftNode = TreeNode(node.left, node.mid)
-        if not node.rightNode:
-            node.rightNode = TreeNode(node.mid + 1, node.right)
-
-        # 更新左子节点
-        left_size = node.leftNode.right - node.leftNode.left + 1
-        if node.leftNode.lazy_tag is not None:
-            node.leftNode.lazy_tag += node.lazy_tag
-        else:
-            node.leftNode.lazy_tag = node.lazy_tag
-        node.leftNode.val += node.lazy_tag * left_size
-
-        # 更新右子节点
-        right_size = node.rightNode.right - node.rightNode.left + 1
-        if node.rightNode.lazy_tag is not None:
-            node.rightNode.lazy_tag += node.lazy_tag
-        else:
-            node.rightNode.lazy_tag = node.lazy_tag
-        node.rightNode.val += node.lazy_tag * right_size
-
-        node.lazy_tag = None                        # 清除当前节点的懒惰标记
+# 值域大到 10^9 也能轻松处理
+tree = DynamicSegmentTree(10 ** 9)
+tree.range_add(2, 5, 1)              # 下标 2 ~ 5 每个位置 +1
+print(tree.range_sum(2, 5))          # 4
+print(tree.range_sum(0, 10 ** 9))    # 4
+tree.range_add(4, 4, 10)             # 只把下标 4 再加 10
+print(tree.range_sum(4, 4))          # 11
 ```
 
-## 练习题目
+几点说明：
+
+- **为什么 `_pull` 不存在的孩子按 0 处理**：没有创建过的节点意味着从来没有更新走进过它，它的区间和自然是 0。如果题目里未访问节点的初值不是 0（例如「最长连续 1」的初始全是 1），就不能这样偷懒，要么在建树时给缺省值按区间长度初始化，要么先创建再访问。
+- **`_push_down` 会同时创建两个孩子**：加法标记要同时作用于左右两边，只创建一个会丢掉另一半的更新。字典树式的动态开点里「用到才建」，但一旦要下推标记，两边的孩子就都必须存在。
+- **复杂度**：单次操作访问的节点是一条根到叶路径加上区间边界分出的少数节点，共 $O(\log U)$ 个（$U$ 为值域上界）；空间 $O(q \log U)$，其中 $q$ 为操作次数。$U = 10^9$ 时递归深度约 30 层，不用担心栈溢出。
+- **递归是动态开点最常见写法**，代码清晰；也可以写成循环，但需要自己维护路径。
+
+### 2.2 坐标离散化：动态开点的好搭档
+
+很多涉及「大坐标」的题目并不需要知道区间里每个具体整数，只关心**端点之间的相对位置**。例如日程表题目只涉及预订区间的端点、扫描线题目只涉及矩形的上下边界。这时常用的做法是**坐标离散化**：
+
+1. 把所有会用到的端点收集起来（对于半开区间 $[start, end)$，可以收集 $start$ 和 $end$，或收集 $start$ 与 $end - 1$）；
+2. 排序并去重，得到 $m$ 个值；
+3. 用「在排序数组中的下标」作为新的坐标，原来的 $[a, b]$ 就映射成 $[rank(a), rank(b)]$ 这样的小整数区间，于是普通数组线段树就能开了，空间降到 $O(m)$。
+
+需要留心两件事：
+
+- **点还是段**：如果叶子代表「一个坐标点」（如日程表里每天的重叠次数），下标直接对到点即可，更新 $[start, end)$ 对应 $[rank(start), rank(end) - 1]$；如果叶子代表「相邻端点之间的一小段」（如扫描线里的长度），叶子数是 $m - 1$，下标 $i$ 对应区间 $[ys[i], ys[i+1]]$，更新 $[y_1, y_2)$ 对应叶子下标 $[rank(y_1), rank(y_2) - 1]$。
+- **区间长度不是 1**：离散化后下标差 $1$ 不代表实际长度是 $1$，需要真实长度时（如算面积）要用「端点值之差」`ys[right + 1] - ys[left]` 来计算，不能用下标个数代替。
+
+离散化不改变线段树的写法和复杂度，只是把「超大值域」压缩成「最多 $2n$ 个坐标」，让普通数组版线段树也能用；如果坐标还需要在线动态加入（无法预先收集全部端点），动态开点就派上用场了。
+
+### 2.3 其他拓展方向
+
+线段树的变体还有很多，入门阶段知道名字与用途即可，遇到时再查：
+
+- **可持久化线段树（主席树）**：每次修改只复制被改动的那条路径，保留所有历史版本，可用来求区间第 $k$ 大、区间内某值出现次数等。
+- **线段树合并**：把两棵动态开点线段树逐节点合并成一棵，常用于树上 DP、统计子树信息。
+- **二维线段树 / 树套树**：一维区间套一维区间或树状数组，处理二维平面上的范围查询，空间与常数都较大。
+- **迭代（非递归）线段树**：用数组下标和循环代替递归，常数更小，适合「单点修改 + 区间查询」且合并可交换的简单场景。
+
+## 3. 常见易错点
+
+1. **RMQ 的无交集返回值写错**：求和可以返回 0，但最大值如果也返回 0，数组全是负数时就会错。只递归有交集的子树，或对最大值用 $-\infty$、最小值用 $+\infty$。
+2. **区间合并的查询只返回一个 `best`**：这样左右两段无法合并（跨界的答案需要 `suff + pre`）。查询必须返回 `(len, pre, suff, best)` 或整段节点信息，再按左、右顺序合并，顺序不能反。
+3. **合并前缀 / 后缀时漏判「整段为 1」**：求父节点的 `pre` 时，只有左孩子的 `pre == left.len`（左半全是 1）才能把右孩子的 `pre` 接上来；否则父节点的 `pre` 就是 `左.pre`。写成无脑相加是错的。
+4. **区间合并不必用懒标却硬套懒标**：如果题目没有区间赋值，只有单点修改，就不用懒标；如果确实有区间赋值，一定要注意赋值 0 和赋值 1 时 `pre / suff / best` 的取值，以及它覆盖孩子旧标记的规则。
+5. **动态开点 `_pull` 一律按 0 补空孩子**：只有「缺省值为 0」的题目成立。范围最长连续 1 这类初值不为 0 的题，空节点必须按区间长度给初值，或者直接全部建出来。
+6. **动态开点 `_push_down` 只建一个孩子**：标记要同时下推给左右两个孩子，只创建 / 只更新一边会导致另一边永远丢失这次修改；而且 `_pull` 时另一边仍是空节点按 0 算，答案就错了。
+7. **扫描线同 $x$ 事件顺序与结算时机**：每个 $x$ 处应先用「当前覆盖长度 × 与上一个 $x$ 的宽度差」结算面积，再处理该 $x$ 上的事件；同 $x$ 的事件要全部处理完，并且先加后减，避免覆盖次数出现瞬时负数。
+8. **扫描线 / 离散化的下标错位**：叶子代表「小段」时，线段树区间是 $[0, m - 2]$ 而不是 $[0, m - 1]$；一个 $y$ 区间 $[y_l, y_r)$ 对应叶子下标 $[rank(y_l), rank(y_r) - 1]$。多开一个叶子或漏掉 $rank(y_r) - 1$ 的 $-1$ 是扫描线最常见的翻车点。
+9. **坐标离散化后用下标长度当实际长度**：面积、周长类题目里，`ys[i+1] - ys[i]` 才是这一小段的真实长度；直接乘 `1` 或乘 `r - l + 1` 都会得到错误的面积。
+
+## 4. 总结
+
+- 线段树的题型虽多，本质问题只有三个：**节点里多存什么信息、怎么由左右孩子合并、有没有懒惰标记以及标记怎么叠加**。把这三件事想清楚，剩下的只是套 5.5 节的递归框架。
+- **RMQ**：节点存最值，无懒标；注意无交集时不能用 0 当最大值单位元。
+- **单点更新 + 区间查询**：最基础用法，像 5.5 节那样走一条路径改、拆 $O(\log n)$ 个节点查。
+- **区间更新 + 区间查询**：给节点挂懒标；区间加时 `sum += val × len` 或 `mx += val`，区间赋值时整段直接改成对应值，注意「赋值覆盖加法」的叠加顺序。
+- **区间合并**：节点存 `(len, pre, suff, best)`，跨越交界的答案 $= 左.suff + 右.pre$；查询结果必须带完整信息按左右顺序合并。
+- **扫描线**：按 $x$ 扫描，事件是区间 $+1 / -1$，线段树维护 `cover` 与 `covered_len`；坐标要先离散化，叶子代表「段」。
+- **动态开点**：值域极大时只创建访问到的节点，时间 $O(\log U)$、空间 $O(q \log U)$；`_push_down` 时两个孩子都要建，`_pull` 时空孩子能否按 0 处理取决于题目初值。
+
+## 练一练
+
+### 0731. 我的日程安排表 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/my-calendar-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/my-calendar-ii.md)
+
+- **题意**：实现 `MyCalendarTwo` 类，`book(start, end)` 表示预订半开区间 `[start, end)` 的日程。如果加入后**不会**有任何一个时刻被 $3$ 个及以上日程同时占用，则成功预订并返回 `true`（允许重叠 $2$ 次），否则拒绝并返回 `false`。
+- **提示**：同 0732 的「区间加法」模型，但要求任意时刻重叠次数不超过 2。每次 `book` 先查询区间 `[start, end - 1]` 的当前最大值：若最大值 $\ge 2$ 则拒绝；否则把整段 `range_add(+1)` 后返回 `true`。需要维护「区间最大值 + 加法懒标」的懒标线段树；坐标可达 $10^9$，用动态开点或先离线收集所有端点做离散化。注意若查询最大值等于 2 再加 1 就超过限制了，判断条件是 `max >= 2` 而不是 `> 2`。
+
+### 0850. 矩形面积 II
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/rectangle-area-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/rectangle-area-ii.md)
+
+- **题意**：给定 $n$ 个矩形 `rectangles[i] = [x1, y1, x2, y2]`，求所有矩形覆盖的总面积（重叠部分只算一次），答案对 $10^9 + 7$ 取模。
+- **提示**：扫描线 + 线段树的标准题。把每个矩形拆成 $x_1$ 处对 $y$ 区间 $[y_1, y_2)$ 加 $1$、$x_2$ 处减 $1$ 两个事件；对 $y$ 端点离散化，线段树每个节点维护 `cover`（整段被覆盖次数）与 `covered_len`（实际被覆盖的长度）：`cover > 0` 时 `covered_len = ys[right + 1] - ys[left]`，否则由左右孩子合并，叶子为 0。按 $x$ 扫描时先用当前 `covered_len × dx` 累加面积，再处理事件。注意叶子代表的是「段」不是「点」。
+
+### 0218. 天际线问题
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/the-skyline-problem/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/the-skyline-problem.md)
+
+- **题意**：给定建筑物的三元组 `buildings[i] = [left_i, right_i, height_i]`（$left_i < right_i < left_{i+1}$），返回由这些建筑物形成的天际线的关键点列表 `[[x, height], ...]`（高度发生变化的位置及其新高度）。
+- **提示**：仍是扫描线：把每个建筑拆成 $x = left_i$ 处加入高度、$x = right_i$ 处移除高度两个事件，按 $x$ 排序。由于建筑之间有严格不相交的左端点，同一 $x$ 上可以「先加后查 / 处理完所有事件再查」。最省事的写法是用最大堆配合延迟删除维护当前最大高度，高度变化时记录关键点；若用线段树，就在离散化后的 $x$ 坐标上维护每个位置的当前最大高度（节点挂一个 multiset 或覆盖高度集合），每处理完同一 $x$ 的所有事件后读取全局最大值，与上一个关键点高度不同则记录。注意输出的是「高度发生变化处的右端点」对应的点，如 `[2, 10]` 表示在 $x = 2$ 处高度变为 10。
 
 - [线段树题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E7%BA%BF%E6%AE%B5%E6%A0%91%E9%A2%98%E7%9B%AE)
 
@@ -232,4 +326,3 @@ class SegmentTree:
 - 【博文】[线段树 - OI Wiki](https://oi-wiki.org/ds/seg/)
 - 【博文】[线段树的 python 实现 - 年糕的博客 - CSDN博客](https://blog.csdn.net/qq_33935895/article/details/102806357)
 - 【博文】[线段树 从入门到进阶 - Dijkstra·Liu - 博客园](https://www.cnblogs.com/dijkstra2003/p/9676729.html)
-
