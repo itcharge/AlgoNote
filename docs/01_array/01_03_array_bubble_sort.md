@@ -1,3 +1,5 @@
+冒泡排序是大多数人接触的第一个排序算法，它的思路只有一句话：**相邻两个元素比大小，大的往后挪**。一遍扫过去，最大的数就被「推」到了最后；重复 n−1 遍，整个数组就有序了。它效率不高，但过程非常直观，适合用来建立「每一趟在做什么」的手感。
+
 ## 1. 冒泡排序算法思想
 
 > **冒泡排序（Bubble Sort）基本思想**：
@@ -17,31 +19,31 @@
 
 @tab <1>
 
-![冒泡排序 1](https://qcdn.itcharge.cn/images/202308152226863.png)
+![冒泡排序 1](https://qcdn.itcharge.cn/images/202308152226863.svg)
 
 @tab <2>
 
-![冒泡排序 2](https://qcdn.itcharge.cn/images/202308152227763.png)
+![冒泡排序 2](https://qcdn.itcharge.cn/images/202308152227763.svg)
 
 @tab <3>
 
-![冒泡排序 3](https://qcdn.itcharge.cn/images/202308152227002.png)
+![冒泡排序 3](https://qcdn.itcharge.cn/images/202308152227002.svg)
 
 @tab <4>
 
-![冒泡排序 4](https://qcdn.itcharge.cn/images/202308152227621.png)
+![冒泡排序 4](https://qcdn.itcharge.cn/images/202308152227621.svg)
 
 @tab <5>
 
-![冒泡排序 5](https://qcdn.itcharge.cn/images/202308152227175.png)
+![冒泡排序 5](https://qcdn.itcharge.cn/images/202308152227175.svg)
 
 @tab <6>
 
-![冒泡排序 6](https://qcdn.itcharge.cn/images/202308152227578.png)
+![冒泡排序 6](https://qcdn.itcharge.cn/images/202308152227578.svg)
 
 @tab <7>
 
-![冒泡排序 7](https://qcdn.itcharge.cn/images/202308152228488.png)
+![冒泡排序 7](https://qcdn.itcharge.cn/images/202308152228488.svg)
 
 :::
 
@@ -61,9 +63,14 @@
    4. 完成后，次大元素已位于倒数第二位。
 3. 持续进行上述冒泡过程，每一趟比较的元素个数递减，直到某一趟未发生任何交换，说明数组已完全有序，排序结束。
 
+> **两个常见疑问**：
+>
+> - **为什么最多只要 $n - 1$ 趟**：每完成一趟，就有 $1$ 个元素落到了最终位置；剩下的未排序区间缩到 $1$ 个元素时，它自然也在正确位置上。
+> - **为什么要记录 `swapped`**：如果某一趟一次交换都没发生，说明相邻元素全都已经有序，可以提前结束。对基本有序的数组，这让最好情况只需要一趟（$O(n)$），而不是白跑 $n - 1$ 趟。
+
 以数组 $[5, 2, 3, 6, 1, 4]$ 为例，演示一下冒泡排序的算法步骤。
 
-![冒泡排序的算法步骤](https://qcdn.itcharge.cn/images/20230816154510.png)
+![冒泡排序的算法步骤](https://qcdn.itcharge.cn/images/20230816154510.svg)
 
 ## 3. 冒泡排序代码实现
 
@@ -99,7 +106,7 @@ class Solution:
 | **最坏时间复杂度** | $O(n^2)$ | 数组逆序，需要 $n$ 趟遍历 |
 | **平均时间复杂度** | $O(n^2)$ | 一般情况下的复杂度 |
 | **空间复杂度** | $O(1)$ | 原地排序，只使用常数空间 |
-| **稳定性** | 稳定 | 相等元素相对位置不变 |
+| **稳定性** | 稳定 | 只有 `nums[j] > nums[j + 1]` 时才交换，相等元素不会被交换，相对位置不变 |
 
 **适用场景**：
 
@@ -113,10 +120,21 @@ class Solution:
 - **优点**：实现简单，稳定排序，空间复杂度低。
 - **缺点**：时间复杂度高，交换次数多。
 
-## 练习题目
+## 练一练
 
-- [0912. 排序数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)（冒泡排序会超时，仅作练习）
-- [0283. 移动零](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/move-zeroes.md)（冒泡排序会超时，仅作练习）
+### 0912. 排序数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/sort-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)
+
+- **题意**：给你一个整数数组 `nums`，请将它按升序排列并返回。
+- **提示**：用冒泡排序可以写对，但 $O(n^2)$ 会超时，只用来练习；提交时请换成本章的归并、快速或堆排序（$O(n \log n)$）。
+
+### 0283. 移动零
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/move-zeroes/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/move-zeroes.md)
+
+- **题意**：把数组中的所有 `0` 移到末尾，同时保持非零元素的相对顺序，且必须原地操作。
+- **提示**：可以借用冒泡的思想——把 `0` 当成最大的元素，遇到 `0` 就与后面的非零元素交换，一趟趟把 `0` 冒到末尾；更快的做法是双指针：慢指针指向「下一个非零元素该放的位置」，快指针遇到非零元素就与慢指针交换。
 
 - [排序算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
 
