@@ -1,3 +1,5 @@
+上一节学的栈是「后进先出」——最后放进来的最先出去。队列正好反过来：**先进先出**，先来排队的先办完。生活里的排队买票、打印机等待打印的文件、操作系统里等 CPU 的任务，都是队列。这一篇讲队列的结构、三种实现（普通顺序队列、循环队列、链式队列），以及它为什么在程序里到处出现。
+
 ## 1. 队列简介
 
 > **队列（Queue）**：一种线性表数据结构，遵循「先进先出（FIFO）」原则，只允许在一端插入元素（队尾），在另一端删除元素（队头）。
@@ -21,7 +23,15 @@
 
 下图展示了队列结构和操作方式。
 
-![队列结构](https://qcdn.itcharge.cn/images/202405092254785.png)
+和上一节的栈对照一下：
+
+| 对比项 | 栈 | 队列 |
+| --- | --- | --- |
+| 进出原则 | 后进先出（LIFO） | 先进先出（FIFO） |
+| 操作位置 | 只在栈顶进出 | 队尾进、队头出 |
+| 典型应用 | 括号匹配、表达式求值、递归 | 任务排队、广度优先搜索 |
+
+![队列结构](https://qcdn.itcharge.cn/images/202405092254785.svg)
 
 ## 2. 队列的实现方式
 
@@ -38,7 +48,7 @@
 
 #### 2.1.1 顺序存储队列的基本描述
 
-![顺序存储队列](https://qcdn.itcharge.cn/images/202405092254909.png)
+![顺序存储队列](https://qcdn.itcharge.cn/images/202405092254909.svg)
 
 为简化实现，我们约定：队头指针 $self.front$ 指向队头元素的前一个位置，队尾指针 $self.rear$ 指向队尾元素所在位置。
 
@@ -129,6 +139,8 @@ class Queue:
 
 在上一节的顺序队列实现中，队列满时（$self.rear == self.size - 1$）就无法再插入新元素，即使前面有空位也无法利用，导致「假溢出」问题。
 
+例如容量为 5 的数组，先入队 3 个元素再全部出队，此时 `front` 和 `rear` 都来到下标 2 附近，数组前面 0、1、2 的位置明明空着，却不能再入队新元素了。
+
 为解决这个问题，常用两种方法：
 
 - **方法一：每次出队后整体前移元素**  
@@ -169,7 +181,7 @@ class Queue:
 - **获取队头元素**：$self.queue[(self.front + 1) \mod self.size]$
 - **获取队尾元素**：$self.queue[self.rear]$
 
-![顺序存储循环队列](https://qcdn.itcharge.cn/images/202405092254537.png)
+![顺序存储循环队列](https://qcdn.itcharge.cn/images/202405092254537.svg)
 
 #### 2.2.2 顺序存储循环队列的实现代码
 
@@ -262,7 +274,7 @@ class Queue:
 
 #### 2.3.1 链式存储队列的基本描述
 
-![链式存储队列](https://qcdn.itcharge.cn/images/202405092255125.png)
+![链式存储队列](https://qcdn.itcharge.cn/images/202405092255125.svg)
 
 约定：$self.front$ 指向队头元素前一个位置，$self.rear$ 指向队尾元素。
 
@@ -363,11 +375,28 @@ class Queue:
    - 在多终端的计算机系统中，多个用户可能同时请求使用 CPU。操作系统会根据请求到达的先后顺序，将这些请求排成一个队列，每次优先分配 CPU 给队头的用户。当该用户的程序运行结束或时间片用完后，将其移出队列，再将 CPU 分配给新的队头用户。这样既保证了多用户的公平性，也确保了 CPU 的高效利用。
    - 此外，像 Linux 的环形缓冲区、高性能队列 Disruptor，以及 iOS 多线程中的 GCD、NSOperationQueue 等，底层都大量采用了队列结构来实现高效的数据和任务管理。
 
-## 练习题目
+## 练一练
 
-- [0622. 设计循环队列](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/design-circular-queue.md)
-- [0346. 数据流中的移动平均值](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/moving-average-from-data-stream.md)
-- [0225. 用队列实现栈](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/implement-stack-using-queues.md)
+### 0622. 设计循环队列
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/design-circular-queue/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/design-circular-queue.md)
+
+- **题意**：设计一个容量为 `k` 的循环队列，支持入队、出队、取队头、取队尾和判空判满。
+- **提示**：就是 2.2 节的实现。关键是区分队空和队满，常用「浪费一个位置」的方法。
+
+### 0346. 数据流中的移动平均值
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/moving-average-from-data-stream/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/moving-average-from-data-stream.md)
+
+- **题意**：不断有数字加入数据流，计算最近 `size` 个数字的平均值。
+- **提示**：用一个队列保存最近 `size` 个数：新数入队，超过 `size` 就出队一个；同时维护窗口内的和。
+
+### 0225. 用队列实现栈
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/implement-stack-using-queues/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/implement-stack-using-queues.md)
+
+- **题意**：只用两个队列，实现栈的 `push`、`pop`、`top`、`empty` 操作。
+- **提示**：入栈时，把新元素放进空队列，再把另一个队列的元素全部搬过来，这样队头就是栈顶。
 
 - [队列基础题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E9%98%9F%E5%88%97%E5%9F%BA%E7%A1%80%E9%A2%98%E7%9B%AE)
 

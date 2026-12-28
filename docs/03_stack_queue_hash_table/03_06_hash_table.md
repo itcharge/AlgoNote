@@ -1,3 +1,5 @@
+数组按下标取值很快，但「给我一个值，它在不在数组里」就只能逐个数检查。哈希表换了一个角度：**不按位置找，而是用值直接算出位置**。把 key 交给一个「哈希函数」，算出一个下标，看一眼那个格子就知道在不在。平均来看，查找、插入、删除都是 $O(1)$——Python 里的 `dict` 和 `set` 底层就是哈希表。这一篇讲清楚哈希函数怎么设计、冲突怎么处理。
+
 ## 1. 哈希表简介
 
 > **哈希表（Hash Table）**，又称散列表，是一种能通过关键码（Key）直接访问数据的结构。
@@ -11,7 +13,7 @@
 
 如下图所示为哈希表的原理示意：
 
-![哈希表](https://qcdn.itcharge.cn/images/202405092317578.png)
+![哈希表](https://qcdn.itcharge.cn/images/202405092317578.svg)
 
 以图中为例，假设哈希函数为 $Hash(key) = key // 1000$（$//$ 表示整除），则哈希表的插入和查找过程如下：
 
@@ -23,8 +25,6 @@
 哈希表在实际生活中也有广泛应用，例如「查字典」：
 
 查找 **「赞」** 这个字时，我们根据拼音索引 `zan` 查到页码 $599$，然后翻到第 $599$ 页即可查看解释。
-
-![查字典](https://qcdn.itcharge.cn/images/20220111174223.png)
 
 在这个例子中：
 
@@ -47,7 +47,11 @@
 
 在实际应用中，关键字类型可能为数字、字符串、浮点数、大整数，甚至多种类型的组合。通常会先将各种类型的关键字转换为整数，再通过哈希函数映射到哈希表中。
 
-针对整数类型关键字，常见的哈希函数设计方法包括：直接定址法、除留余数法、平方取中法、基数转换法、数字分析法、折叠法、随机数法、乘积法、点积法等。下面介绍几种常用方法：
+针对整数类型关键字，常见的哈希函数设计方法包括：直接定址法、除留余数法、平方取中法、基数转换法、数字分析法、折叠法、随机数法、乘积法、点积法等。下面用一张图先看其中常用的四种：
+
+![哈希函数的四种常见构造方法：直接定址、除留余数、平方取中、基数转换](https://qcdn.itcharge.cn/images/fig-3-02.svg)
+
+下面分别介绍：
 
 ### 2.1 直接定址法
 
@@ -73,7 +77,7 @@
 
 | 索引 | 00  | 01  | 02  | 03  | 04  | 05  | 06  | 07  | 08  | 09  | 10  |
 | :--: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| 数据 | 88  | 111 |     | 432 | 92  |  5  | 193 |     | 128 |     |     |
+| 数据 | 88  | 111 |     | 432 | 92  |  5  | 193 | 128 |     |     |     |
 
 ### 2.3 平方取中法
 
@@ -98,6 +102,8 @@ $343246_{13} = 3 \times 13^5 + 4 \times 13^4 + 3 \times 13^3 + 2 \times 13^2 + 4
 
 因此，必须采用一定的策略来解决哈希冲突。常见的哈希冲突解决方法主要有两大类：**开放地址法（Open Addressing）** 和 **链地址法（Chaining）**。
 
+![哈希冲突：两个不同的 key 算出了同一个下标](https://qcdn.itcharge.cn/images/fig-3-01.svg)
+
 ### 3.1 开放地址法
 
 > **开放地址法（Open Addressing）**：当哈希冲突发生时，通过探查哈希表中的其他「空地址」来存放冲突元素，直到找到空位为止。
@@ -119,7 +125,7 @@ $343246_{13} = 3 \times 13^5 + 4 \times 13^4 + 3 \times 13^3 + 2 \times 13^2 + 4
 
 如下图所示：
 
-![开放地址法](https://qcdn.itcharge.cn/images/202405092318809.png)
+![开放地址法](https://qcdn.itcharge.cn/images/202405092318809.svg)
 
 ### 3.2 链地址法
 
@@ -134,7 +140,7 @@ $343246_{13} = 3 \times 13^5 + 4 \times 13^4 + 3 \times 13^3 + 2 \times 13^2 + 4
 
 举例：将 $keys = [88, 60, 65, 69, 90, 39, 07, 06, 14, 44, 52, 70, 21, 45, 19, 32]$ 依次插入哈希表，哈希函数 $Hash(key) = key \mod 13$，表长 $m=13$。采用链地址法，插入结果如下图：
 
-![链地址法](https://qcdn.itcharge.cn/images/202405092319327.png)
+![链地址法](https://qcdn.itcharge.cn/images/202405092319327.svg)
 
 与开放地址法相比，链地址法虽然需要额外的链表节点存储空间，但能有效降低插入和查找时的平均查找长度。因为链地址法只需比较哈希地址相同的元素，而开放地址法可能需要探查多个不同地址的元素。
 
@@ -155,14 +161,49 @@ $343246_{13} = 3 \times 13^5 + 4 \times 13^4 + 3 \times 13^3 + 2 \times 13^2 + 4
 
 合理的哈希函数设计与高效的冲突解决策略，是哈希表高性能的关键所在。
 
-## 练习题目
+## 练一练
 
-- [0217. 存在重复元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/contains-duplicate.md)
-- [0219. 存在重复元素 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/contains-duplicate-ii.md)
-- [0036. 有效的数独](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/valid-sudoku.md)
-- [0349. 两个数组的交集](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/intersection-of-two-arrays.md)
-- [0350. 两个数组的交集 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/intersection-of-two-arrays-ii.md)
-- [0706. 设计哈希映射](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/design-hashmap.md)
+### 0217. 存在重复元素
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/contains-duplicate/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/contains-duplicate.md)
+
+- **题意**：判断数组中是否有元素至少出现两次。
+- **提示**：边遍历边把元素放进 `set`，如果某个元素已经在集合里，直接返回 `True`；也可以用哈希表记出现次数。
+
+### 0219. 存在重复元素 II
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/contains-duplicate-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/contains-duplicate-ii.md)
+
+- **题意**：判断是否存在两个相同元素，它们的下标之差不超过 `k`。
+- **提示**：哈希表记录「元素 → 最近一次出现的下标」，遍历时比较当前下标与上次下标之差。
+
+### 0036. 有效的数独
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/valid-sudoku/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/valid-sudoku.md)
+
+- **题意**：判断一个 `9×9` 的数独棋盘（空格用 `.` 表示）是否有效：每行、每列、每个 `3×3` 宫格内数字 `1-9` 不能重复。
+- **提示**：用三个哈希集合分别记录「第 i 行出现过哪些数」「第 j 列出现过哪些数」「第 (i//3, j//3) 宫格出现过哪些数」。
+
+### 0349. 两个数组的交集
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/intersection-of-two-arrays/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/intersection-of-two-arrays.md)
+
+- **题意**：返回两个数组的交集，结果中的元素不重复。
+- **提示**：把 `nums1` 放进 `set`，再遍历 `nums2` 看元素是否在集合里。
+
+### 0350. 两个数组的交集 II
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/intersection-of-two-arrays-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/intersection-of-two-arrays-ii.md)
+
+- **题意**：返回两个数组的交集，重复元素按出现次数分别计算（不考虑结果顺序）。
+- **提示**：用哈希表统计一个数组中各元素出现的次数，再遍历另一个数组，遇到就取用一次并让计数减一。
+
+### 0706. 设计哈希映射
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/design-hashmap/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/design-hashmap.md)
+
+- **题意**：不使用内置哈希库，自己实现一个哈希映射（支持 `put`、`get`、`remove`）。
+- **提示**：用一个「数组 + 链表」就是 3.2 的链地址法；或者用个大数组配合取模当桶，冲突时用线性探查。
 
 - [哈希表题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%93%88%E5%B8%8C%E8%A1%A8%E9%A2%98%E7%9B%AE)
 
