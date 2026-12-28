@@ -1,6 +1,8 @@
+字符串可以看成「字符组成的数组」，但它比数组多了一些自己的讲究：怎么比较两个字符串的大小、编码是怎么回事、文本里怎么找另一个文本（字符串匹配）。这一篇把字符串的基础概念、比较规则、存储方式和常见匹配算法一次讲清，后面 4.2 起的字符串专题都会用到。
+
 ## 1. 字符串简介
 
-> **字符串（String）**：简称为串，由零个或多个字符组成的有限序列，常记为 $s = a_1a_2…a_n(0 \le n \lneqq	 \infty)$。
+> **字符串（String）**：简称为串，由零个或多个字符组成的有限序列，常记为 $s = a_1a_2…a_n$，其中 $0 \le n < \infty$。
 
 ### 1.1 字符串常见概念
 
@@ -20,7 +22,7 @@ str = "Hello World"
 
 在示例代码中，$str$ 是一个字符串的变量名称，`Hello World` 则是该字符串的值，字符串的长度为 $11$。该字符串的表示如下图所示：
 
-![字符串](https://qcdn.itcharge.cn/images/20240511114722.png)
+![字符串](https://qcdn.itcharge.cn/images/20240511114722.svg)
 
 字符串与数组相似，都使用 **名称[下标]** 方式访问元素。
 
@@ -125,7 +127,7 @@ Unicode 能够为世界上所有文字和符号分配唯一编码。实际存储
 
 如下图所示：
 
-![字符串的顺序存储](https://qcdn.itcharge.cn/images/20240511114747.png)
+![字符串的顺序存储](https://qcdn.itcharge.cn/images/20240511114747.svg)
 
 在顺序存储结构中，每个字符都有唯一的下标索引，索引从 $0$ 开始，到 $\text{字符串长度} - 1$ 结束。每个下标对应一个字符元素。
 
@@ -139,7 +141,7 @@ Unicode 能够为世界上所有文字和符号分配唯一编码。实际存储
 
 如下图所示：
 
-![字符串的链式存储](https://qcdn.itcharge.cn/images/20240511114804.png)
+![字符串的链式存储](https://qcdn.itcharge.cn/images/20240511114804.svg)
 
 链式存储结构通过指针将分散的存储单元连接起来，逻辑上形成一个完整的字符串。其优点是插入、删除操作灵活，但随机访问效率较低。
 
@@ -299,17 +301,32 @@ Unicode 能够为世界上所有文字和符号分配唯一编码。实际存储
 - $m$ 表示单个模式串长度
 - $k$ 表示所有模式串的总长度
 
-需要特别指出的是，绝大多数高效的多模式串匹配算法都依赖于一种基础数据结构： **字典树（Trie Tree）**。其中，著名的 **Aho-Corasick 自动机（AC 自动机）算法**，正是将「KMP 算法」与
-「字典树」结构结合的产物，也是目前多模式串匹配中最常用、最有效的算法之一。
+需要特别指出的是，绝大多数高效的多模式串匹配算法都依赖于一种基础数据结构： **字典树（Trie Tree）**。其中，著名的 **Aho-Corasick 自动机（AC 自动机）算法**，正是将「KMP 算法」与「字典树」结构结合的产物，也是目前多模式串匹配中最常用、最有效的算法之一。
 
 因此，学习多模式匹配算法时，重点应掌握 **字典树** 及 **AC 自动机算法** 的原理与实现。
 
+## 练一练
 
-## 练习题目
+### 0125. 验证回文串
 
-- [0125. 验证回文串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/valid-palindrome.md)
-- [0344. 反转字符串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/reverse-string.md)
-- [0557. 反转字符串中的单词 III](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/reverse-words-in-a-string-iii.md)
+（简单）｜[力扣原题](https://leetcode.cn/problems/valid-palindrome/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/valid-palindrome.md)
+
+- **题意**：只考虑字母和数字字符并忽略大小写，判断一个字符串正着读和倒着读是否相同。
+- **提示**：先把字符串清洗成只剩小写字母和数字，再用左右两个指针向中间逐一比较（双指针的用法回顾 1.15 节）。
+
+### 0344. 反转字符串
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/reverse-string/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/reverse-string.md)
+
+- **题意**：给定字符数组 `s`，原地把它反转。
+- **提示**：对撞指针：交换首尾字符，向中间靠拢，直到两个指针相遇。
+
+### 0557. 反转字符串中的单词 III
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/reverse-words-in-a-string-iii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/reverse-words-in-a-string-iii.md)
+
+- **题意**：反转字符串中每个单词内部的字符顺序，单词之间仍用一个空格分隔。
+- **提示**：按空格切分后逐个单词反转，再拼回去；或者一次遍历，遇到空格就反转刚刚经过的那个单词。
 
 
 - [字符串基础题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%9F%BA%E7%A1%80%E9%A2%98%E7%9B%AE)
