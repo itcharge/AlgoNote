@@ -1,3 +1,5 @@
+前面的线性 DP、双串 DP 和背包问题，状态都是「走到第几个位置 / 前几件物品」。这一篇再换一种视角：状态直接描述**一段区间** $[i, j]$，问「只考虑这段区间时，最优解是多少」。这类题典型地问法是「在区间里合并 / 消除 / 匹配，最多得多少分、最少花多少代价」。它和前几篇最大的不同在于遍历顺序：$dp[i][j]$ 依赖的是比它更短的区间，所以不能从左上往右下按行填，而要**先算短区间、再算长区间**。本篇先用最长回文子序列讲清单区间扩展，再用戳气球讲透「枚举分割点」的合并型区间 DP。
+
 ## 1. 区间动态规划简介
 
 > **区间动态规划（区间 DP）**：是一类以区间为阶段、以区间的左右端点为状态的动态规划方法。它常用于解决「在一段区间内进行某种操作，使得总代价最小或总价值最大」这类问题。区间 DP 的核心思想是：先解决小区间的最优解，再逐步合并得到大区间的最优解，最终得到整个区间的最优解。
@@ -8,6 +10,8 @@
 
 1. **单区间扩展型**：通过在区间 $[i + 1, j - 1]$ 的基础上，向两侧扩展得到 $[i, j]$，例如回文串、石子合并等问题。
 2. **多区间合并型**：将区间 $[i, j]$ 拆分为两个或多个更小的区间（如 $[i, k]$ 和 $[k + 1, j]$），通过合并这些小区间的最优解得到大区间的最优解。
+
+区间 DP 还有一个共同的注意点：$dp[i][j]$ 只在 $i \le j$（上三角）有意义，而且它依赖的区间总比它短。所以填表顺序要保证「短区间先算出」，常见两种写法：按**区间长度**从小到大枚举；或者让左端点 $i$ 从 $n - 1$ 倒着走、右端点 $j$ 从 $i + 1$ 正着走。
 
 接下来，我们将分别介绍这两类区间 DP 问题的基本解题思路。
 
@@ -30,11 +34,15 @@
 对应代码如下：
 
 ```python
-for i in range(size - 1, -1, -1):       # 枚举区间起点
-    for j in range(i + 1, size):        # 枚举区间终点
+for i in range(size):                   # 先初始化长度为 1 的区间
+    dp[i][i] = cost[i][i]
+for i in range(size - 1, -1, -1):       # 枚举区间起点（倒序）
+    for j in range(i + 1, size):        # 枚举区间终点（正序）
         # 状态转移方程，计算转移到更大区间后的最优值
         dp[i][j] = max(dp[i + 1][j - 1], dp[i + 1][j], dp[i][j - 1]) + cost[i][j]
 ```
+
+这样写为什么不会用到还没算的值？因为 $i$ 倒序时，第 $i + 1$ 行整行都比第 $i$ 行先算完；$j$ 正序时，同一行的 $dp[i][j - 1]$ 也已经在左边算好了。
 
 ### 2.2 第 2 类区间 DP 问题的基本思路
 
@@ -59,16 +67,16 @@ $$
 对应代码如下：
 
 ```python
-for l in range(1, n):               # 枚举区间长度
-    for i in range(n):              # 枚举区间起点
-        j = i + l - 1               # 根据起点和长度得到终点
-        if j >= n:
-            break
+for length in range(2, n + 1):      # 枚举区间长度（长度 1 没有分割点，从 2 开始）
+    for i in range(n - length + 1): # 枚举区间起点
+        j = i + length - 1          # 根据起点和长度得到终点
         dp[i][j] = float('-inf')    # 初始化 dp[i][j]
-        for k in range(i, j + 1):   # 枚举区间分割点
-            # 状态转移方程，计算合并区间后的最优值
+        for k in range(i, j):       # 枚举分割点：分成 [i, k] 和 [k + 1, j]
+            # 状态转移方程，计算合并两个子区间后的最优值
             dp[i][j] = max(dp[i][j], dp[i][k] + dp[k + 1][j] + cost[i][j])
 ```
+
+注意两个边界：区间长度从 $2$ 开始枚举（长度 $1$ 没有分割点）；分割点 $k$ 只取到 $j - 1$（若 $k = j$，右子区间会变成空的 $[j + 1, j]$）。使用模板前还要先按题意初始化长度为 $1$ 的区间 `dp[i][i]`。
 
 ## 3. 区间 DP 问题的应用
 
@@ -124,20 +132,28 @@ for l in range(1, n):               # 枚举区间长度
 
 ###### 3. 状态转移方程
 
-我们对区间 $[i, j]$ 边界位置上的字符 $s[i]$ 与 $s[j]$ 进行分类讨论：
+我们对区间 $[i, j]$ 两端边界上的字符 $s[i]$ 与 $s[j]$ 分类讨论：
 
-1. 如果 $s[i] = s[j]$，则 $dp[i][j]$ 为区间 $[i + 1, j - 1]$ 范围内最长回文子序列长度 + $2$，即 $dp[i][j] = dp[i + 1][j - 1] + 2$。
-2. 如果 $s[i] \ne s[j]$，则 $dp[i][j]$ 取决于以下两种情况，取其最大的一种：
-	1. 加入 $s[i]$ 所能组成的最长回文子序列长度，即：$dp[i][j] = dp[i][j - 1]$。
-	2. 加入 $s[j]$ 所能组成的最长回文子序列长度，即：$dp[i][j] = dp[i - 1][j]$。
+1. 如果 $s[i] = s[j]$：这两个字符可以一个放最左、一个放最右，包住区间 $[i + 1, j - 1]$ 里的最长回文子序列，长度多 $2$，即 $dp[i][j] = dp[i + 1][j - 1] + 2$。
+2. 如果 $s[i] \ne s[j]$：这两个字符不可能同时出现在同一个回文子序列的两端，所以最多只能用一个，取下面两种情况的较大值：
+   1. 不要 $s[i]$，答案来自区间 $[i + 1, j]$：$dp[i + 1][j]$；
+   2. 不要 $s[j]$，答案来自区间 $[i, j - 1]$：$dp[i][j - 1]$。
 
 则状态转移方程为：
 
-$dp[i][j] = \begin{cases} max \lbrace dp[i + 1][j - 1] + 2 \rbrace & s[i] = s[j]  \cr max \lbrace dp[i][j - 1], dp[i - 1][j] \rbrace & s[i] \ne s[j] \end{cases}$
+$$
+dp[i][j] = \begin{cases}
+dp[i + 1][j - 1] + 2, & s[i] = s[j] \\
+\max\{dp[i + 1][j],\ dp[i][j - 1]\}, & s[i] \ne s[j]
+\end{cases}
+$$
+
+> 为什么不用再考虑「同时不要 $s[i]$ 和 $s[j]$」？因为区间 $[i + 1, j - 1]$ 本身就包含在 $[i + 1, j]$ 和 $[i, j - 1]$ 里，它的答案不会更大，不必单独列出来。
 
 ###### 4. 初始条件
 
-- 单个字符的最长回文序列是 $1$，即 $dp[i][i] = 1$。
+- 单个字符的最长回文子序列长度是 $1$，即 $dp[i][i] = 1$。
+- 空区间的长度为 $0$。代码里 $dp[i + 1][i]$ 落在下三角，默认就是 $0$，所以 $j = i + 1$ 且 $s[i] = s[j]$ 时也能正确得到 $dp[i][j] = 0 + 2 = 2$。
 
 ###### 5. 最终结果
 
@@ -145,19 +161,25 @@ $dp[i][j] = \begin{cases} max \lbrace dp[i + 1][j - 1] + 2 \rbrace & s[i] = s[j]
 
 根据我们之前定义的状态，$dp[i][j]$ 表示为：字符串 $s$ 在区间 $[i, j]$ 范围内的最长回文子序列长度。所以最终结果为 $dp[0][size - 1]$。
 
+以示例 1 的 `s = "bbbab"` 为例，按区间长度从短到长填出来的表如下：
+
+![区间 DP 填表顺序](https://qcdn.itcharge.cn/images/fig-8-07.svg)
+
 ##### 思路 1：代码
 
 ```python
 class Solution:
     def longestPalindromeSubseq(self, s: str) -> int:
         size = len(s)
-        dp = [[0 for _ in range(size)] for _ in range(size)]
+        dp = [[0] * size for _ in range(size)]
         for i in range(size):
-            dp[i][i] = 1
+            dp[i][i] = 1  # 单个字符本身是长度 1 的回文子序列
 
+        # i 从右往左、j 从左往右，保证用到的更短区间都已算好
         for i in range(size - 1, -1, -1):
             for j in range(i + 1, size):
                 if s[i] == s[j]:
+                    # 下三角默认是 0，正好代表空区间 dp[i + 1][i] = 0
                     dp[i][j] = dp[i + 1][j - 1] + 2
                 else:
                     dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
@@ -214,9 +236,11 @@ coins = 1*1*5 +  1*5*1 = 10
 
 ##### 思路 1：动态规划
 
-根据题意，如果 $i - 1$ 或 $i + 1$ 超出了数组的边界，那么就当它是一个数字为 $1$ 的气球。我们可以预先在 $nums$ 的首尾位置，添加两个数字为 $1$ 的虚拟气球，这样变成了 $n + 2$ 个气球，气球对应编号也变为了 $0 \sim n + 1$。
+根据题意，如果 $i - 1$ 或 $i + 1$ 超出了数组的边界，那么就当它是一个数字为 $1$ 的气球。我们可以预先在 $nums$ 的首尾位置，添加两个数字为 $1$ 的虚拟气球，这样变成了 $n + 2$ 个气球，气球对应编号也变为了 $0 \sim n + 1$。记补齐后的数组为 $arr$，即 $arr[0] = arr[n + 1] = 1$，$arr[1..n] = nums$。
 
-对应问题也变成了：给定 $n + 2$ 个气球，每个气球上有 $1$ 个数字，代表气球上的硬币数量，当我们戳破气球 $nums[i]$ 时，就能得到对应 $nums[i - 1] \times nums[i] \times nums[i + 1]$ 枚硬币。现在要戳破 $0 \sim n + 1$ 之间的所有气球（不包括编号 $0$ 和编号 $n + 1$ 的气球），请问最多能获得多少枚硬币？
+对应问题也变成了：给定 $n + 2$ 个气球，每个气球上有 $1$ 个数字，代表气球上的硬币数量，当我们戳破气球 $arr[i]$ 时，就能得到 $arr[i - 1] \times arr[i] \times arr[i + 1]$ 枚硬币。现在要戳破 $1 \sim n$ 之间的所有气球（编号 $0$ 和编号 $n + 1$ 的两个虚拟气球不戳），请问最多能获得多少枚硬币？
+
+> 关键思路：正着模拟「先戳哪个」很难写出转移方程；反过来想「**最后**戳破的是哪个」。设区间 $(i, j)$ 中最后戳破的气球编号为 $k$：在它被戳破的那一刻，$(i, j)$ 里只剩下它一个，左右邻居正是边界 $i$ 和 $j$，所以它带来的硬币是 $arr[i] \times arr[k] \times arr[j]$。而它左右两边的气球在这之前就已经各自戳完、互不影响——大区间被 $k$ 拆成了两个独立的小区间 $(i, k)$ 和 $(k, j)$，这才满足了区间 DP「子问题独立」的条件。
 
 ###### 1. 阶段划分
 
@@ -224,60 +248,108 @@ coins = 1*1*5 +  1*5*1 = 10
 
 ###### 2. 定义状态
 
-定义状态 $dp[i][j]$ 表示为：戳破所有气球 $i$ 与气球 $j$ 之间的气球（不包含气球 $i$ 和 气球 $j$），所能获取的最多硬币数。
+定义状态 $dp[i][j]$ 表示为：戳破所有气球 $i$ 与气球 $j$ 之间的气球（不包含气球 $i$ 和气球 $j$），所能获取的最多硬币数。
 
 ###### 3. 状态转移方程
 
-假设气球 $i$ 与气球 $j$ 之间最后一个被戳破的气球编号为 $k$。则 $dp[i][j]$ 取决于由 $k$ 作为分割点分割出的两个区间 $(i, k)$ 与 
+假设气球 $i$ 与气球 $j$ 之间**最后一个**被戳破的气球编号为 $k$（$i < k < j$）。它的左右两边已经被 $k$ 拆成了两个独立的子区间：
 
-$(k, j)$ 上所能获取的最多硬币数 + 戳破气球 $k$ 所能获得的硬币数，即状态转移方程为：
+- 左边 $(i, k)$ 里的气球已经全部戳完，对应 $dp[i][k]$；
+- 右边 $(k, j)$ 里的气球已经全部戳完，对应 $dp[k][j]$；
+- 此时才戳破 $k$，左右邻居是边界气球 $i$ 和 $j$，贡献 $arr[i] \times arr[k] \times arr[j]$。
 
-$dp[i][j] = max \lbrace dp[i][k] + dp[k][j] + nums[i] \times nums[k] \times nums[j] \rbrace, \quad i < k < j$
+因此状态转移方程为：
+
+$$
+dp[i][j] = \max_{i < k < j} \left\{ dp[i][k] + dp[k][j] + arr[i] \times arr[k] \times arr[j] \right\}
+$$
 
 ###### 4. 初始条件
 
-- $dp[i][j]$ 表示的是开区间，则 $i < j - 1$。而当 $i \ge j - 1$ 时，所能获得的硬币数为 $0$，即 $dp[i][j] = 0, \quad i \ge j - 1$。
+- $dp[i][j]$ 表示开区间 $(i, j)$，只有 $i < j - 1$（中间至少夹 1 个气球）时才需要计算。
+- 当 $i \ge j - 1$ 时中间没有气球可戳，硬币数为 $0$，即 $dp[i][j] = 0$。代码里 $dp$ 初始化为全 $0$，正好满足这个条件。
 
 ###### 5. 最终结果
 
-根据我们之前定义的状态，$dp[i][j]$ 表示为：戳破所有气球 $i$ 与气球 $j$ 之间的气球（不包含气球 $i$ 和 气球 $j$），所能获取的最多硬币数。所以最终结果为 $dp[0][n + 1]$。
+根据我们之前定义的状态，$dp[i][j]$ 表示为：戳破所有气球 $i$ 与气球 $j$ 之间的气球（不包含气球 $i$ 和气球 $j$），所能获取的最多硬币数。所以最终结果为 $dp[0][n + 1]$，也就是把 $1 \sim n$ 号气球全部戳完能拿到的最多硬币。
 
 ##### 思路 1：代码
 
 ```python
 class Solution:
     def maxCoins(self, nums: List[int]) -> int:
-        size = len(nums)
-        arr = [0 for _ in range(size + 2)]
-        arr[0] = arr[size + 1] = 1
-        for i in range(1, size + 1):
-            arr[i] = nums[i - 1]
-        
-        dp = [[0 for _ in range(size + 2)] for _ in range(size + 2)]
+        n = len(nums)
+        arr = [1] + nums + [1]  # 首尾各加一个数值为 1 的虚拟气球
+        dp = [[0] * (n + 2) for _ in range(n + 2)]
 
-        for l in range(3, size + 3):
-            for i in range(0, size + 2):
-                j = i + l - 1
-                if j >= size + 2:
-                    break
+        # 区间长度从 3 开始：左右边界之间至少夹 1 个气球才需要计算
+        for length in range(3, n + 3):
+            for i in range(0, n + 3 - length):
+                j = i + length - 1
+                # 枚举最后戳破的气球 k
                 for k in range(i + 1, j):
-                    dp[i][j] = max(dp[i][j], dp[i][k] + dp[k][j] + arr[i] * arr[j] * arr[k])
-        
-        return dp[0][size + 1]
+                    dp[i][j] = max(
+                        dp[i][j],
+                        dp[i][k] + dp[k][j] + arr[i] * arr[k] * arr[j]
+                    )
+
+        return dp[0][n + 1]
 ```
 
 ##### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(n^3)$，其中 $n$ 为气球数量。
-- **空间复杂度**：$O(n^2)$。
+- **时间复杂度**：$O(n^3)$，其中 $n$ 为气球数量。共有 $O(n^2)$ 个区间，每个区间要枚举 $O(n)$ 个分割点 $k$。
+- **空间复杂度**：$O(n^2)$，即 $dp$ 表的大小。
 
-## 练习题目
+## 练一练
 
-- [0005. 最长回文子串](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/longest-palindromic-substring.md)
-- [0516. 最长回文子序列](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/longest-palindromic-subsequence.md)
-- [0312. 戳气球](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/burst-balloons.md)
-- [0486. 预测赢家](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/predict-the-winner.md)
-- [1547. 切棍子的最小成本](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-cost-to-cut-a-stick.md)
-- [0664. 奇怪的打印机](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/strange-printer.md)
+### 0005. 最长回文子串
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/longest-palindromic-substring/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/longest-palindromic-substring.md)
+
+- **题意**：给定字符串 `s`，找到其中最长的回文子串（要求连续），返回这个子串。
+- **提示**：区间 DP：`dp[i][j]` 表示 `s[i..j]` 是否为回文串。长度 1、2 的区间单独初始化；更长的区间只有 `s[i] == s[j]` 且 `dp[i + 1][j - 1]` 为 `True` 时才是回文。边填表边记录最长的 `[i, j]`。时间 $O(n^2)$、空间 $O(n^2)$；也可以用「中心扩展」做到时间 $O(n^2)$、空间 $O(1)$。
+
+### 0516. 最长回文子序列
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/longest-palindromic-subsequence/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/longest-palindromic-subsequence.md)
+
+- **题意**：给定字符串 `s`，找出其中最长的回文子序列（不要求连续），返回长度。
+- **提示**：本篇 3.1 例题。`dp[i][j]` 表示 `s[i..j]` 的最长回文子序列长度：`s[i] == s[j]` 时 `dp[i + 1][j - 1] + 2`，否则 `max(dp[i + 1][j], dp[i][j - 1])`；`dp[i][i] = 1`。按区间长度从小到大（或 `i` 倒序、`j` 正序）填表。
+
+### 0486. 预测赢家
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/predict-the-winner/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/predict-the-winner.md)
+
+- **题意**：给定整数数组 `nums`，两名玩家轮流从数组两端取一个数（都取最优策略），取完时总和更大者获胜，判断先手是否能赢（分数相同算平局，先手不赢）。
+- **提示**：`dp[i][j]` 表示只考虑区间 `[i, j]`、当前玩家先手时，能比对手多拿的最大分数差。取左端：`nums[i] - dp[i + 1][j]`；取右端：`nums[j] - dp[i][j - 1]`；两者取大。`dp[i][i] = nums[i]`，最后判断 `dp[0][n - 1] >= 0`。
+
+### 0877. 石子游戏
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/stone-game/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/stone-game.md)
+
+- **题意**：偶数堆石子排成一排，每堆数量为正整数，两人轮流从两端取走一整堆（都取最优），总管数更多的获胜，判断先手是否必胜。
+- **提示**：和 0486 是同一套区间 DP：`dp[i][j] = max(piles[i] - dp[i + 1][j], piles[j] - dp[i][j - 1])`，最后看 `dp[0][n - 1] > 0`。另外本题还有数学结论：由于堆数为偶数且总和为奇数，先手只要一直取奇数下标或偶数下标中总和更大的那一类就必胜，可以直接返回 `True`——但建议先用 DP 写一遍。
+
+### 0312. 戳气球
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/burst-balloons/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/burst-balloons.md)
+
+- **题意**：编号 $0 \sim n - 1$ 的气球排成一排，每个气球上有一个数字 `nums[i]`；戳破第 $i$ 个气球可获得 `nums[i - 1] * nums[i] * nums[i + 1]` 枚硬币（越界按数字 1 计算），求能获得的最大硬币数。
+- **提示**：本篇 3.2 例题。首尾各加一个数字 1 的虚拟气球，`dp[i][j]` 表示戳破开区间 `(i, j)` 内所有气球能获得的最多硬币，枚举最后一个戳破的气球 $k$：`dp[i][j] = max(dp[i][k] + dp[k][j] + arr[i] * arr[k] * arr[j])`，答案 `dp[0][n + 1]`。
+
+### 1547. 切棍子的最小成本
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/minimum-cost-to-cut-a-stick/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-cost-to-cut-a-stick.md)
+
+- **题意**：有一根长度为 `n` 的细棍子，切点位置由 `cuts` 给出；每次切一根长度为 `len` 的棍子需要 `len` 的成本，求把所有切点都切到所需的最小总成本。
+- **提示**：把 `0` 和 `n` 也加入切点并排序，记数组为 `arr`。`dp[i][j]` 表示把区间 `[arr[i], arr[j]]` 按中间切点全部切开的最小成本：枚举第一个切点 $k$（$i < k < j$），`dp[i][j] = min(dp[i][k] + dp[k][j] + arr[j] - arr[i])`，答案是 `dp[0][m - 1]`。和 0312 戳气球是同一模型（最后 / 第一个切开的位置作为分割点）。
+
+### 0664. 奇怪的打印机
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/strange-printer/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/strange-printer.md)
+
+- **题意**：打印机每次可以打印一段连续区间，并且会用同一个字符覆盖原有内容；给定目标字符串 `s`，求打印出它所需的最少打印次数。
+- **提示**：`dp[i][j]` 表示打印 `s[i..j]` 的最少次数，`dp[i][i] = 1`。若 `s[i] == s[j]`，最右边的字符可以搭上最左边那一次打印：`dp[i][j] = dp[i][j - 1]`；否则枚举分割点 $k$：`dp[i][j] = min(dp[i][k] + dp[k + 1][j])`。按区间长度递增填表。
 
 - [区间 DP 题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%8C%BA%E9%97%B4-dp-%E9%A2%98%E7%9B%AE)
