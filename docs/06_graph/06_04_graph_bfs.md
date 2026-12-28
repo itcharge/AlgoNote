@@ -1,3 +1,5 @@
+如果 DFS 是「一条路走到黑」，BFS 就是「一圈一圈往外扩」：先把离起点 1 步的点走完，再走 2 步的，再到 3 步的……这个按距离由近及远的访问顺序，让 BFS 能回答 DFS 答不了的一类问题——**最少走几步**（无权图的最短路）。实现上它只需要一个队列：先进队的点先出队。这一篇讲清 BFS 的遍历步骤、「第一次到达即最短」的原因，以及一个最容易写错的细节（什么时候标记 `visited`），再用克隆图、岛屿最大面积两道题练手。
+
 ## 1. 广度优先搜索简介
 
 > **广度优先搜索算法（Breadth First Search，简称 BFS）**：是一种用于遍历或搜索树、图等结构的经典算法。BFS 从起始节点出发，按照层级逐步向外扩展，优先访问距离起点较近的节点，再访问距离较远的节点，直到遍历完整个结构或找到目标节点。
@@ -14,35 +16,37 @@
    2. 遍历 $x$ 的所有未被访问的邻接节点 $v$，将它们加入队列并标记为已访问，避免重复访问。
 3. 如果在遍历过程中找到目标节点，可提前结束；否则直到队列为空为止。
 
+> **什么时候标记「已访问」？** 上面的步骤强调「加入队列的同时就标记」。如果等节点出队时才标记，同一个节点可能在被出队之前，被好几个邻居分别塞进队列，队列里会出现大量重复元素，时间复杂度也会失控。记住：**进队即标记**（DFS 则是进函数即标记）。
+
 ::: tabs#BFS
 
 @tab <1>
 
-![广度优先搜索 1](https://qcdn.itcharge.cn/images/20230905152316.png)
+![广度优先搜索 1](https://qcdn.itcharge.cn/images/20230905152316.svg)
 
 @tab <2>
 
-![广度优先搜索 2](https://qcdn.itcharge.cn/images/20230905152327.png)
+![广度优先搜索 2](https://qcdn.itcharge.cn/images/20230905152327.svg)
 
 @tab <3>
 
-![广度优先搜索 3](http://qcdn.itcharge.cn/images/20231009141628.png)
+![广度优先搜索 3](https://qcdn.itcharge.cn/images/20231009141628.svg)
 
 @tab <4>
 
-![广度优先搜索 4](https://qcdn.itcharge.cn/images/20230905152401.png)
+![广度优先搜索 4](https://qcdn.itcharge.cn/images/20230905152401.svg)
 
 @tab <5>
 
-![广度优先搜索 5](https://qcdn.itcharge.cn/images/20230905152420.png)
+![广度优先搜索 5](https://qcdn.itcharge.cn/images/20230905152420.svg)
 
 @tab <6>
 
-![广度优先搜索 6](https://qcdn.itcharge.cn/images/20230905152433.png)
+![广度优先搜索 6](https://qcdn.itcharge.cn/images/20230905152433.svg)
 
 @tab <7>
 
-![广度优先搜索 7](https://qcdn.itcharge.cn/images/20230905152445.png)
+![广度优先搜索 7](https://qcdn.itcharge.cn/images/20230905152445.svg)
 
 :::
 
@@ -93,6 +97,13 @@ graph = {
 Solution().bfs(graph, "1")
 ```
 
+两个实现细节：
+
+- **为什么用 `collections.deque` 而不是普通 `list`？** 普通列表的 `pop(0)` 要把后面所有元素前移，是 $O(n)$；`deque` 的 `popleft()` 和 `append()` 都是 $O(1)$。数据量大时差别非常明显。
+- **复杂度**：每个节点最多入队、出队各一次，每条边在无向图中被检查至多两次，所以时间 $O(n + m)$；`visited` 和队列最多存 $n$ 个节点，空间 $O(n)$。
+
+> **BFS 和 DFS 的选择**：两者都能「遍历整张图」，复杂度也一样。区别在于搜索顺序：BFS 按距离一层层扩，适合求无权图最短路、最少操作次数；DFS 一条路走到底，适合判断连通性、枚举所有路径、回溯。
+
 ## 4. 广度优先搜索应用
 
 ### 4.1 克隆图
@@ -117,29 +128,10 @@ Solution().bfs(graph, "1")
 
 **示例**：
 
-- 示例 1：
+![克隆图的两个示例：节点与邻接表](https://qcdn.itcharge.cn/images/fig-6-01.svg)
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/133_clone_graph_question.png)
-
-```python
-输入：adjList = [[2,4],[1,3],[2,4],[1,3]]
-输出：[[2,4],[1,3],[2,4],[1,3]]
-解释：
-图中有 4 个节点。
-节点 1 的值是 1，它有两个邻居：节点 2 和 4 。
-节点 2 的值是 2，它有两个邻居：节点 1 和 3 。
-节点 3 的值是 3，它有两个邻居：节点 2 和 4 。
-节点 4 的值是 4，它有两个邻居：节点 1 和 3 。
-```
-
-- 示例 2：
-
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/graph-1.png)
-
-```python
-输入：adjList = [[2],[1]]
-输出：[[2],[1]]
-```
+- 示例 1：`输入：adjList = [[2,4],[1,3],[2,4],[1,3]]`，输出 `[[2,4],[1,3],[2,4],[1,3]]`。图中有 4 个节点：节点 1 的邻居是 2 和 4，节点 2 的邻居是 1 和 3，节点 3 的邻居是 2 和 4，节点 4 的邻居是 1 和 3。
+- 示例 2：`输入：adjList = [[2],[1]]`，输出 `[[2],[1]]`。
 
 #### 4.1.3 解题思路
 
@@ -152,6 +144,8 @@ Solution().bfs(graph, "1")
    2. 如果 $node_v$ 尚未被访问（即不在 $visited$ 中），则为其创建克隆节点，加入哈希表，并入队：`visited[node_v] = Node(node_v.val, [])`，`queue.append(node_v)`。
    3. 将 $node_v$ 的克隆节点加入 $node_u$ 的克隆节点的邻居列表：`visited[node_u].neighbors.append(visited[node_v])`。
 4. 队列为空时，广度优先遍历结束，返回起始节点的克隆节点 `visited[node]` 即可。
+
+和 6.3 节的 DFS 版思路完全一样，只是把「递归」换成了「队列」：每弹出一个原节点，就把它的邻居的克隆挂到自己克隆的 `neighbors` 上。同样要守住那条顺序——**新建克隆节点后立刻写进哈希表并入队**，否则环上的节点会被反复新建。
 
 ##### 思路 1：代码
 
@@ -206,7 +200,7 @@ class Solution:
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/05/01/maxarea1-grid.jpg)
+![岛屿的最大面积示例：在网格中找最大的连通块](https://qcdn.itcharge.cn/images/fig-6-02.svg)
 
 ```python
 输入：grid = [[0,0,1,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,1,0,0,0],[0,1,1,0,1,0,0,0,0,0,0,0,0],[0,1,0,0,1,1,0,0,1,0,1,0,0],[0,1,0,0,1,1,0,0,1,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,1,1,0,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0]]
@@ -232,6 +226,8 @@ class Solution:
    3. 重复上述过程，直到队列为空，表示当前岛屿已全部遍历完毕。
    4. 用 $ans = \max(ans, temp\_ans)$ 更新最大岛屿面积。
 3. 遍历结束后，返回 $ans$ 作为最大岛屿面积。
+
+> 代码里每次把格子**加入队列之前**就先改成 `0`（相当于标记已访问）。如果等到出队时才改，同一块陆地的不同方向会把同一个格子反复塞进队列，面积就会被重复计算。这和上面 BFS 的「进队即标记」是同一个道理。
 
 ##### 思路 1：代码
 
@@ -269,14 +265,49 @@ class Solution:
 - **时间复杂度**：$O(n \times m)$，其中 $m$ 和 $n$ 分别为行数和列数。
 - **空间复杂度**：$O(n \times m)$。
 
-## 练习题目
+## 练一练
 
-- [0463. 岛屿的周长](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/island-perimeter.md)
-- [0752. 打开转盘锁](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/open-the-lock.md)
-- [0279. 完全平方数](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/perfect-squares.md)
-- [0542. 01 矩阵](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/01-matrix.md)
-- [0322. 零钱兑换](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/coin-change.md)
-- [LCR 130. 衣橱整理](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/LCR/ji-qi-ren-de-yun-dong-fan-wei-lcof.md)
+### 0463. 岛屿的周长
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/island-perimeter/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/island-perimeter.md)
+
+- **题意**：网格中 `1` 是陆地、`0` 是水，岛屿只有一个且没有湖，求这座岛屿的周长。
+- **提示**：不用遍历整张图：对每个陆地格子检查它的上下左右四条边，邻居越界或是 `0`，这条边就贡献 1 的周长；邻居也是陆地，这条边被两格共用，不计入。也可以 BFS 数格子：每格先算 4 条边，每碰到一个相邻陆地就减 2。
+
+### 0752. 打开转盘锁
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/open-the-lock/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/open-the-lock.md)
+
+- **题意**：4 位数字转盘锁初始为 `"0000"`，每次可以把任意一位向上或向下转一格；不能转到 `deadends` 里的数字，求打开 `target` 的最少次数，无法打开返回 `-1`。
+- **提示**：把每个 4 位字符串看成一个状态，转一位得到的 8 个新字符串就是相邻状态——这是一张无权图，求 `"0000"` 到 `target` 的最短路，标准 BFS。`deadends` 和已访问状态都放进集合去重；数据范围大时可用「从起点、终点同时 BFS」的双向 BFS 优化。
+
+### 0279. 完全平方数
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/perfect-squares/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/perfect-squares.md)
+
+- **题意**：给定正整数 $n$，求最少用几个完全平方数（$1, 4, 9, \ldots$）的和来表示 $n$。
+- **提示**：把 $0 \sim n$ 每个整数看成节点，$x$ 与 $x - k^2$（$k^2 \le x$）之间连边，问题就变成从 $n$ 走到 $0$ 的最少步数，BFS 按层扩展即可。它也可以写成第 8 章的完全背包 DP：$dp[i] = 1 + \min dp[i - k^2]$。
+
+### 0542. 01 矩阵
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/01-matrix/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/01-matrix.md)
+
+- **题意**：给定 $m \times n$ 的 `0 / 1` 矩阵，对每个格子求它到最近的 `0` 的曼哈顿距离（上下左右移动的步数）。
+- **提示**：对每个 `1` 单独 BFS 会超时。把**所有 `0` 同时**作为起点放入队列做多源 BFS：第一层是 `0`，第二层是距离为 1 的格子，第三层是距离为 2 的格子……每个格子第一次被访问时所在的层数就是答案，所有格子只入队一次，时间 $O(mn)$。
+
+### 0322. 零钱兑换
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/coin-change/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/coin-change.md)
+
+- **题意**：给定不同面额的硬币和总金额 `amount`，求凑出 `amount` 所需的最少硬币个数，凑不出返回 `-1`。
+- **提示**：把 $0 \sim amount$ 看成节点，金额 $x$ 与 $x + coin$ 之间连一条无权边，从 $0$ 出发 BFS，第一次到达 $amount$ 的步数就是最少硬币数。这正是「无权图最短路」；第 8 章会用完全背包 DP 再写一遍，两种视角对照着看很有意思。
+
+### LCR 130. 衣橱整理
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/ji-qi-ren-de-yun-dong-fan-wei-lcof/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/LCR/ji-qi-ren-de-yun-dong-fan-wei-lcof.md)
+
+- **题意**：$m$ 行 $n$ 列的衣橱，从 $(0, 0)$ 出发每次只能向下或向右走一格，只能进入「行号 + 列号的数位和 $\le cnt$」的格子，求最多能到达多少个格子。
+- **提示**：从 $(0, 0)$ 开始 BFS，只向右、向下两个方向扩展；行、列的数位和之和不大于 `cnt` 的格子才入队。注意数位和并不是单调的（比如 $9 \to 10$ 反而从 9 掉到 1），不要用「某格不合法就整行/整列停止」的提前终止，把能走到的格子老老实实搜完即可。
 
 - [广度优先搜索题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2%E9%A2%98%E7%9B%AE)
 
