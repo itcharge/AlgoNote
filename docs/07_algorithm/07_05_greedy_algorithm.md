@@ -1,3 +1,5 @@
+如果一道题每一步都只需要「现在怎么选最划算」，选完不用回头，而且这样一路选下去恰好能得到全局最优——那它就可以用**贪心算法**解决。贪心写起来往往只有排序加一层循环，又短又快；但它也是「最容易想错」的算法：同样的问题，选错贪心指标（比如区间调度按开始时间而不是结束时间排）就会得到错误答案。这一篇讲清贪心成立的两个条件、怎么判断一个策略能不能贪（猜想 + 交换论证），再用「分发饼干」「无重叠区间」两道题带你把套路用熟。
+
 ## 1. 贪心算法简介
 
 ### 1.1 贪心算法的定义
@@ -23,7 +25,7 @@
 
 也就是说，每次只需关注当前最优选择，无需关心子问题的解。做出选择后，再递归处理剩下的子问题。
 
-![贪心选择性质](https://qcdn.itcharge.cn/images/20240513163300.png)
+![贪心选择性质](https://qcdn.itcharge.cn/images/20240513163300.svg)
 
 贪心算法的每一步可能依赖之前的选择，但不会回溯，也不依赖未来的选择或子问题的解。
 
@@ -33,7 +35,7 @@
 
 这是贪心算法成立的关键。举例来说，假设原问题 $S = \lbrace a_1, a_2, a_3, a_4 \rbrace$，第一步通过贪心选择得到当前最优解，剩下的子问题 $S_{\text{子问题}} = \lbrace a_2, a_3, a_4 \rbrace$。如果原问题的最优解等于「当前贪心选择」加上「子问题的最优解」，则满足最优子结构。
 
-![最优子结构性质](https://qcdn.itcharge.cn/images/20240513163310.png)
+![最优子结构性质](https://qcdn.itcharge.cn/images/20240513163310.svg)
 
 如果原问题的最优解可以由子问题的最优解推导出来，则说明满足最优子结构；反之，则不满足，不能用贪心算法。
 
@@ -42,12 +44,23 @@
 贪心算法的难点在于如何证明其选择策略能得到全局最优解。常见的两种证明方法：
 
 > - **数学归纳法**：先验证最小规模（如 $n = 1$）时成立，再证明 $n$ 成立时 $n + 1$ 也成立。
-> - **交换论证法**：假设存在更优解，通过交换局部选择，如果不会得到更优结果，则当前贪心解为最优。
+> - **交换论证法**：任取一个最优解，如果它在这一步没有选贪心策略选的那一项，就把最优解里的那一项「交换」成贪心选的那一项，证明交换后仍然是最优解（或不会变差）。一步步把最优解改造成贪心解，就说明贪心的选择不会错过最优答案。
 
-实际刷题或面试时，通常不要求严格证明。判断是否可用贪心算法，可以通过：
+实际刷题或面试时，通常不要求写出完整证明，常用「先猜后证」：
 
 1. **直觉尝试**：先用贪心思路做一遍，看看局部最优能否推出全局最优。
-2. **举反例**：尝试构造反例，如果找不到局部最优导致全局最优失败的例子，基本可以用贪心法。
+2. **举反例**：主动构造能推翻贪心的小数据，如果怎么都构造不出来，再试着用交换论证说明它为什么成立。
+
+> 注意：**「找不到反例」不等于证明**。面试官追问或题目数据很强时，最好能说清交换论证的关键一步——「为什么把这一步换成贪心选择不会让答案变差」。
+
+### 1.4 常见的贪心套路
+
+刷题时遇到的贪心策略，大多能归进下面几类：
+
+- **排序后依次贪心**：先按某个关键字排序，再顺着「能选就选」。例如区间调度按**结束时间**排序（3.2 节）、分发饼干按胃口和尺寸排序（3.1 节）。
+- **每次取最大 / 最小**：把贡献最大的先拿走，常配合排序或堆。例如 1710 卡车上的最大单元数（按每箱单元数排序）。
+- **邻项交换**：要安排一组任务的先后顺序使总代价最小，比较「相邻两项交换后会不会更好」，由此推出排序关键字。
+- **反悔贪心**：先按贪心选，后面发现更优选项时再用堆「退掉」之前的选择（如 630 课程表 III），本质上是带撤销的贪心。
 
 ## 2. 贪心算法三步走
 
@@ -65,9 +78,9 @@
 
 #### 3.1.2 题目大意
 
-**描述**：一位很棒的家长为孩子们分发饼干。对于每个孩子 $i$，都有一个胃口值 $g[i]$，即每个小孩希望得到饼干的最小尺寸值。对于每块饼干 $j$，都有一个尺寸值 $s[j]$。只有当 $s[j] > g[i]$ 时，我们才能将饼干 $j$ 分配给孩子 $i$。每个孩子最多只能给一块饼干。
+**描述**：一位家长要给孩子们分发饼干。每个孩子 $i$ 有一个胃口值 $g[i]$，表示能让他满足的饼干最小尺寸；每块饼干 $j$ 有一个尺寸 $s[j]$。只有当 $s[j] \ge g[i]$ 时，才能把饼干 $j$ 分给孩子 $i$。每个孩子最多只能得到一块饼干。
 
-现在给定代表所有孩子胃口值的数组 $g$ 和代表所有饼干尺寸的数组 $j$。
+现在给定代表所有孩子胃口值的数组 $g$ 和代表所有饼干尺寸的数组 $s$。
 
 **要求**：尽可能满足越多数量的孩子，并求出这个最大数值。
 
@@ -117,6 +130,8 @@
    2. 如果 $g[index\_g] > s[index\_s]$，说明当前饼干无法满足当前孩子，$index\_s$ 右移，尝试下一块饼干。
 3. 遍历结束后，输出 $res$ 即为最多能满足的孩子数量。
 
+为什么这样贪心是对的？排序后，如果当前这块**最小的饼干**都满足不了当前**胃口最小的孩子**，那它更满足不了后面胃口更大的孩子，只能直接扔掉（`index_s += 1`）；如果能满足，就把它给当前孩子——后面孩子的胃口只会更大，用掉的是手头最小的一块饼干，换来的却是一个满足名额，怎么算都不亏。
+
 ##### 思路 1：代码
 
 ```python
@@ -153,7 +168,7 @@ class Solution:
 
 #### 3.2.2 题目大意
 
-**描述**：给定一个区间的集合 $intervals$，其中 $intervals[i] = [starti, endi]$。从集合中移除部分区间，使得剩下的区间互不重叠。
+**描述**：给定一个区间的集合 $intervals$，其中 $intervals[i] = [start_i, end_i]$。从集合中移除部分区间，使得剩下的区间互不重叠。
 
 **要求**：返回需要移除区间的最小数量。
 
@@ -161,7 +176,7 @@ class Solution:
 
 - $1 \le intervals.length \le 10^5$。
 - $intervals[i].length == 2$。
-- $-5 * 10^4 \le starti < endi \le 5 * 10^4$。
+- $-5 * 10^4 \le start_i < end_i \le 5 * 10^4$。
 
 **示例**：
 
@@ -188,6 +203,10 @@ class Solution:
 本题可以通过转换思路来简化求解。原题要求移除最少数量的区间，使得剩余区间互不重叠。换句话说，就是要让剩下的互不重叠区间数量最多。因此，答案等价于「总区间数 - 最多不重叠区间数」。问题转化为：在所有区间中，最多能选出多少个互不重叠的区间。
 
 采用贪心算法时，核心策略是将区间按结束时间从小到大排序。每次总是选择结束时间最早且不与已选区间重叠的区间，这样可以在后续留出更多空间，选出更多区间。
+
+![无重叠区间：按结束时间排序的贪心过程](https://qcdn.itcharge.cn/images/fig-7-02.svg)
+
+为什么按**结束时间**而不是开始时间排序？结束得越早，留给后面区间的空间就越大。用交换论证说：假设某个最优解选的第一个区间是 $A$，而所有区间里结束最早的是 $B$，那么 $B$ 的结束位置不晚于 $A$，把 $A$ 换成 $B$ 之后，$B$ 与最优解中后面的区间都不会重叠，选出的区间数量也不会减少。所以「先选结束最早的区间」一定不会错过最优解。
 
 具体贪心解题步骤如下：
 
@@ -244,17 +263,70 @@ class Solution:
 在实际应用中，贪心算法广泛应用于调度问题、图论问题、优化问题等领域。通过合理设计贪心策略，可以在保证解的质量的同时，显著提高算法的执行效率。掌握贪心算法的关键在于理解其适用条件，学会识别问题特征，并能够设计出合适的贪心选择策略。
 
 
-## 练习题目
+## 练一练
 
-- [0455. 分发饼干](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/assign-cookies.md)
-- [0860. 柠檬水找零](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/lemonade-change.md)
-- [0135. 分发糖果](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/candy.md)
-- [0055. 跳跃游戏](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/jump-game.md)
-- [0045. 跳跃游戏 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/jump-game-ii.md)
-- [0881. 救生艇](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/boats-to-save-people.md)
-- [0435. 无重叠区间](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/non-overlapping-intervals.md)
-- [0452. 用最少数量的箭引爆气球](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/minimum-number-of-arrows-to-burst-balloons.md)
-- [1710. 卡车上的最大单元数](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1700-1799/maximum-units-on-a-truck.md)
+### 0455. 分发饼干
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/assign-cookies/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/assign-cookies.md)
+
+- **题意**：孩子胃口数组 $g$、饼干尺寸数组 $s$，每块饼干最多给一个孩子，且 $s[j] \ge g[i]$ 才算满足，求最多能满足多少个孩子。
+- **提示**：本篇 3.1 的例题。两个数组都升序排序，双指针：能满足就让两个指针一起右移并计数；饼干太小就只移动饼干指针。时间 $O(m \log m + n \log n)$。
+
+### 0860. 柠檬水找零
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/lemonade-change/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/lemonade-change.md)
+
+- **题意**：每杯柠檬水 5 美元，顾客依次付 5、10、20 美元，一开始手里没有零钱。能否给每位顾客正确找零？
+- **提示**：只需记录手里 5 美元和 10 美元各有多少张。收 5 美元直接收下；收 10 美元必须找一张 5 美元；收 20 美元要找回 15 美元，**优先找「10 + 5」**，没有 10 美元才找「5 + 5 + 5」——把 5 美元留到后面更灵活。
+
+### 0135. 分发糖果
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/candy/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/candy.md)
+
+- **题意**：$n$ 个孩子排成一排，每人有评分 `ratings[i]`；每个孩子至少分 1 颗糖，相邻孩子中评分更高的必须拿到更多糖，求最少糖果总数。
+- **提示**：拆成左右两遍扫描：从左到右，若 `ratings[i] > ratings[i - 1]` 则 `candy[i] = candy[i - 1] + 1`；从右到左，若 `ratings[i] > ratings[i + 1]` 则 `candy[i] = max(candy[i], candy[i + 1] + 1)`。每个位置取「左边坡和右边坡要求的最大值」，两边约束就能同时满足。
+
+### 0055. 跳跃游戏
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/jump-game/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/jump-game.md)
+
+- **题意**：数组 `nums`，初始站在下标 0，元素值表示从该位置最多能往后跳几步，判断能否到达最后一个下标。
+- **提示**：不用真的模拟跳哪几步，只维护「当前能到达的最远下标 `reach`」：遍历下标 $i$ 时，若 $i > reach$ 说明 $i$ 根本到不了，返回 `false`；否则更新 `reach = max(reach, i + nums[i])`。最后判断 `reach` 是否大于等于 $n - 1$。
+
+### 0045. 跳跃游戏 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/jump-game-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/jump-game-ii.md)
+
+- **题意**：在 0055 的基础上保证一定能到终点，求到达最后一个下标的最少跳跃次数。
+- **提示**：用「按层的 BFS」但不需要队列：维护当前层的右边界 `end` 和下一层能到的最远位置 `max_pos`。下标 $i$ 一路扫过去，当 $i == end$ 时说明当前这一跳能覆盖的区间走完了，跳数加 1，把 `end` 更新为 `max_pos`——每次都让下一跳的覆盖范围尽量远。
+
+### 0881. 救生艇
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/boats-to-save-people/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/boats-to-save-people.md)
+
+- **题意**：第 $i$ 个人重 `people[i]`，每艘船限重 `limit`、最多坐两人，求最少需要多少艘船。
+- **提示**：先排序，双指针从最轻和最重两端考虑：如果最轻 + 最重 $\le$ `limit`，两人同船，左右指针都向内收；否则最重的人只能单独一艘，右指针左移。每次尽量让船坐满（能捎上一个是一个）。
+
+### 0435. 无重叠区间
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/non-overlapping-intervals/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/non-overlapping-intervals.md)
+
+- **题意**：给定若干区间，最少移除多少个，才能使剩下的区间互不重叠。
+- **提示**：本篇 3.2 的例题。等价于「选出最多不重叠区间」：按结束时间升序排序，维护上一个选出区间的结束位置 `end_pos`，遇到起点 $\ge$ `end_pos` 的区间就选上，并把 `end_pos` 更新为它的终点。答案 = 总区间数 − 选出数。
+
+### 0452. 用最少数量的箭引爆气球
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/minimum-number-of-arrows-to-burst-balloons.md)
+
+- **题意**：气球的水平区间为 `points[i] = [xstart, xend]`，一支箭从 $x$ 轴上的某点垂直向上射，能引爆所有满足 `xstart <= x <= xend` 的气球，求最少需要几支箭。
+- **提示**：和 0435 几乎一样：按结束位置排序，在最早结束的气球右端射一箭，这支箭还能顺带引爆后面所有起点不超过这个右端的气球；遇到起点大于当前箭位置的气球，就再射一箭并更新右端。注意是闭区间，`xstart == 右端` 也算被覆盖。
+
+### 1710. 卡车上的最大单元数
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/maximum-units-on-a-truck/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1700-1799/maximum-units-on-a-truck.md)
+
+- **题意**：`boxTypes[i] = [数量, 每箱单元数]` 表示一种箱子，卡车最多装 `truckSize` 个箱子，求能装载的最大单元总数。
+- **提示**：每箱单元数越多的越优先装。按「每箱单元数」降序排序，顺着类型尽可能多装，直到装不下为止；最后一个类型装剩余的容量。
 
 - [贪心算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
 
