@@ -1,3 +1,5 @@
+把图存好之后，第一件要学的事就是**怎么把它完整地走一遍**。DFS 的思路最贴近直觉：走到一个点，先挑一条没走过的路一直钻下去，钻不动了再退回上一个分叉点换条路。它不只是「遍历」工具——数连通块、判环、拓扑排序、回溯搜索，底层都是这一套「深入 + 回退」。这一篇先用递归和显式栈两种写法把 DFS 写对，再用两道经典题（岛屿数量、克隆图）练手。
+
 ## 1. 深度优先搜索简介
 
 > **深度优先搜索算法（Depth First Search，简称 DFS）**：是一种用于遍历或搜索树、图等结构的经典算法。其核心思想是「沿一条路径尽可能深入」，遇到无法继续的节点时再回溯到上一个分叉点，继续探索其他路径，直到遍历完整个结构或找到目标为止。
@@ -22,27 +24,27 @@
 
 @tab <1>
 
-![深度优先搜索 1](https://qcdn.itcharge.cn/images/202309042321406.png)
+![深度优先搜索 1](https://qcdn.itcharge.cn/images/202309042321406.svg)
 
 @tab <2>
 
-![深度优先搜索 2](https://qcdn.itcharge.cn/images/202309042323911.png)
+![深度优先搜索 2](https://qcdn.itcharge.cn/images/202309042323911.svg)
 
 @tab <3>
 
-![深度优先搜索 3](https://qcdn.itcharge.cn/images/202309042324370.png)
+![深度优先搜索 3](https://qcdn.itcharge.cn/images/202309042324370.svg)
 
 @tab <4>
 
-![深度优先搜索 4](https://qcdn.itcharge.cn/images/202309042325587.png)
+![深度优先搜索 4](https://qcdn.itcharge.cn/images/202309042325587.svg)
 
 @tab <5>
 
-![深度优先搜索 5](https://qcdn.itcharge.cn/images/202309042325689.png)
+![深度优先搜索 5](https://qcdn.itcharge.cn/images/202309042325689.svg)
 
 @tab <6>
 
-![深度优先搜索 6](https://qcdn.itcharge.cn/images/202309042325770.png)
+![深度优先搜索 6](https://qcdn.itcharge.cn/images/202309042325770.svg)
 
 :::
 
@@ -99,6 +101,15 @@ visited = set()
 Solution().dfs_recursive(graph, "1", visited)
 ```
 
+有两个细节值得留意：
+
+- **进入节点时就立刻标记 `visited`**，不要等到遍历它的邻居时才标记。否则在带环的图上，同一个节点可能在「被标记」之前又被别的邻居递归进来，轻则重复访问，重则无限递归。
+- **所有分支共用同一个 `visited` 集合**（这里通过参数一路传下去），这样一条分支走过的节点，其他分支就不会再走。
+
+复杂度：每个节点进入一次，每条边至多被检查两次（无向图两端各一次），所以时间 $O(n + m)$；`visited` 占 $O(n)$，递归调用栈最深可达 $n$ 层，空间也是 $O(n)$。
+
+> **递归深度限制**：Python 默认递归深度约为 $1000$。图比较深时（例如 $n = 10^5$ 的一条链）会抛出 `RecursionError`，要么用 `sys.setrecursionlimit(...)` 放宽上限，要么改写成第 4 节的显式栈版本——栈由我们自己维护，不占函数调用栈。
+
 ## 4. 基于堆栈的深度优先搜索
 
 ### 4.1 基于堆栈的深度优先搜索算法步骤
@@ -118,6 +129,8 @@ Solution().dfs_recursive(graph, "1", visited)
 9. 重复步骤 $5 \sim 8$，直到栈为空或找到目标节点为止。
 
 这种实现方式可以模拟递归调用过程，且便于控制递归深度，适合递归层数较深或需手动管理回溯的场景。
+
+为什么栈里要存 `[u, i]` 两个值，而不是只存节点 $u$？因为从 $u$ 的某个邻居退回来后，必须记得「上次遍历到 $u$ 的第几个邻居了」，才能接着访问下一个；这个下标 $i$ 就相当于递归版本里「函数执行到第几行」的位置信息。同样，每个节点最多入栈一次、每条边最多被检查一次，时间复杂度仍是 $O(n + m)$。
 
 ### 4.2 基于堆栈实现的深度优先搜索实现代码
 
@@ -178,7 +191,7 @@ Solution().dfs_stack(graph, "1")
 
 #### 5.1.2 题目大意
 
-**描述**：给定一个由字符 `'1'`（陆地）和字符 `'0'`（水）组成的的二维网格 `grid`。
+**描述**：给定一个由字符 `'1'`（陆地）和字符 `'0'`（水）组成的二维网格 `grid`。
 
 **要求**：计算网格中岛屿的数量。
 
@@ -261,7 +274,12 @@ class Solution:
 ##### 思路 1：复杂度分析
 
 - **时间复杂度**：$O(m \times n)$。其中 $m$ 和 $n$ 分别为行数和列数。
-- **空间复杂度**：$O(m \times n)$。
+- **空间复杂度**：$O(m \times n)$，最坏情况下整片陆地连在一起，递归栈深度可达 $m \times n$。
+
+> **提交时容易踩的坑**：网格最大 $300 \times 300$，如果所有陆地连成一片，DFS 深度可达 $9 \times 10^4$，而 Python 默认递归深度只有约 $1000$，直接递归很可能报 `RecursionError`。两种处理方式：
+>
+> 1. 在代码开头加 `import sys` 和 `sys.setrecursionlimit(1000000)`；
+> 2. 把递归改成显式栈：把待访问的格子压栈，弹出时标记并把上下左右四个未访问的格子压进去。时间、空间复杂度不变，但没有递归深度限制。
 
 ### 5.2 克隆图
 
@@ -285,25 +303,10 @@ class Solution:
 
 **示例**：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/133_clone_graph_question.png)
+![克隆图的两个示例：节点与邻接表](https://qcdn.itcharge.cn/images/fig-6-01.svg)
 
-```python
-输入：adjList = [[2,4],[1,3],[2,4],[1,3]]
-输出：[[2,4],[1,3],[2,4],[1,3]]
-解释：
-图中有 4 个节点。
-节点 1 的值是 1，它有两个邻居：节点 2 和 4 。
-节点 2 的值是 2，它有两个邻居：节点 1 和 3 。
-节点 3 的值是 3，它有两个邻居：节点 2 和 4 。
-节点 4 的值是 4，它有两个邻居：节点 1 和 3 。
-```
-
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/graph-1.png)
-
-```python
-输入：adjList = [[2],[1]]
-输出：[[2],[1]]
-```
+- 示例 1：`输入：adjList = [[2,4],[1,3],[2,4],[1,3]]`，输出 `[[2,4],[1,3],[2,4],[1,3]]`。图中有 4 个节点：节点 1 的邻居是 2 和 4，节点 2 的邻居是 1 和 3，节点 3 的邻居是 2 和 4，节点 4 的邻居是 1 和 3。
+- 示例 2：`输入：adjList = [[2],[1]]`，输出 `[[2],[1]]`。
 
 #### 5.2.3 解题思路
 
@@ -319,6 +322,10 @@ class Solution:
    2. 如果当前节点未被访问，则新建一个克隆节点，并将其加入哈希表。
    3. 遍历当前节点的所有邻居，对每个邻居递归调用克隆函数，并将返回的克隆节点加入当前克隆节点的邻居列表。
 3. 递归返回当前节点的克隆节点。
+
+> **为什么一新建节点就立刻登记进哈希表？** 图里有环：节点 1 的邻居 2 会顺着边又走回 1。如果等递归返回后再登记，`dfs(1)` 会被再次进入并再新建一个节点，最终无限递归。先把 `visitedDict[node] = clone_node` 记上，环上的回边一查哈希表就直接返回已有克隆，这是所有「图上的 DFS」都必须守住的顺序。
+>
+> 另外，克隆的核心不是复制节点的值，而是复制**边**：对每个邻居递归拿到它的克隆，再把这个克隆加进 `clone_node.neighbors`，这样新图里每个引用都指向新图的节点，而不是原图节点。
 
 ##### 思路 1：代码
 
@@ -347,17 +354,70 @@ class Solution:
 - **时间复杂度**：$O(n)$。其中 $n$ 为图中节点数量。
 - **空间复杂度**：$O(n)$。
 
-## 练习题目
+## 练一练
 
-- [0200. 岛屿数量](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/number-of-islands.md)
-- [0133. 克隆图](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/clone-graph.md)
-- [0494. 目标和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/target-sum.md)
-- [0841. 钥匙和房间](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/keys-and-rooms.md)
-- [0695. 岛屿的最大面积](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/max-area-of-island.md)
-- [0130. 被围绕的区域](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/surrounded-regions.md)
-- [0417. 太平洋大西洋水流问题](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/pacific-atlantic-water-flow.md)
-- [1020. 飞地的数量](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/number-of-enclaves.md)
-- [1254. 统计封闭岛屿的数目](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1200-1299/number-of-closed-islands.md)
+### 0200. 岛屿数量
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/number-of-islands/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/number-of-islands.md)
+
+- **题意**：$m \times n$ 的网格由 `'1'`（陆地）和 `'0'`（水）组成，上下左右相邻的陆地连成一座岛，求岛屿数量。
+- **提示**：就是本篇 5.1 的例题。遇到 `'1'` 就做一次 DFS，把碰到的陆地都改成 `'0'` 当访问标记，每次 DFS 计一座岛。也可以改用 BFS 或并查集（把每块陆地与四周合并，最后数根）。
+
+### 0133. 克隆图
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/clone-graph/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/clone-graph.md)
+
+- **题意**：给定连通无向图中一个节点的引用，返回整张图的深拷贝。
+- **提示**：本篇 5.2 的例题。哈希表记录「原节点 → 克隆节点」，新建节点后**先登记再递归邻居**。每个节点只会新建一次，时间 $O(n)$；把递归换成队列就是 BFS 写法。
+
+### 0494. 目标和
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/target-sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/target-sum.md)
+
+- **题意**：给数组 `nums` 和目标 `target`，在每个数前面添加 `+` 或 `-`，问有多少种方案让表达式的值等于 `target`。
+- **提示**：把每个位置看成一个分叉：选 `+` 或选 `-` 就是两条边，这构成一棵深度为 $n$ 的二叉树。DFS 走到叶子时判断当前和是否等于 `target`。`n <= 20`，最多 $2^{20}$ 条路径可以接受；想更快可以转成第 8 章的 0-1 背包计数。
+
+### 0841. 钥匙和房间
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/keys-and-rooms/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0800-0899/keys-and-rooms.md)
+
+- **题意**：`rooms[i]` 是进入房间 $i$ 后能拿到的钥匙列表，钥匙编号就是它能打开的房间号。从 0 号房间出发，问能否进入所有房间。
+- **提示**：房间是节点，房间里的钥匙是有向边，从 0 号点做一次 DFS，用 `visited` 记录到过的房间，最后看 `visited` 的长度是否等于 $n$。这是「单源可达性」的标准模板。
+
+### 0695. 岛屿的最大面积
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/max-area-of-island/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/max-area-of-island.md)
+
+- **题意**：网格中上下左右相连的 `1` 组成岛屿，求面积最大的岛屿的面积（没有岛屿返回 0）。
+- **提示**：和 0200 一样遍历网格，对每块未访问的陆地做 DFS；让 DFS 返回「从当前格子出发能收集到的陆地格数」，把所有返回值取最大值。访问过的 `1` 改成 `0` 或另开 `visited` 都行。
+
+### 0130. 被围绕的区域
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/surrounded-regions/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/surrounded-regions.md)
+
+- **题意**：把被 `'X'` 完全包围的 `'O'` 区域全部改成 `'X'`；贴着边界的 `'O'` 以及与它连通的 `'O'` 不能被改。
+- **提示**：正着判断「这块 `O` 有没有碰到边界」很麻烦，反过来做：从四条边界上的每个 `'O'` 出发做 DFS，把与边界连通的 `'O'` 临时标成 `'#'`；最后把剩下的 `'O'` 全部改成 `'X'`，再把 `'#'` 还原成 `'O'`。这是「逆向思维 + 从边界出发」的经典套路。
+
+### 0417. 太平洋大西洋水流问题
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/pacific-atlantic-water-flow/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/pacific-atlantic-water-flow.md)
+
+- **题意**：$m \times n$ 的岛屿，左、上边界邻太平洋，右、下边界邻大西洋；水只能从高处流向低处或等高流，求哪些格子的水既能流到太平洋又能流到大西洋。
+- **提示**：从每个格子往下搜会超时。反过来从两片大洋的边界出发，沿「地势不降低」的方向往高处做 DFS，分别标记太平洋和大西洋能到达的格子，最后取两个标记的交集。两次多源 DFS。
+
+### 1020. 飞地的数量
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/number-of-enclaves/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/number-of-enclaves.md)
+
+- **题意**：网格中 `1` 是陆地、`0` 是水，求无法通过若干次上下左右移动到达网格边界的陆地格数（即被水包住的陆地）。
+- **提示**：和 0130 同一套路：先从四条边界上的 `1` 出发 DFS，把所有能走到边界的陆地都标记掉；再统计还剩多少个 `1`。从边界反向搜，剩下的就是被包围的。
+
+### 1254. 统计封闭岛屿的数目
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/number-of-closed-islands/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1200-1299/number-of-closed-islands.md)
+
+- **题意**：网格中 `0` 表示陆地、`1` 表示水（注意和 0200 相反），四周完全被水围住的陆地叫封闭岛屿，求封闭岛屿的数目。
+- **提示**：按 0200 的方式遍历每块陆地做 DFS，同时判断这块陆地有没有碰到边界：碰到边界就不算封闭岛屿，计数不加。DFS 可以返回一个布尔值表示「是否到达过边界」。
 
 - [深度优先搜索题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2%E9%A2%98%E7%9B%AE)
 
