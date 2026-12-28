@@ -1,3 +1,5 @@
+上一节把二分查找的「主干」写出来了，很多人也能背下模板，但一自己写就出错：循环条件到底用 `<=` 还是 `<`？边界到底写 `mid` 还是 `mid + 1`？这一篇只做一件事——把这四个最容易混的细节一次讲透，让你以后不用背模板，而是能推出来。
+
 ## 1. 二分查找细节
 
 在上一节中，我们已经掌握了二分查找的基本思路和实现代码。然而，在实际解题过程中，二分查找还涉及许多关键细节，常见的有以下几个方面：
@@ -18,6 +20,8 @@
 
 虽然两种区间写法都可以实现二分查找，但在实际编码和边界处理时，左闭右开区间往往更容易出错，需要额外关注边界条件，逻辑也更复杂。因此，**强烈推荐统一采用「左闭右闭区间」的写法**，这样更易于理解和维护，出错概率更低。
 
+举个例子：长度为 $n$ 的数组，左闭右闭的右端点是 $n - 1$，`nums[right]` 有效；左闭右开的右端点是 $n$，`nums[right]` 直接越界。一旦后面写 `nums[right]`，就必须时刻记着这个下标是「取不到的」，多了一层心理负担。
+
 ## 3. $mid$ 的取值问题
 
 在实际应用二分查找时，$mid$ 的取值通常有两种常见写法：
@@ -33,11 +37,11 @@
 
 @tab <1>
 
-![mid 取值问题 1](https://qcdn.itcharge.cn/images/20230906153359.png)
+![mid 取值问题 1](https://qcdn.itcharge.cn/images/20230906153359.svg)
 
 @tab <2>
 
-![mid 取值问题 2](https://qcdn.itcharge.cn/images/20230906153409.png)
+![mid 取值问题 2](https://qcdn.itcharge.cn/images/20230906153409.svg)
 
 :::
 
@@ -82,7 +86,6 @@
 
 另外，采用 `while left < right` 作为循环条件的一个优点是，循环结束时必然有 `left == right`，此时只需判断一个位置，无需区分返回 $left$ 还是 $right$，简化了后续处理。
 
-
 ## 5. 搜索区间范围的选择
 
 在选择二分查找的区间更新方式时，常见有三种写法：
@@ -102,7 +105,7 @@
 
 下面我们将详细介绍这两种思路的具体实现和适用场景。
 
-## 5.1 直接法思路
+### 5.1 直接法思路
 
 > **直接法思想**：在循环过程中，一旦找到目标元素，立即返回其下标。
 
@@ -147,7 +150,7 @@ class Solution:
 - 循环可以继续的条件是 `left <= right`。
 - 如果一旦退出循环，则说明这个区间内一定不存在目标元素。
 
-### 5.2 排除法 思路
+### 5.2 排除法思路
 
 > **排除法思想**：每轮循环都优先排除掉一定不包含目标元素的区间，仅在可能存在目标的区间内继续查找。
 
@@ -215,43 +218,78 @@ class Solution:
    - `left = mid + 1`、`right = mid` 搭配 `mid = left + (right - left) // 2`。
    - `right = mid - 1`、`left = mid` 搭配 `mid = left + (right - left + 1) // 2`。
 
-### 4.3 两种思路适用范围
+### 5.3 两种思路适用范围
 
 - **直接法**：因为判断语句是 `left <= right`，有时候要考虑返回是 $left$ 还是 $right$。循环体内有 3 个分支，并且一定有一个分支用于退出循环或者直接返回。这种思路适合解决简单题目。即要查找的元素性质简单，数组中都是非重复元素，且 `==`、`>`、`<` 的情况非常好写的时候。
 - **排除法**：更加符合二分查找算法的减治思想。每次排除目标元素一定不存在的区间，达到减少问题规模的效果。然后在可能存在的区间内继续查找目标元素。这种思路适合解决复杂题目。比如查找一个数组里可能不存在的元素，找边界问题，可以使用这种思路。
 
-## 5. 总结  
+## 6. 总结
 
-二分查找的细节问题包括区间开闭、mid取值、循环条件和搜索范围的选择。  
+二分查找的细节问题包括区间开闭、mid取值、循环条件和搜索范围的选择。
 
-**区间开闭**：建议使用左闭右闭区间，这样逻辑更简单，减少出错可能。  
+**区间开闭**：建议使用左闭右闭区间，这样逻辑更简单，减少出错可能。
 
-**mid取值**：通常使用 `mid = left + (right - left) // 2`，防止整型溢出。在某些情况下，如 `left = mid` 时，需向上取整，避免死循环。  
+**mid取值**：通常使用 `mid = left + (right - left) // 2`，防止整型溢出。在某些情况下，如 `left = mid` 时，需向上取整，避免死循环。
 
 **循环条件**：
 
-- `left <= right`：适用于直接法，循环结束时如果未找到目标，直接返回 $-1$。  
-- `left < right`：适用于排除法，循环结束时需额外判断 `nums[left]` 是否为目标值。  
+- `left <= right`：适用于直接法，循环结束时如果未找到目标，直接返回 $-1$。
+- `left < right`：适用于排除法，循环结束时需额外判断 `nums[left]` 是否为目标值。
 
 **搜索范围选择**：
- 
-- 直接法：`left = mid + 1` 或 `right = mid - 1`，明确缩小范围。  
-- 排除法：根据情况选择 `left = mid + 1` 或 `right = mid`，以及 `right = mid - 1` 或 `left = mid`，确保每次排除无效区间。  
 
-**两种思路**：  
+- 直接法：`left = mid + 1` 或 `right = mid - 1`，明确缩小范围。
+- 排除法：根据情况选择 `left = mid + 1` 或 `right = mid`，以及 `right = mid - 1` 或 `left = mid`，确保每次排除无效区间。
 
-- **直接法**：简单直接，适合查找明确存在的元素。  
-- **排除法**：更通用，适合复杂问题，如边界查找或不确定元素是否存在的情况。  
+**两种思路**：
+
+- **直接法**：简单直接，适合查找明确存在的元素。
+- **排除法**：更通用，适合复杂问题，如边界查找或不确定元素是否存在的情况。
 
 掌握这些细节能更灵活地应用二分查找，避免常见错误。
 
-## 练习题目
+| 方案 | 区间 | 循环条件 | mid 取整 | 边界写法 | 循环结束后 |
+| --- | --- | --- | --- | --- | --- |
+| 直接法 | 左闭右闭 $[left, right]$ | `left <= right` | 向下 | `left = mid + 1` / `right = mid - 1` | 区间为空，直接返回 $-1$ |
+| 排除法一 | 左闭右闭 $[left, right]$ | `left < right` | 向下 | `left = mid + 1` / `right = mid` | 判断 `nums[left]` |
+| 排除法二 | 左闭右闭 $[left, right]$ | `left < right` | 向上 | `left = mid` / `right = mid - 1` | 判断 `nums[left]` |
 
-- [0278. 第一个错误的版本](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/first-bad-version.md)
-- [0069. x 的平方根](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/sqrtx.md)
-- [1011. 在 D 天内送达包裹的能力](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/capacity-to-ship-packages-within-d-days.md)
-- [0033. 搜索旋转排序数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/search-in-rotated-sorted-array.md)
-- [0153. 寻找旋转排序数组中的最小值](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/find-minimum-in-rotated-sorted-array.md)
+## 练一练
+
+### 0278. 第一个错误的版本
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/first-bad-version/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/first-bad-version.md)
+
+- **题意**：有 $n$ 个版本，从某个版本开始后面全部出错。调用 `isBadVersion(version)` 可以判断某个版本是否出错，找出第一个出错的版本。
+- **提示**：这是「找第一个满足条件的位置」，用排除法：`mid` 出错就往左缩，没出错就往右缩。
+
+### 0069. x 的平方根
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/sqrtx/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/sqrtx.md)
+
+- **题意**：计算非负整数 $x$ 的平方根，只保留整数部分。
+- **提示**：在 $[0, x]$ 上二分查找「平方不超过 $x$ 的最大整数」，注意 `mid * mid` 与 $x$ 的比较。
+
+### 1011. 在 D 天内送达包裹的能力
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/capacity-to-ship-packages-within-d-days/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/capacity-to-ship-packages-within-d-days.md)
+
+- **题意**：包裹必须按顺序装船，每天装的重量不能超过船的载重。求能在 $D$ 天内运完所有包裹的最低载重。
+- **提示**：这是「二分答案」：答案在 `[最大包裹重量, 所有包裹总重量]` 之间，且「载重越大，所需天数越少」具有单调性。
+
+### 0033. 搜索旋转排序数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/search-in-rotated-sorted-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/search-in-rotated-sorted-array.md)
+
+- **题意**：升序数组在某个位置被旋转了（比如 `[0,1,2,4,5,6,7]` 变成 `[4,5,6,7,0,1,2]`），在旋转后的数组中查找 `target`，返回下标或 `-1`。
+- **提示**：每次二分后，左右两半中至少有一半仍是有序的；先判断哪半有序，再看 `target` 是否落在这一半。
+
+### 0153. 寻找旋转排序数组中的最小值
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/find-minimum-in-rotated-sorted-array.md)
+
+- **题意**：一个升序数组被旋转了若干次（元素互不相同），找出其中的最小元素。
+- **提示**：把 `nums[mid]` 与区间最右边的 `nums[right]` 比较，就能判断最小值在哪一半，和上一篇「找边界」的排除法异曲同工。
 
 - [二分查找题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E9%A2%98%E7%9B%AE)
 
