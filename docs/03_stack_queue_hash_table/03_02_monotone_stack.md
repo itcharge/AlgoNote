@@ -1,3 +1,5 @@
+有一种「看起来是两层循环、实际上只跑一遍」的栈：新元素进栈前，先把栈顶那些「不如它」的元素统统弹掉，让栈里的元素始终保持单调。这就是**单调栈**，它专门解决一类问题——「每个位置左边 / 右边第一个比它大（或小）的元素」。这类题用暴力要 $O(n^2)$，用单调栈只要 $O(n)$。本节先把两种单调栈的定义和过程看懂，再记四类场景与模板，最后用「下一个更大元素」「每日温度」练手。
+
 ## 1. 单调栈简介
 
 > **单调栈（Monotone Stack）**：在栈「先进后出」规则的基础上，要求从 **栈顶** 到 **栈底** 的元素单调递增或单调递减。
@@ -16,7 +18,7 @@
 - 当前元素 $x$，如果 $x$ < 栈顶元素，直接入栈。
 - 否则，不断弹出栈顶小于等于 $x$ 的元素，直到栈顶比 $x$ 大或栈空，然后将 $x$ 入栈。
 
-下面以数组 $[2, 7, 5, 4, 6, 3, 4, 2]$ 为例，演示「单调递增栈」的入栈与出栈过程：
+下面以数组 $[2, 7, 5, 4, 6, 3, 4, 2]$ 为例，演示「单调递增栈」的入栈与出栈过程。表中栈状态统一写作「左为栈底、右为栈顶」：
 
 - 数组：$[2, 7, 5, 4, 6, 3, 4, 2]$，从左到右依次遍历。
 
@@ -35,7 +37,7 @@
 
 以第 5 步为例，图示如下：
 
-![「单调递增栈」的入栈与出栈过程](https://qcdn.itcharge.cn/images/20220107101219.png)
+![「单调递增栈」的入栈与出栈过程](https://qcdn.itcharge.cn/images/20220107101219.svg)
 
 
 ### 1.2 单调递减栈
@@ -68,7 +70,7 @@
 
 以第 6 步为例，图示如下：
 
-![「单调递减栈」的入栈与出栈过程](https://qcdn.itcharge.cn/images/20220107102446.png)
+![「单调递减栈」的入栈与出栈过程](https://qcdn.itcharge.cn/images/20220107102446.svg)
 
 ## 2. 单调栈适用场景
 
@@ -112,36 +114,47 @@
 - 查「右侧」看元素出栈时触发它的当前元素；
 - 遍历方向通常为从左到右（部分场景可从右到左）。
 
+> **为什么是 $O(n)$**：每个元素最多入栈一次、出栈一次；`while` 循环里每弹出一次都对应之前的一次入栈，所以总的弹出次数不超过 $n$。看似双重循环，实际总操作是线性的。
+
 ## 3. 单调栈模板
 
 以从左到右遍历元素为例，介绍一下构造单调递增栈和单调递减栈的模板。
 
-### 3.1 单调递增栈模板
+### 3.1 单调递增栈模板（求「左侧第一个更大元素」）
 
 ```python
-def monotoneIncreasingStack(nums):
-    stack = []
-    left
+def previousGreater(nums):
+    """单调递增栈（栈顶到栈底递增）：求每个位置左侧第一个比它大的数"""
+    stack = []                          # 存下标，栈顶是「还没被比下去」的候选
+    ans = [-1] * len(nums)
     for i, num in enumerate(nums):
-        while stack and num >= stack[-1]:
+        while stack and nums[stack[-1]] <= num:
+            stack.pop()                 # 比 num 小的元素，不可能是后面元素的「左侧更大」
+        if stack:
+            ans[i] = nums[stack[-1]]    # 栈顶就是左侧第一个更大元素
+        stack.append(i)
+    return ans
+```
+
+### 3.2 单调递减栈模板（求「左侧第一个更小元素」）
+
+```python
+def previousSmaller(nums):
+    """单调递减栈（栈顶到栈底递减）：求每个位置左侧第一个比它小的数"""
+    stack = []
+    ans = [-1] * len(nums)
+    for i, num in enumerate(nums):
+        while stack and nums[stack[-1]] >= num:
             stack.pop()
         if stack:
-        
-        stack.append(num)
+            ans[i] = nums[stack[-1]]    # 栈顶就是左侧第一个更小元素
+        stack.append(i)
+    return ans
 ```
 
-### 3.2 单调递减栈模板
-
-```python
-def monotoneDecreasingStack(nums):
-    stack = []
-    for num in nums:
-        while stack and num <= stack[-1]:
-            stack.pop()
-        stack.append(num)
-```
-
-等号的去留（>= 或 >，<= 或 <）决定是否保留相等元素，按题意调整。
+> **为什么模板里存下标而不是存值**：存下标既能通过 `nums[stack[-1]]` 取到值，又能在「每日温度」「右侧第一个更大元素」这类题里直接算出两个位置的距离，只存值反而定不了位。
+>
+> **等号怎么取**：上面模板用 `<=` / `>=`，也就是「相等也弹出」，求的是**严格**更大 / 严格更小；如果题目要的是「大于等于 / 小于等于」，把 `<=` 改成 `<`、`>=` 改成 `>` 即可。去留等号决定了相等元素是保留还是弹掉，按题意调整。
 
 ## 4. 单调栈的经典应用
 
@@ -169,7 +182,7 @@ def monotoneDecreasingStack(nums):
 - 遍历数组 $nums2$，对于当前元素：
    - 如果当前元素值较小，则直接让当前元素值入栈。
    - 如果当前元素值较大，则一直出栈，直到当前元素值小于栈顶元素。
-      - 出栈时，出栈元素是第一个大于当前元素值的元素。则将其映射到 $num\_map$ 中。
+      - 出栈时，当前元素 `num` 就是出栈元素右侧第一个比它大的元素，于是建立映射 `num_map[出栈元素] = num`。
 - 遍历完数组 $nums2$，建立好所有元素下一个更大元素的映射关系之后，再遍历数组 $nums1$。
 - 从 $num\_map$ 中取出对应的值，将其加入到答案数组中。
 - 最终输出答案数组 $res$。
@@ -259,11 +272,28 @@ class Solution:
 - **时间复杂度**：$O(n)$。
 - **空间复杂度**：$O(n)$。
 
-## 练习题目
+## 练一练
 
-- [0496. 下一个更大元素 I](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/next-greater-element-i.md)
-- [0739. 每日温度](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/daily-temperatures.md)
-- [0316. 去除重复字母](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/remove-duplicate-letters.md)
+### 0496. 下一个更大元素 I
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/next-greater-element-i/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/next-greater-element-i.md)
+
+- **题意**：`nums1` 是 `nums2` 的子集且两数组元素互不相同；对 `nums1` 中每个元素，找出它在 `nums2` 中右侧第一个比它大的元素，不存在则填 `-1`。
+- **提示**：只对 `nums2` 跑一遍单调递增栈：当前元素比栈顶大时，弹出栈顶并记录 `num_map[出栈元素] = 当前元素`；最后遍历 `nums1` 查表输出，时间 $O(n + m)$。
+
+### 0739. 每日温度
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/daily-temperatures/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/daily-temperatures.md)
+
+- **题意**：给定每日气温数组 `temperatures`，返回每一天需要等待多少天才会出现更高的气温；如果之后都不会升高，则该位置为 `0`。
+- **提示**：栈里存下标，维护栈内温度从栈顶到栈底递减；遍历到 `i` 时，只要 `T[i]` 大于栈顶下标对应的温度，就弹出栈顶并令 `ans[index] = i - index`。未弹出的位置保持 `0`，时间 $O(n)$。
+
+### 0316. 去除重复字母
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/remove-duplicate-letters/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/remove-duplicate-letters.md)
+
+- **题意**：删除字符串中重复出现的字母，使每个字母只出现一次，并且返回结果的字典序最小（不能打乱其他字符的相对位置）。
+- **提示**：单调栈 + 贪心：遍历每个字符，若已经在栈中则跳过；若栈顶字符比当前字符大、且栈顶字符在后面还会出现，就把它弹出；再把当前字符入栈。用「每个字符剩余出现次数」判断能不能弹。
 
 - [单调栈题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%8D%95%E8%B0%83%E6%A0%88%E9%A2%98%E7%9B%AE)
 
