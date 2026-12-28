@@ -1,23 +1,50 @@
+设想一个很常见的场景：一个长度为 $n = 10^5$ 的数组，要支持 $10^5$ 次操作，操作分两种——「把区间 $[l, r]$ 里的每个数都加上 $x$」和「求区间 $[l, r]$ 所有数的和」。每次操作都扫一遍区间是 $O(n)$ 的，总复杂度 $O(nq)$ 会直接超时；用前缀和虽然能把查询降到 $O(1)$，但只要改一次元素，前缀和数组就要 $O(n)$ 重建。有没有一种数据结构，让「改一段」和「查一段」都只要 $O(\log n)$？有的，就是**线段树（Segment Tree）**。它的想法很朴素：把区间一层层对半切开，每个节点只记自己这一段的汇总结果（和、最值、是否全为 1……）；修改和查询时，整段命中的节点直接拿来用，只有边界上的少数节点需要继续往下。这一节我们先搭好线段树的骨架：它长什么样、怎么用数组存、怎么建树，以及单点更新、区间查询、带懒惰标记的区间更新这三大基本操作。
+
 ## 1. 线段树简介
 
 ### 1.1 线段树的定义
 
 > **线段树（Segment Tree）**：一种用于高效处理区间查询和区间修改的二叉树结构。它将一个区间不断二分，每个节点管理一个区间，叶子节点对应单个元素，内部节点则代表其子区间的合并结果。这样可以在 $O(\log n)$ 时间内完成区间相关操作。
 
-线段树就像「区间的管家」：每个节点专管一个区间 $[left, right]$，叶子节点只负责一个元素（$left = right$），非叶子节点则把区间一分为二，左孩子管 $[left, mid]$，右孩子管 $[mid+1, right]$，其中 $mid = (left + right) // 2$。整棵树自顶向下分工明确，根节点总揽全局。无论是单点修改、区间修改还是区间查询，都能在 $O(\log n)$ 时间内完成，非常适合处理大规模区间数据。
+线段树就像「区间的管家」：每个节点专管一个区间 $[left, right]$，叶子节点只负责一个元素（$left = right$），非叶子节点则把区间一分为二，左孩子管 $[left, mid]$，右孩子管 $[mid+1, right]$，其中 $mid = (left + right) // 2$。整棵树自顶向下分工明确，根节点总揽全局。
 
 下图展示了区间 $[0, 7]$ 的线段树结构：
 
-![线段树结构](https://qcdn.itcharge.cn/images/20240511173328.png)
+![线段树结构](https://qcdn.itcharge.cn/images/20240511173328.svg)
+
+- 根节点 $[0, 7]$ 管理整个数组；
+- 它的左孩子 $[0, 3]$、右孩子 $[4, 7]$ 各管一半；
+- 一直切到 $[0, 0], [1, 1], \dots, [7, 7]$ 这些叶子，每个叶子正好对应一个数组元素；
+- 每个节点的值 = 左右孩子的值按题目要求的运算合并（例如区间和就是左和 + 右和，区间最值就是左最值、右最值取大者）。
+
+换一个角度看：线段树其实是对原数组建的一棵**分治树**——「把区间分成两半，分别处理再合并」正是分治的套路，只不过分治是一次性的，而线段树把这棵分治树存了下来，之后每次查询或修改都可以复用它的节点。
 
 ### 1.2 线段树的特点
 
 线段树的核心特点如下：
 
 1. 每个节点对应一个区间。
-2. 根节点管理整个区间（如 $[1, n]$）。
+2. 根节点管理整个区间（如 $[0, n-1]$）。
 3. 叶子节点对应单个元素区间（$[x, x]$）。
 4. 每个内部节点 $[left, right]$ 的左子节点为 $[left, mid]$，右子节点为 $[mid + 1, right]$，其中 $mid = (left + right) // 2$（向下取整）。
+
+由这个定义还能推出几个非常有用的事实：
+
+5. **节点总数是 $2n - 1$**：$n$ 个叶子对应 $n$ 个元素，每次二分多出一个内部节点，满二叉树共有 $2n - 1$ 个节点。
+6. **树高是 $\lceil \log_2 n \rceil + 1$ 层**：每次区间长度至少减半，从根走到叶子只需要 $O(\log n)$ 步。
+7. **任意区间能被拆成 $O(\log n)$ 个整节点**：查询 $[ql, qr]$ 时，每一层最多只有左右边界处的两个节点需要继续往下拆，中间被完全盖住的节点直接取用。所以一次操作只跟树高有关，而与区间长度无关。
+8. **节点信息必须能「合并」**：父节点的值由左右孩子按固定运算合并而来，这个运算要满足结合律（如加法、$\max$、$\min$、最大连续段合并等）。正因如此，线段树可以维护很多前缀和做不到的信息。
+
+### 1.3 为什么需要线段树：几种做法对比
+
+| 做法 | 区间查询 | 单点修改 | 区间修改 | 空间 |
+| :--- | :--- | :--- | :--- | :--- |
+| 直接暴力扫 | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ |
+| 前缀和 | $O(1)$ | $O(n)$（要重建） | $O(n)$ | $O(n)$ |
+| 线段树 | $O(\log n)$ | $O(\log n)$ | $O(\log n)$（懒惰标记） | $O(n)$ |
+| 树状数组（5.7 节） | $O(\log n)$ | $O(\log n)$ | $O(\log n)$（仅加法类） | $O(n)$，常数更小 |
+
+可以看到，前缀和是「查询快、修改慢」，暴力是「修改快、查询慢」，而线段树把两者都压到了 $O(\log n)$，代价是代码更长、常数更大。5.7 节的树状数组代码更短、常数更小，但它能维护的信息比较受限（主要是可减的加法类信息）；一旦题目要维护**区间最值、区间赋值、最大连续段**等，或者需要自定义合并方式，就该用线段树了。
 
 ## 2. 线段树的构建
 
@@ -25,142 +52,94 @@
 
 在二叉树中，我们常见的存储方式有「链式存储」和「顺序存储」。线段树同样可以采用这两种方式实现，但由于其结构接近完全二叉树，使用「顺序存储结构」（即数组）更加高效和简洁。
 
-线段树的数组存储编号规则如下：
+线段树的数组存储编号规则如下（本文统一使用从 $0$ 开始的下标）：
 
 - 根节点编号为 $0$。
 - 如果某节点编号为 $i$，则其左孩子编号为 $2 \times i + 1$，右孩子编号为 $2 \times i + 2$。
 - 如果某节点编号为 $i$（且 $i > 0$），其父节点编号为 $(i - 1) // 2$。
 
-这样，我们可以用一个数组来存储整棵线段树。那么数组的大小如何确定呢？
+![线段树父子节点下标关系](https://qcdn.itcharge.cn/images/20240511173417.svg)
 
-- 理想情况下，$n$ 个叶子节点构成的线段树是一棵满二叉树，总节点数为 $2 \times n - 1$。因此，数组大小取 $2 \times n$ 足够。
-- 但实际上，为了适配任意长度的区间，线段树的深度为 $\lceil \log_2 n \rceil$，最坏情况下节点总数约为 $2^{\lceil \log_2 n \rceil + 1} - 1$，可近似为 $4 \times n$。因此，通常分配 $4 \times n$ 大小的数组即可保证安全。
+如上图所示，一棵 $8$ 个叶子的线段树，按层从上到下、从左到右编号，恰好占满下标 $0 \sim 14$，节点 $i$ 的左右孩子正好是 $2i + 1$ 与 $2i + 2$。因此，一个数组就足以存下整棵树：节点 $i$ 对应的区间不需要额外保存，递归时把 `left, right` 作为参数带下去即可。
+
+那么数组要开多大呢？
+
+- 当 $n = 2^k$（正好是 $2$ 的幂）时，叶子都在最后一层，节点总数是 $2n - 1$，下标从 $0$ 到 $2n - 2$。
+- 当 $n$ 不是 $2$ 的幂时，树会「空」出一些位置，但树高不超过 $\lceil \log_2 n \rceil + 1$ 层，最大下标小于 $2^{\lceil \log_2 n \rceil + 1}$。由于 $\lceil \log_2 n \rceil < \log_2 n + 1$，有 $2^{\lceil \log_2 n \rceil + 1} < 4n$。
+
+因此，通常直接分配 $4 \times n$ 大小的数组即可保证任何 $n$ 都不会越界（$n = 1$ 时也至少开 $4$ 个位置）。
 
 ### 2.2 线段树的构建方法
-
-![线段树父子节点下标关系](https://qcdn.itcharge.cn/images/20240511173417.png)
 
 如上图所示，编号为 $i$ 的节点，其左右孩子编号分别为 $2 \times i + 1$ 和 $2 \times i + 2$。因此，线段树的构建非常适合递归实现。具体步骤如下：
 
 1. 如果当前区间为叶子节点（$left == right$），则节点值为对应元素值。
-2. 如果为非叶子节点，递归构建左、右子树。
+2. 如果为非叶子节点，取 $mid = (left + right) // 2$，递归构建左、右子树（左子树管 $[left, mid]$，右子树管 $[mid + 1, right]$）。
 3. 当前节点的区间值（如区间和、最大值、最小值等）由左右子节点的值合并得到。
 
-线段树的构建实现代码如下：
+下面给出线段树类的初始化与建树代码。为了同时支持后文的区间加和区间赋值，初始化时除了存区间和的 `sum` 数组，还准备了 `lazy_set`、`lazy_add` 两个懒惰标记数组（它们在 3.3 节之前都不会被用到，读者可以先忽略）：
 
 ```python
-# 线段树的节点类
-class TreeNode:
-    def __init__(self, val=0):
-        self.left = -1          # 区间左边界
-        self.right = -1         # 区间右边界
-        self.val = val          # 节点值（区间值，如区间和、区间最大值等）
-        self.lazy_tag = None    # 区间延迟更新标记（如区间加法、区间赋值等懒惰标记）
-
-# 线段树类
 class SegmentTree:
-    def __init__(self, nums, function):
-        """
-        :param nums: 原始数据数组
-        :param function: 区间聚合函数（如 sum, max, min 等）
-        """
-        self.size = len(nums)
-        # 线段树最多需要 4 * n 个节点，使用数组存储
-        self.tree = [TreeNode() for _ in range(4 * self.size)]
-        self.nums = nums
-        self.function = function
-        if self.size > 0:
-            self.__build(0, 0, self.size - 1)
+    """维护区间和的线段树，支持单点修改、区间查询、区间加、区间赋值。"""
 
-    def __build(self, index, left, right):
-        """
-        递归构建线段树
-        :param index: 当前节点在数组中的下标
-        :param left: 当前节点管理的区间左端点
-        :param right: 当前节点管理的区间右端点
-        """
-        self.tree[index].left = left
-        self.tree[index].right = right
-        if left == right:
-            # 叶子节点，直接赋值为原数组对应元素
-            self.tree[index].val = self.nums[left]
+    def __init__(self, nums):
+        self.n = len(nums)
+        size = 4 * max(self.n, 1)          # 4n 个位置足够存下整棵树
+        self.sum = [0] * size              # sum[i]：节点 i 管理的区间之和
+        self.lazy_set = [None] * size      # 赋值标记；None 表示没有赋值标记
+        self.lazy_add = [0] * size         # 加法标记；0 表示没有加法标记
+        if self.n > 0:
+            self._build(0, 0, self.n - 1, nums)
+
+    def _build(self, idx, left, right, nums):
+        """递归建树：节点 idx 管理区间 [left, right]。"""
+        if left == right:                          # 叶子：对应单个元素
+            self.sum[idx] = nums[left]
             return
 
-        mid = left + (right - left) // 2
-        left_index = index * 2 + 1      # 左子节点下标
-        right_index = index * 2 + 2     # 右子节点下标
-        self.__build(left_index, left, mid)         # 构建左子树
-        self.__build(right_index, mid + 1, right)   # 构建右子树
-        self.__pushup(index)                        # 更新当前节点的区间值
-
-    def __pushup(self, index):
-        """
-        向上更新当前节点的区间值
-        :param index: 当前节点在数组中的下标
-        """
-        left_index = index * 2 + 1      # 左子节点下标
-        right_index = index * 2 + 2     # 右子节点下标
-        # 当前节点的区间值由左右子节点的区间值聚合得到
-        self.tree[index].val = self.function(
-            self.tree[left_index].val,
-            self.tree[right_index].val
-        )
+        mid = (left + right) // 2
+        self._build(idx * 2 + 1, left, mid, nums)        # 左孩子管 [left, mid]
+        self._build(idx * 2 + 2, mid + 1, right, nums)   # 右孩子管 [mid+1, right]
+        # 当前节点的值 = 左右孩子合并
+        self.sum[idx] = self.sum[idx * 2 + 1] + self.sum[idx * 2 + 2]
 ```
 
-这里的 `function` 参数用于指定线段树在区间合并时所采用的聚合函数。根据具体题目需求，可以灵活传入如求和（sum）、取最大值（max）、取最小值（min）等常见操作，实现不同类型的区间查询。
+建树会访问每个节点恰好一次，时间复杂度为 $O(n)$（$2n - 1$ 个节点），空间复杂度为 $O(n)$（数组大小 $4n$）。
+
+> **说明**：本节后面的所有方法（`point_set`、`range_sum`、`range_add`、`range_set` 以及它们的辅助方法）都写在 `class SegmentTree` 里面，与上面的 `__init__`、`_build` 属于同一个类。
 
 ## 3. 线段树的基本操作
 
-线段树的基本操作包括：单点更新、区间查询和区间更新。下面依次介绍。
+线段树的基本操作包括：单点更新、区间查询和区间更新。它们都遵循同一个骨架：
+
+1. **完全覆盖**：目标区间完全盖住当前节点区间 → 直接操作这个节点，不再往下走；
+2. **无交集**：两个区间没有重叠 → 直接返回（很多时候我们在递归前就判断好，不会调用到无交集的节点）；
+3. **部分重叠**：只有一部分重叠 → 下推标记、递归处理左右孩子、回溯时合并。
+
+下面依次介绍。
 
 ### 3.1 单点更新
 
 > **单点更新**：将 $nums[i]$ 修改为 $val$。
 
-递归实现思路如下：
+单点更新的思路很直接：
 
-1. 如果当前节点为叶子节点（$left == right$），直接更新其值。
-2. 否则，判断 $i$ 属于左子树还是右子树，递归更新对应子树。
-3. 更新完后，向上合并，重新计算当前节点的区间值。
+1. 从根节点出发，比较 $i$ 与当前区间的中点 $mid$，决定进入左子树还是右子树（只会走一条路）。
+2. 一路走到区间 $[i, i]$ 的叶子节点，把它的值改成 $val$。
+3. 回溯时依次把路径上的父节点重新合并（`sum = 左孩子 + 右孩子`），让祖先的信息重新正确。
 
-单点更新的代码如下：
+需要注意一个细节：如果之前做过区间更新，路径上的祖先可能还挂着「待下推」的懒惰标记。下行之前必须先 `_push_down`（3.3.2 节），否则标记会被越过去，之后回溯重新合并时就会把旧信息算错。
+
+单点更新其实就是「把长度为 $1$ 的区间 $[i, i]$ 赋值」的特例，因此在最终实现里，我们不再单独写一份递归，而是直接复用它：
 
 ```python
-def update_point(self, i, val):
-    """
-    单点更新：将原数组 nums[i] 的值修改为 val，并同步更新线段树
-    :param i: 需要更新的元素下标
-    :param val: 新的值
-    """
-    self.nums[i] = val  # 更新原数组
-    self.__update_point(i, val, 0, 0, self.size - 1)  # 从根节点递归更新线段树
-
-def __update_point(self, i, val, index, left, right):
-    """
-    递归实现单点更新
-    :param i: 需要更新的元素下标
-    :param val: 新的值
-    :param index: 当前节点在线段树数组中的下标
-    :param left: 当前节点管理的区间左端点
-    :param right: 当前节点管理的区间右端点
-    """
-    # 如果到达叶子节点，直接更新节点值
-    if self.tree[index].left == self.tree[index].right:
-        self.tree[index].val = val  # 叶子节点，节点值修改为 val
-        return
-
-    mid = left + (right - left) // 2  # 计算区间中点
-    left_index = index * 2 + 1        # 左子节点的下标
-    right_index = index * 2 + 2       # 右子节点的下标
-
-    # 判断 i 属于左子树还是右子树，递归更新
-    if i <= mid:
-        self.__update_point(i, val, left_index, left, mid)  # 在左子树中更新
-    else:
-        self.__update_point(i, val, right_index, mid + 1, right)  # 在右子树中更新
-
-    self.__pushup(index)  # 向上更新当前节点的区间值
+def point_set(self, pos, val):
+    """把 nums[pos] 修改为 val：等价于对长度为 1 的区间 [pos, pos] 赋值。"""
+    self.range_set(pos, pos, val)
 ```
+
+`range_set` 的完整实现见 3.3.4 节。一次单点更新只会访问从根到叶的一条路径，共 $O(\log n)$ 个节点，时间复杂度 $O(\log n)$。
 
 ### 3.2 区间查询
 
@@ -169,271 +148,270 @@ def __update_point(self, i, val, index, left, right):
 区间查询通常采用递归方式实现，具体流程如下：
 
 1. 如果查询区间 $[q\_left, q\_right]$ 完全覆盖当前节点区间 $[left, right]$（即 $left \ge q\_left$ 且 $right \le q\_right$），直接返回该节点的区间值。
-2. 如果查询区间 $[q\_left, q\_right]$ 与当前节点区间 $[left, right]$ 无交集（即 $right < q\_left$ 或 $left > q\_right$），返回 $0$（或聚合运算的单位元）。
-3. 如果两区间有交集，则递归查询左右子区间，并将结果合并：
-   - 如果 $q\_left \le mid$，递归查询左子区间 $[left, mid]$，记为 $res\_left$。
-   - 如果 $q\_right > mid$，递归查询右子区间 $[mid+1, right]$，记为 $res\_right$。
-   - 最终返回 $res\_left$ 与 $res\_right$ 的聚合结果。
+2. 否则先把当前节点的懒惰标记下推，再判断查询区间是否与左右孩子有交集：
+   - 如果 $q\_left \le mid$，递归查询左子区间 $[left, mid]$，记结果累加到答案；
+   - 如果 $q\_right > mid$，递归查询右子区间 $[mid+1, right]$，记结果累加到答案。
+3. 返回左右两部分结果的和。
+
+这里之所以不在代码里写「无交集返回 $0$」的分支，是因为我们**只在确定有交集时才递归**（`ql <= mid` 才进左孩子，`qr > mid` 才进右孩子）。另外要留意：如果维护的不是区间和而是区间最大值，无交集时随便返回 $0$ 会出错（数组里可能有负数），这也是「只在有交集时递归」更稳妥的原因——它不依赖单位元。
 
 线段树区间查询的代码如下：
 
 ```python
-# 区间查询，查询区间 [q_left, q_right] 的区间聚合值
-def query_interval(self, q_left, q_right):
-    """
-    查询区间 [q_left, q_right] 的区间聚合值（如区间和、区间最值等）
+def range_sum(self, ql, qr):
+    """查询区间 [ql, qr] 的元素之和。"""
+    return self._query(0, 0, self.n - 1, ql, qr)
 
-    :param q_left: 查询区间左端点
-    :param q_right: 查询区间右端点
-    :return: 区间 [q_left, q_right] 的聚合值
-    """
-    return self.__query_interval(q_left, q_right, 0, 0, self.size - 1)
-
-# 区间查询的递归实现
-def __query_interval(self, q_left, q_right, index, left, right):
-    """
-    递归查询线段树节点 [left, right] 区间与查询区间 [q_left, q_right] 的交集部分的聚合值
-
-    :param q_left: 查询区间左端点
-    :param q_right: 查询区间右端点
-    :param index: 当前节点在线段树数组中的下标
-    :param left: 当前节点管理的区间左端点
-    :param right: 当前节点管理的区间右端点
-    :return: 区间 [q_left, q_right] 与 [left, right] 的交集部分的聚合值
-    """
+def _query(self, idx, left, right, ql, qr):
     # 情况 1：当前节点区间被查询区间完全覆盖，直接返回节点值
-    if left >= q_left and right <= q_right:
-        return self.tree[index].val
-    # 情况 2：当前节点区间与查询区间无交集，返回单位元（如区间和为 0，区间最小值为正无穷等）
-    if right < q_left or left > q_right:
-        return 0
+    if ql <= left and right <= qr:
+        return self.sum[idx]
 
-    # 情况 3：当前节点区间与查询区间有部分重叠，递归查询左右子区间
-    self.__pushdown(index)  # 下推懒惰标记，保证子节点信息正确
+    # 情况 2：部分重叠。先下推标记（3.3.2 节），保证孩子信息是最新的
+    self._push_down(idx, left, right)
 
-    mid = left + (right - left) // 2        # 计算区间中点
-    left_index = index * 2 + 1              # 左子节点下标
-    right_index = index * 2 + 2             # 右子节点下标
-    res_left = 0                            # 左子树查询结果初始化
-    res_right = 0                           # 右子树查询结果初始化
-    if q_left <= mid:                       # 查询区间与左子区间有交集
-        res_left = self.__query_interval(q_left, q_right, left_index, left, mid)
-    if q_right > mid:                       # 查询区间与右子区间有交集
-        res_right = self.__query_interval(q_left, q_right, right_index, mid + 1, right)
-    return self.function(res_left, res_right)  # 合并左右子树结果并返回
+    mid = (left + right) // 2
+    total = 0
+    if ql <= mid:                       # 左孩子 [left, mid] 与查询区间有交集
+        total += self._query(idx * 2 + 1, left, mid, ql, qr)
+    if qr > mid:                        # 右孩子 [mid+1, right] 与查询区间有交集
+        total += self._query(idx * 2 + 2, mid + 1, right, ql, qr)
+    return total
 ```
+
+**为什么是 $O(\log n)$**：每一层被完全覆盖的节点直接返回，真正需要「部分重叠、继续往下」的节点在该层最多只有两个（紧贴查询区间左右边界的那两个）。层数是 $O(\log n)$，所以访问的节点总数是 $O(\log n)$。
 
 ### 3.3 区间更新
 
-> **区间更新**：即将区间 $[q\_left, q\_right]$ 内所有元素批量修改为 $val$。
+> **区间更新**：即将区间 $[q\_left, q\_right]$ 内所有元素批量修改。常见的有两种：**区间加法**（每个元素加 $val$）和**区间赋值**（每个元素改成 $val$）。
+
+如果像单点更新那样对区间里的每个位置都走到叶子，一次区间修改就要 $O(n)$，线段树的优势就没了。解决方法是引入「延迟标记」。
 
 #### 3.3.1 延迟标记（懒惰标记）
 
 线段树的区间更新如果每次都递归到所有被覆盖的叶子节点，复杂度会退化为 $O(n)$。为避免无用的重复更新，线段树引入了 **延迟标记**（懒惰标记）：当某个节点区间 $[left, right]$ 被更新区间 $[q\_left, q\_right]$ 完全覆盖时，只需直接更新该节点的值，并打上延迟标记，表示其子节点尚未被真正更新。只有在后续递归访问到子节点时，才将更新操作「下推」到子节点。
 
-这样，区间更新和区间查询的时间复杂度都能保持 $O(\log_2 n)$。
+下图展示了数组 $[1, 3, 5, 7, 9, 11, 13, 15]$ 执行一次 `range_add(2, 5, 10)`（下标 $2 \sim 5$ 每个元素加 $10$）后各节点的状态：
 
-区间更新的主要步骤如下：
+![懒惰标记示意图](https://qcdn.itcharge.cn/images/fig-5-04.svg)
 
-1. 如果 $[q\_left, q\_right]$ 完全覆盖当前节点区间 $[left, right]$，则直接更新当前节点的值，并设置延迟标记。
-2. 如果 $[q\_left, q\_right]$ 与 $[left, right]$ 无交集，直接返回。
-3. 如果有部分重叠，先将当前节点的延迟标记下推到子节点（如果有），然后递归更新左右子区间，最后更新当前节点的值。
+- 区间 $[2, 5]$ 恰好由整节点 $[2, 3]$（原和 $5 + 7 = 12$）和 $[4, 5]$（原和 $9 + 11 = 20$）拼成，于是把它们的和分别改成 $32$、$40$，各挂一个 `lazy +10` 标记；
+- 祖先 $[0, 3]$、$[4, 7]$、$[0, 7]$ 的和顺手向上合并成 $36$、$68$、$104$；
+- 叶子 $[2,2]$、$[3,3]$、$[4,4]$、$[5,5]$ 的值**还没改**，仍是 $5, 7, 9, 11$——等以后有人访问到它们时，再把父节点的标记下推下来。
+
+这里要记住一条**不变式**：
+
+- 一个节点的 `sum` 始终等于它管理区间的**真实**和（标记的效果已经算在它自己身上了）；
+- 一个节点有懒惰标记，表示「它的孩子还没应用这个操作，但父节点已经替它们记着了」。
+
+有了这条约定，区间更新的步骤就很清晰了：
+
+1. 如果 $[q\_left, q\_right]$ 完全覆盖当前节点区间 $[left, right]$，直接更新当前节点的值并设置（叠加）延迟标记，然后返回。
+2. 如果两个区间无交集，直接返回。
+3. 如果只有部分重叠，先把当前节点的延迟标记下推到左右孩子，再递归更新左右子区间，最后把当前节点的值重新合并为左右孩子之和。
+
+这样，一次区间更新只会完全覆盖 $O(\log n)$ 个整节点，每个整节点的更新是 $O(1)$ 的，所以总时间复杂度为 $O(\log n)$。
 
 #### 3.3.2 下推延迟标记
 
-当节点有延迟标记时，需要将该标记下推到左右子节点，具体做法：
+当节点有延迟标记时，需要将该标记下推到左右子节点。由于我们同时支持「赋值」和「加法」两种操作，每个节点有两个标记：
 
-1. 将左子节点的值和懒惰标记更新为 $val$。
-2. 将右子节点的值和懒惰标记更新为 $val$。
-3. 清除当前节点的懒惰标记。
+- `lazy_set[idx]`：赋值标记，`None` 表示没有赋值操作待下推；
+- `lazy_add[idx]`：加法标记，$0$ 表示没有加法操作待下推。
 
-这样可以保证每个节点的更新操作只在必要时才真正执行，极大提升效率。
-
-#### 3.3.3 区间赋值操作（延迟标记）
-
-使用延迟标记实现区间赋值的代码如下：
+它们可以同时存在，含义是「先把区间整体赋值为 `lazy_set`，再加 `lazy_add`」。这里封装了 `_apply_set` / `_apply_add` 两个辅助函数，分别表示「把某个操作作用到整个节点上」：
 
 ```python
+def _apply_set(self, idx, left, right, val):
+    """把节点 idx 管理的整个区间 [left, right] 赋值为 val。"""
+    self.sum[idx] = val * (right - left + 1)   # 区间和 = val × 区间长度
+    self.lazy_set[idx] = val                   # 记录赋值标记
+    self.lazy_add[idx] = 0                     # 之前的加法已被这次赋值覆盖
 
-def update_interval(self, q_left, q_right, val):
-    """
-    对区间 [q_left, q_right] 进行区间赋值操作，将该区间内所有元素修改为 val
-    """
-    self.__update_interval(q_left, q_right, val, 0, 0, self.size - 1)
-
-def __update_interval(self, q_left, q_right, val, index, left, right):
-    """
-    递归实现区间赋值更新
-    参数说明：
-        q_left, q_right: 待更新的目标区间
-        val: 赋值的目标值
-        index: 当前节点在线段树数组中的下标
-        left, right: 当前节点所表示的区间范围
-    """
-    # 情况 1：当前节点区间被 [q_left, q_right] 完全覆盖，直接更新并打懒惰标记
-    if left >= q_left and right <= q_right:
-        interval_size = (right - left + 1)  # 当前区间长度
-        self.tree[index].val = interval_size * val  # 区间所有元素赋值为 val
-        self.tree[index].lazy_tag = val             # 打上懒惰标记
-        return
-    # 情况 2：当前节点区间与 [q_left, q_right] 无交集，直接返回
-    if right < q_left or left > q_right:
-        return
-
-    # 情况 3：部分重叠，先下推懒惰标记，再递归更新左右子区间
-    self.__pushdown(index)
-
-    mid = left + (right - left) // 2            # 区间中点
-    left_index = index * 2 + 1                  # 左子节点下标
-    right_index = index * 2 + 2                 # 右子节点下标
-    if q_left <= mid:                           # 左子区间有交集
-        self.__update_interval(q_left, q_right, val, left_index, left, mid)
-    if q_right > mid:                           # 右子区间有交集
-        self.__update_interval(q_left, q_right, val, right_index, mid + 1, right)
-
-    self.__pushup(index)                        # 回溯时更新当前节点的值
-
-
-def __pushdown(self, index):
-    """
-    将当前节点的懒惰标记下推到左右子节点，并更新子节点的值
-    """
-    lazy_tag = self.tree[index].lazy_tag
-    if lazy_tag is None:
-        return
-
-    left_index = index * 2 + 1                  # 左子节点下标
-    right_index = index * 2 + 2                 # 右子节点下标
-
-    # 更新左子节点的懒惰标记和值
-    self.tree[left_index].lazy_tag = lazy_tag
-    left_size = self.tree[left_index].right - self.tree[left_index].left + 1
-    self.tree[left_index].val = lazy_tag * left_size
-
-    # 更新右子节点的懒惰标记和值
-    self.tree[right_index].lazy_tag = lazy_tag
-    right_size = self.tree[right_index].right - self.tree[right_index].left + 1
-    self.tree[right_index].val = lazy_tag * right_size
-
-    # 清除当前节点的懒惰标记
-    self.tree[index].lazy_tag = None
+def _apply_add(self, idx, left, right, val):
+    """把节点 idx 管理的整个区间 [left, right] 的每个元素加上 val。"""
+    self.sum[idx] += val * (right - left + 1)  # 区间和增加 val × 区间长度
+    self.lazy_add[idx] += val                  # 加法标记累加
 ```
 
-### 3.3.4 区间加减操作（延迟标记）
-
-有些题目要求将区间 $[q\_left, q\_right]$ 内每个元素在原有基础上增加或减少 $val$，而不是直接赋值为 $val$。
-
-针对这种情况，我们需要重新定义「延迟标记」的含义：即表示当前区间整体增加了 $val$，但该操作尚未下传到子区间。相应地，代码实现也要相应调整以支持区间加减操作的延迟更新。
-
-以下是基于延迟标记的区间加减操作代码：
+再来看下推：把当前节点的两个标记依次作用到左右孩子，然后清空当前节点的标记。
 
 ```python
-# 区间更新，将区间 [q_left, q_right] 上的所有元素增加 val
-def update_interval(self, q_left, q_right, val):
-    """
-    对区间 [q_left, q_right] 内的所有元素增加 val
-    """
-    self.__update_interval(q_left, q_right, val, 0, 0, self.size - 1)
+def _push_down(self, idx, left, right):
+    """把节点 idx 上挂着的标记下推给左右孩子，然后清空自己的标记。"""
+    if left == right:                  # 叶子没有孩子，不需要下推
+        return
 
-def __update_interval(self, q_left, q_right, val, index, left, right):
-    """
-    递归实现区间加法更新
-    参数:
-        q_left, q_right: 待更新的区间范围
-        val: 增加的值
-        index: 当前节点在线段树数组中的下标
-        left, right: 当前节点所表示的区间范围
-    """
-    # 情况 1：当前节点区间被 [q_left, q_right] 完全覆盖，直接打懒惰标记并更新区间和
-    if left >= q_left and right <= q_right:
-        interval_size = right - left + 1  # 当前节点区间长度
-        if self.tree[index].lazy_tag is not None:
-            self.tree[index].lazy_tag += val  # 累加懒惰标记
+    mid = (left + right) // 2
+    lc = idx * 2 + 1                   # 左孩子
+    rc = idx * 2 + 2                   # 右孩子
+
+    # 1. 先下推赋值标记（它优先于孩子原有的任何标记）
+    if self.lazy_set[idx] is not None:
+        val = self.lazy_set[idx]
+        self._apply_set(lc, left, mid, val)
+        self._apply_set(rc, mid + 1, right, val)
+        self.lazy_set[idx] = None
+
+    # 2. 再下推加法标记（叠加在赋值之后）
+    if self.lazy_add[idx] != 0:
+        val = self.lazy_add[idx]
+        self._apply_add(lc, left, mid, val)
+        self._apply_add(rc, mid + 1, right, val)
+        self.lazy_add[idx] = 0
+```
+
+几个容易想错的地方在这里说清楚：
+
+- **为什么先 set 再 add**：一个节点上「先赋值 $x$、再加 $y$」的最终效果是每个元素变成 $x + y$。下推时也必须先对孩子们赋值 $x$，再加 $y$。如果顺序反了，孩子会变成 $(旧值 + y)$ 再被赋值 $x$，把加法弄丢。
+- **父节点的赋值会覆盖孩子已有的标记**：`_apply_set` 里把孩子的 `lazy_add` 清零、把 `lazy_set` 直接改成新值，因为「再赋一次值」会把之前所有操作一笔勾销。
+- **父节点的加法直接累加到孩子已有标记上**：如果孩子有赋值标记 `s`，再加 `a`，孩子的 `lazy_set` 仍是 `s`、`lazy_add` 变为 `a`，表示「先赋成 `s` 再加 `a`」；如果孩子只有加法标记 `a0`，就叠成 `a0 + a`。这正是 `_apply_add` 里 `lazy_add[idx] += val` 的含义。
+- **叶子节点不需要下推**：`if left == right: return` 拦住了叶子，因此叶子身上即使挂着标记也没有关系。
+
+#### 3.3.3 区间加法操作
+
+区间加法是把 $[q\_left, q\_right]$ 内每个元素都加上 $val$。由于「加法」和「赋值」只有「完全覆盖时怎么改节点和标记」这一点不同，其余递归框架完全一样，所以可以用同一个 `_update` 函数，用一个布尔参数 `is_set` 区分：
+
+```python
+def range_add(self, ql, qr, val):
+    """把区间 [ql, qr] 内的每个元素都加上 val。"""
+    self._update(0, 0, self.n - 1, ql, qr, val, is_set=False)
+
+def _update(self, idx, left, right, ql, qr, val, is_set):
+    # 情况 1：完全覆盖，直接打标记并更新区间和 / 区间和区间加
+    if ql <= left and right <= qr:
+        if is_set:
+            self._apply_set(idx, left, right, val)
         else:
-            self.tree[index].lazy_tag = val   # 新建懒惰标记
-        self.tree[index].val += val * interval_size  # 区间和增加
+            self._apply_add(idx, left, right, val)
         return
 
-    # 情况2：当前节点区间与 [q_left, q_right] 无交集，直接返回
-    if right < q_left or left > q_right:
-        return
+    # 情况 2：部分重叠（只在有交集时才递归，所以无需处理无交集）
+    self._push_down(idx, left, right)          # 下行前先把自己身上的标记推给孩子
 
-    # 情况3：部分重叠，先下推懒惰标记，再递归更新左右子区间
-    self.__pushdown(index)
+    mid = (left + right) // 2
+    if ql <= mid:                              # 左孩子 [left, mid] 有交集
+        self._update(idx * 2 + 1, left, mid, ql, qr, val, is_set)
+    if qr > mid:                               # 右孩子 [mid+1, right] 有交集
+        self._update(idx * 2 + 2, mid + 1, right, ql, qr, val, is_set)
 
-    mid = left + (right - left) // 2
-    left_index = index * 2 + 1
-    right_index = index * 2 + 2
-    if q_left <= mid:
-        self.__update_interval(q_left, q_right, val, left_index, left, mid)
-    if q_right > mid:
-        self.__update_interval(q_left, q_right, val, right_index, mid + 1, right)
-
-    self.__pushup(index)  # 回溯时更新当前节点的区间和
-
-def __pushdown(self, index):
-    """
-    将当前节点的懒惰标记下推到左右子节点，并同步更新子节点的区间和
-    """
-    lazy_tag = self.tree[index].lazy_tag
-    if lazy_tag is None:
-        return
-
-    left_index = index * 2 + 1
-    right_index = index * 2 + 2
-
-    # 处理左子节点
-    if self.tree[left_index].lazy_tag is not None:
-        self.tree[left_index].lazy_tag += lazy_tag
-    else:
-        self.tree[left_index].lazy_tag = lazy_tag
-    left_size = self.tree[left_index].right - self.tree[left_index].left + 1
-    self.tree[left_index].val += lazy_tag * left_size
-
-    # 处理右子节点
-    if self.tree[right_index].lazy_tag is not None:
-        self.tree[right_index].lazy_tag += lazy_tag
-    else:
-        self.tree[right_index].lazy_tag = lazy_tag
-    right_size = self.tree[right_index].right - self.tree[right_index].left + 1
-    self.tree[right_index].val += lazy_tag * right_size
-
-    # 清除当前节点的懒惰标记
-    self.tree[index].lazy_tag = None
+    # 回溯：左右孩子都处理完了，重新合并当前节点的值
+    self.sum[idx] = self.sum[idx * 2 + 1] + self.sum[idx * 2 + 2]
 ```
 
-## 4. 总结
+对照 3.3.1 节图中的例子：`range_add(2, 5, 10)` 在根节点 $[0, 7]$ 处不完全覆盖，于是分别进入左孩子 $[0, 3]$ 和右孩子 $[4, 7]$；在 $[0, 3]$ 处再分叉，$[2, 3]$ 被完全覆盖，执行 `_apply_add` 改成 $32$ 并挂上 `+10`；右半边同理，$[4, 5]$ 改成 $40$ 挂上 `+10`；最后回溯时 $[0, 3]$、$[4, 7]$、$[0, 7]$ 依次重新求和。
 
-### 4.1 核心要点
+#### 3.3.4 区间赋值操作
 
-- 线段树通过对区间反复二分，让每个节点维护一个子区间的聚合信息（如和、最值）。
-- 使用数组顺序存储，容量通常取约 $4 \times n$，查询 / 更新沿树高进行。
-- 引入懒惰标记后，区间更新无需遍历到所有叶子，保持对数级复杂度。
-- 聚合函数可配置（sum/max/min/自定义），需满足可结合性以支持自底向上合并。
+区间赋值是把 $[q\_left, q\_right]$ 内的每个元素都改成 $val$。它同样套用 `_update`，只是 `is_set=True`，完全覆盖时调用 `_apply_set`：
 
-### 4.2 复杂度分析
+```python
+def range_set(self, ql, qr, val):
+    """把区间 [ql, qr] 内的每个元素都赋值为 val。"""
+    self._update(0, 0, self.n - 1, ql, qr, val, is_set=True)
+```
 
-| 操作 | 最优时间 | 最坏时间 | 平均时间 | 空间复杂度 | 稳定性 |
-|------|----------|----------|----------|------------|--------|
-| 构建 | $O(n)$ | $O(n)$ | $O(n)$ | $O(n)$ | 不涉及 |
-| 单点更新 | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$（递归为 $O(\log n)$ 栈） | 不涉及 |
-| 区间查询 | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$（递归为 $O(\log n)$ 栈） | 不涉及 |
-| 区间更新（含懒标） | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$（递归为 $O(\log n)$ 栈） | 不涉及 |
+前面 3.1 节的 `point_set(pos, val)` 直接调用 `self.range_set(pos, pos, val)`，这就是「单点更新 = 长度为 1 的区间赋值」的由来。
+
+把上面的操作串起来运行一遍：
+
+```python
+nums = [1, 3, 5, 7, 9, 11, 13, 15]
+st = SegmentTree(nums)
+
+print(st.range_sum(2, 5))     # 5 + 7 + 9 + 11 = 32
+
+st.range_add(2, 5, 10)        # 数组变成 [1, 3, 15, 17, 19, 21, 13, 15]
+print(st.range_sum(0, 7))     # 104
+print(st.range_sum(2, 5))     # 72
+
+st.range_set(1, 3, 0)         # 数组变成 [1, 0, 0, 0, 19, 21, 13, 15]
+print(st.range_sum(0, 7))     # 69
+
+st.point_set(0, 100)          # 数组变成 [100, 0, 0, 0, 19, 21, 13, 15]
+print(st.range_sum(0, 7))     # 168
+```
+
+## 4. 常见易错点
+
+1. **数组开小了**：堆式编号在线段树上会产生「空洞」，$n$ 稍微大一点就超过 $2n$；保险起见统一开 $4n$（$n$ 为 $1$ 时也要开，否则建树就越界）。
+2. **忘记下推标记就下行**：查询、更新、单点修改在递归孩子之前都必须 `_push_down`。如果漏掉，孩子节点的信息还是旧的，算出来的结果会悄悄出错——这也是「单点更新」要复用区间赋值而不是自己写一套递归的原因。
+3. **下推顺序写反**：同一节点上「先赋值后加」时，必须先下推赋值、再下推加法；并且 `_apply_set` 要把孩子旧有的加法标记清零。
+4. **`_apply_add` 忘了改 `sum`**：打标记只是记录「孩子还欠着」，当前节点的区间和必须立刻变（`sum += val * 区间长度`），否则祖先合并出来的值就是错的。
+5. **叶子节点调用 `_push_down` 导致越界**：叶子没有左右孩子，若不加 `left == right` 判断，会去访问 `4n` 之外的下标。所有下推入口都要先拦住叶子。
+6. **区间边界写成开区间**：线段树统一使用闭区间 $[left, right]$，中点划分是 $[left, mid]$ 与 $[mid+1, right]$；写查询/更新的交集判断时用 `ql <= mid`、`qr > mid`，不要漏掉 `mid` 这个位置，也不要在 `ql == qr` 这种长度为 $1$ 的区间上死循环。
+7. **赋值和加法语义混用**：`range_set` 是完全覆盖旧值，`range_add` 是累加；两者的懒惰标记叠加规则不同，不能共用一个 `lazy_tag` 而不区分类型。
+8. **非交换运算的合并顺序**：区间和维护的是加法，交换顺序无所谓；如果改成「最大连续子段」等带方向的信息，回溯合并时必须严格「左孩子结果 + 右孩子结果」，查询时也要先左后右地拼接，不能随意调换。
+
+## 5. 总结
+
+### 5.1 核心要点
+
+- 线段树通过对区间反复二分，让每个节点维护一个子区间的聚合信息（如和、最值、最大连续段）。
+- 使用数组顺序存储：根节点编号 $0$，节点 $i$ 的左右孩子为 $2i + 1$、$2i + 2$，容量通常取 $4 \times n$。
+- 查询与更新共用同一个递归框架：完全覆盖直接处理、有交集才递归、回溯时合并。
+- 引入懒惰标记后，区间更新无需遍历到所有叶子：整段命中的节点只改自己的值与标记，等真正访问孩子时再下推，保持对数级复杂度。
+
+### 5.2 复杂度分析
+
+设数组长度为 $n$：
+
+| 操作 | 时间复杂度 | 空间复杂度 | 说明 |
+| :--- | :--- | :--- | :--- |
+| 建树 | $O(n)$ | $O(n)$ | 共 $2n - 1$ 个节点，数组开 $4n$ |
+| 单点更新 | $O(\log n)$ | $O(\log n)$ 递归栈 | 只走一条根到叶的路径 |
+| 区间查询 | $O(\log n)$ | $O(\log n)$ 递归栈 | 每层最多两个部分重叠节点 |
+| 区间更新（含懒标） | $O(\log n)$ | $O(\log n)$ 递归栈 | 完全覆盖 $O(\log n)$ 个整节点，每个 $O(1)$ |
 
 说明：如果不使用懒惰标记，区间更新在最坏情况下会退化为 $O(n)$。
 
-### 4.3 算法特点
+### 5.3 算法特点
 
 - **优点**：
-   - 区间查询与区间更新效率高（均为 $O(\log n)$）。
-   - 适配多种聚合函数，扩展性强。
-   - 支持动态数据的在线维护。
+  - 区间查询与区间更新效率高（均为 $O(\log n)$）。
+  - 适配多种聚合函数与合并方式，扩展性强（后面的 5.6 节会看到区间最值、区间合并、扫描线等用法）。
+  - 支持动态数据的在线维护。
 - **缺点**：
-   - 实现复杂度与常数因子较大，代码易错。
-   - 对聚合函数有约束（需可结合），不适合不可结合的运算。
-   - 多维线段树实现复杂，内存与常数进一步增大；对于简单前缀和/仅单点更新的场景，树状数组往往更简洁高效。
+  - 实现复杂度与常数因子较大，标记规则容易写错。
+  - 对聚合运算有约束（需满足结合律），不适合不可结合的运算。
+  - 相比树状数组，空间与代码量都更大；如果只是「单点加 + 区间和」这种简单需求，树状数组往往更简洁高效。
 
-## 练习题目
+## 练一练
+
+### 0303. 区域和检索 - 数组不可变
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/range-sum-query-immutable/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/range-sum-query-immutable.md)
+
+- **题意**：给定数组 `nums`，实现 `NumArray` 类，支持 `sumRange(left, right)` 返回下标 `left` 到 `right` 的元素和；构造后数组不再修改。
+- **提示**：本题没有修改操作，用前缀和就够了：预处理 `pre[i + 1] = pre[i] + nums[i]`，查询 `sumRange(l, r)` 就是 `pre[r + 1] - pre[l]`，时间 $O(1)$。把它放在这里是为了对照：一旦允许修改（下一题），前缀和就得每次 $O(n)$ 重建，这时才需要线段树。
+
+### 0307. 区域和检索 - 数组可修改
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/range-sum-query-mutable/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/range-sum-query-mutable.md)
+
+- **题意**：给定数组 `nums`，实现 `NumArray` 类，支持 `update(index, val)` 把 `nums[index]` 改为 `val`，以及 `sumRange(left, right)` 返回区间元素和。
+- **提示**：本篇最基本的两件事——单点更新 + 区间查询。把 `SegmentTree` 里的 `point_set` 和 `range_sum` 接上去即可；也可以只建一个不带懒标的简化版（这点需求不需要区间更新）。注意 `update` 是「改成 `val`」而不是「加上 `delta`」，本题也可以用树状数组维护前缀和，顺便对比一下两者代码量。
+
+### 0729. 我的日程安排表 I
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/my-calendar-i/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/my-calendar-i.md)
+
+- **题意**：实现 `MyCalendar` 类，`book(start, end)` 表示预订半开区间 `[start, end)` 的日程。如果新日程与已预订的任何日程都不重叠（`[start, end)` 与已有区间交集为空），则成功预订并返回 `true`，否则返回 `false`。
+- **提示**：可以把时间轴看成坐标系，用线段树维护区间内「是否已被占用」的标记。由于时间范围可达 $10^9$，数组开不下，需要动态开点（5.6 节）或先离线收集所有端点做离散化。本题数据量小，用暴力扫描已预订区间也能过，但建议借此熟悉「区间查询 + 区间赋值」的写法：查询 `[start, end - 1]` 的最大值是否为 0，为 0 就把整段赋值为 1。
+
+### 0732. 我的日程安排表 III
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/my-calendar-iii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/my-calendar-iii.md)
+
+- **题意**：同样实现 `MyCalendarThree` 类，`book(start, end)` 每次预订 `[start, end)` 并返回「到目前为止，某个时刻最多同时被多少个日程覆盖」的最大重合次数 $k$。
+- **提示**：每次预订就是把区间 `[start, end - 1]` 上所有位置的值加 $1$，然后问全局最大值——正好是「区间加法 + 全局最值查询」。把节点维护的 `sum` 换成区间最大值即可：每个节点记录「区间最大值 + 加法懒标」，`_apply_add` 时最大值直接加 `val`，回溯时改成 `max(左孩子, 右孩子)`；坐标需要离散化或动态开点。
+
+### 0673. 最长递增子序列的个数
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/number-of-longest-increasing-subsequence.md)
+
+- **题意**：给定未排序的整数数组 `nums`，返回其中最长递增子序列的个数（严格递增；两个下标序列元素值相同但下标不同算不同子序列）。
+- **提示**：每个位置 $i$ 需要知道「前面所有值小于 `nums[i]` 的位置中，最长长度是多少、这样的长度有几个」，是经典的「按值域查询前前缀并合并」问题。把 `nums` 离散化后，用线段树在下标（值域）上维护每个长度对应的 pair `(长度, 个数)`：合并两个节点时，长度取较大者；长度相等则个数相加。更新时把 `(len, cnt)` 合并进对应值的位置，答案就是整棵树根节点中记录的长度与个数。
 
 - [线段树题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E7%BA%BF%E6%AE%B5%E6%A0%91%E9%A2%98%E7%9B%AE)
 
@@ -446,4 +424,3 @@ def __pushdown(self, index):
 - 【博文】[线段树 - OI Wiki](https://oi-wiki.org/ds/seg/)
 - 【博文】[线段树的 python 实现 - 年糕的博客 - CSDN博客](https://blog.csdn.net/qq_33935895/article/details/102806357)
 - 【博文】[线段树 从入门到进阶 - Dijkstra·Liu - 博客园](https://www.cnblogs.com/dijkstra2003/p/9676729.html)
-
