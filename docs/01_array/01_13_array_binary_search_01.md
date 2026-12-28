@@ -1,8 +1,14 @@
+在有序数组里找一个数，最笨的办法是从头看到尾，最坏要看 $n$ 次。二分查找换了个思路：每次看正中间那个数，一比较就能排除掉一半。这一篇讲清楚它为什么这么快、每一步怎么写，以及最容易写错的边界。
+
 ## 1. 二分查找算法介绍
 
 ### 1.1 算法简介
 
 > **二分查找算法（Binary Search Algorithm）**，又称折半查找或对数查找，是一种在有序数组中高效定位目标元素的方法。其核心思想是每次将查找区间缩小一半，从而快速锁定目标位置。
+
+先玩一个熟悉的小游戏：我心里想了一个 $1 \sim 100$ 之间的整数，让你猜。你会先猜 50——如果我说「大了」，你就知道答案在 $1 \sim 49$；如果我说「小了」，答案就在 $51 \sim 100$。不管怎样，一次猜测就排除了差不多一半的数字。最多猜 7 次，一定能猜到答案。
+
+二分查找就是把这个「猜数字」的策略搬到数组上：**前提是数组已经排好序**，这样「比中间数大还是小」才能告诉我们目标在哪一半。
 
 ### 1.2 算法步骤
 
@@ -27,41 +33,43 @@
 
 可以看到，对于一个长度为 $10$ 的有序数组，使用二分查找仅需 $3$ 次比较就能定位目标元素；而如果采用顺序遍历，最坏情况下则需要 $10$ 次比较才能找到目标。这充分体现了二分查找在有序数据中的高效性。
 
+大于 $10$ 的数组差距更明显：长度为 $1000$ 时二分最多比较 $10$ 次，长度为 $100$ 万时最多约 $20$ 次——因为每比较一次，区间就减半。
+
 下面展示了二分查找算法在有序数组中查找目标元素 $6$ 的完整过程，详细说明了每一步如何更新查找区间、选择中间元素，并最终定位到目标元素的位置。
 
 ::: tabs#BinarySearch
 
 @tab <1>
 
-![二分查找算法 1](https://qcdn.itcharge.cn/images/20230907144632.png)
+![二分查找算法 1](https://qcdn.itcharge.cn/images/20230907144632.svg)
 
 @tab <2>
 
-![二分查找算法 2](https://qcdn.itcharge.cn/images/20230906133742.png)
+![二分查找算法 2](https://qcdn.itcharge.cn/images/20230906133742.svg)
 
 @tab <3>
 
-![二分查找算法 3](https://qcdn.itcharge.cn/images/20230906133758.png)
+![二分查找算法 3](https://qcdn.itcharge.cn/images/20230906133758.svg)
 
 @tab <4>
 
-![二分查找算法 4](https://qcdn.itcharge.cn/images/20230906133809.png)
+![二分查找算法 4](https://qcdn.itcharge.cn/images/20230906133809.svg)
 
 @tab <5>
 
-![二分查找算法 5](https://qcdn.itcharge.cn/images/20230906133820.png)
+![二分查找算法 5](https://qcdn.itcharge.cn/images/20230906133820.svg)
 
 @tab <6>
 
-![二分查找算法 6](https://qcdn.itcharge.cn/images/20230906133830.png)
+![二分查找算法 6](https://qcdn.itcharge.cn/images/20230906133830.svg)
 
 @tab <7>
 
-![二分查找算法 7](https://qcdn.itcharge.cn/images/20230906133839.png)
+![二分查找算法 7](https://qcdn.itcharge.cn/images/20230906133839.svg)
 
 @tab <8>
 
-![二分查找算法 8](https://qcdn.itcharge.cn/images/20230906133848.png)
+![二分查找算法 8](https://qcdn.itcharge.cn/images/20230906133848.svg)
 
 :::
 
@@ -72,6 +80,8 @@
 所谓 **「减」**，就是每一步都通过条件判断，排除掉一部分一定不包含目标元素的区间，从而缩小问题规模；**「治」**，则是在缩小后的区间内继续解决剩下的子问题。也就是说，二分查找的核心在于：**每次查找都排除掉不可能存在目标的区间，仅在可能存在目标的区间内继续查找**。
 
 通过不断缩小查找区间，问题规模逐步减小。由于区间有限，经过有限次迭代，最终要么找到目标元素，要么确定目标不存在于数组中。
+
+> **记住一句话**：二分查找对数组只有一个要求——**有序**。有序才能保证「中间的数比目标大」时，目标一定不在右半边；无序数组没法做这种判断。
 
 ## 2. 简单二分查找
 
@@ -114,6 +124,12 @@
    3. 如果 $nums[mid] > target$，则目标值只可能在左半区间，将 $right$ 更新为 $mid - 1$。
 3. 当 $left > right$ 时，说明查找区间已为空，目标值不存在，返回 $-1$。
 
+写代码前，先回答三个容易卡住的问题：
+
+- **为什么是 `left = mid + 1`，不是 `left = mid`？** 因为 `nums[mid]` 已经和目标比过了，并且不相等，它不可能是答案。把它留在区间里，`left` 就永远前进不到新位置，区间无法缩小，循环会卡死。
+- **为什么循环条件是 `left <= right`？** 区间 $[left, right]$ 是左右都包含的。当 `left == right` 时，区间里还有一个元素没检查，必须再进一次循环；只有 `left > right` 才表示区间真的空了。
+- **为什么用 `(left + right) // 2`？** Python 的 `//` 是向下取整，比如 `(0 + 1) // 2 = 0`，`mid` 落在区间内，不会越界。其他语言里 `left + right` 可能超出整数范围，所以常写成 `left + (right - left) // 2`，效果完全一样。
+
 #### 思路 1：代码
 
 ```python
@@ -140,8 +156,8 @@ class Solution:
 
 #### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(\log n)$。
-- **空间复杂度**：$O(1)$。
+- **时间复杂度**：$O(\log n)$。每轮循环把区间长度大约减半，$n$ 个元素最多循环 $\lceil \log_2 n \rceil$ 次；就算 $n = 10^9$，也只要约 $30$ 次比较，比逐个遍历的 $O(n)$ 快得多。
+- **空间复杂度**：$O(1)$。只用了 `left`、`right`、`mid` 几个变量，没有额外开数组。
 
 ## 3. 总结
 
@@ -174,11 +190,34 @@ class Solution:
 
 二分查找是算法学习中的基础算法，掌握其思想和实现对于解决更复杂的查找问题具有重要意义。
 
-## 练习题目
+## 练一练
 
-- [0704. 二分查找](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/binary-search.md)
-- [0374. 猜数字大小](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/guess-number-higher-or-lower.md)
-- [0035. 搜索插入位置](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/search-insert-position.md)
-- [0167. 两数之和 II - 输入有序数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/two-sum-ii-input-array-is-sorted.md)
+### 0704. 二分查找
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/binary-search/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/binary-search.md)
+
+- **题意**：给定升序数组 `nums` 和 `target`，找到返回下标，找不到返回 `-1`。
+- **提示**：这就是本篇正文的例题，先自己默写一遍代码，再对答案。
+
+### 0374. 猜数字大小
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/guess-number-higher-or-lower/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0300-0399/guess-number-higher-or-lower.md)
+
+- **题意**：从 $1 \sim n$ 中猜一个数，每次调用 `guess(num)` 会告诉你「猜大了」「猜小了」或「猜对了」，要求找出这个数。
+- **提示**：就是 1.1 里的「猜数字」游戏，把「最多猜 $\log_2 n$ 次」的策略写出来即可。
+
+### 0035. 搜索插入位置
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/search-insert-position/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/search-insert-position.md)
+
+- **题意**：在有序数组中查找 `target`，找到返回下标，找不到返回它应该插入的位置。
+- **提示**：循环结束时 `left` 正好停在第一个大于 `target` 的位置，也就是插入位置。
+
+### 0167. 两数之和 II - 输入有序数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/two-sum-ii-input-array-is-sorted/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/two-sum-ii-input-array-is-sorted.md)
+
+- **题意**：给定升序数组 `numbers`（下标从 1 开始）和 `target`，找出两个数使它们的和等于 `target`，返回这两个数的下标。
+- **提示**：固定一个数，对另一个数在它右边做二分查找；学完 1.15 的双指针后，还可以用更省空间的写法。
 
 - [二分查找题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E9%A2%98%E7%9B%AE)
