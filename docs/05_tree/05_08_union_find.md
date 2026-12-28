@@ -1,3 +1,5 @@
+有些问题只关心「谁和谁属于同一组」：社交网络里有哪些小圈子、电路上的两个节点是否导通、一堆等式和不等式能不能同时成立。这类问题不需要知道组内具体的连接方式，只需要支持两个动作——**把两组并起来**、**问两个元素是否同组**。并查集就是为这两个动作设计的数据结构，代码非常短，但想清楚「为什么两个小优化能让它就快得接近常数」，是这一篇的重点。
+
 ## 1. 并查集简介
 
 ### 1.1 并查集的定义
@@ -44,13 +46,13 @@
 
 举例说明，假设有集合 $\left\{ 0 \right\}, \left\{ 1 \right\}, \left\{ 2 \right\}, \left\{ 3 \right\}, \left\{ 4 \right\}, \left\{ 5 \right\}, \left\{ 6 \right\}, \left\{ 7 \right\}$，初始化如下：
 
-![基于数组实现：初始化操作](https://qcdn.itcharge.cn/images/20240513150949.png)
+![基于数组实现：初始化操作](https://qcdn.itcharge.cn/images/20240513150949.svg)
 
 如上图所示，数组下标即为元素编号，初始时每个元素单独成集。
 
 经过若干次合并操作后，例如合并成 $\left\{ 0 \right\}, \left\{ 1, 2, 3 \right\}, \left\{ 4 \right\}, \left\{5, 6\right\}, \left\{ 7 \right\}$，结果如下：
 
-![基于数组实现：合并操作](https://qcdn.itcharge.cn/images/20240513151310.png)
+![基于数组实现：合并操作](https://qcdn.itcharge.cn/images/20240513151310.svg)
 
 可以看到，$1$、$2$、$3$ 的 $id$ 相同，说明它们属于同一集合；$5$ 和 $6$ 也同理。
 
@@ -121,9 +123,9 @@ class UnionFind:
 
 举例说明，假设有集合 $\left\{0\right\}, \left\{1\right\}, \left\{2\right\}, \left\{3\right\}, \left\{4\right\}, \left\{5\right\}, \left\{6\right\}, \left\{7\right\}$，初始化时如下图：
 
-![基于森林实现：初始化操作](https://qcdn.itcharge.cn/images/20240513151548.png)
+![基于森林实现：初始化操作](https://qcdn.itcharge.cn/images/20240513151548.svg)
 
-从上图中可以看出：$fa$ 数组的每个下标索引值对应一个元素的集合编号，代表着每个元素属于一个集合。
+从上图中可以看出：$fa$ 数组的每个下标对应一个元素，$fa[x]$ 存的是 $x$ 的父节点编号；初始化时每个元素都指向自己，所以每个元素各自成为一个集合的根。
 
 接下来，依次执行 `union(4, 5)`、`union(6, 7)`、`union(4, 7)`，最终集合变为 $\left\{0\right\}, \left\{1\right\}, \left\{2\right\}, \left\{3\right\}, \left\{4, 5, 6, 7\right\}$，具体步骤如下：
 
@@ -133,19 +135,19 @@ class UnionFind:
 
 - 合并 $(4, 5)$：将 $4$ 的根节点指向 $5$，即 $fa[4] = 5$。
 
-![基于森林实现：合并操作 1](https://qcdn.itcharge.cn/images/20240513154015.png)
+![基于森林实现：合并操作 1](https://qcdn.itcharge.cn/images/20240513154015.svg)
 
 @tab <2>
 
 - 合并 $(6, 7)$：将 $6$ 的根节点指向 $7$，即 $fa[6] = 7$。
 
-![基于森林实现：合并操作 2](https://qcdn.itcharge.cn/images/20240513154022.png)
+![基于森林实现：合并操作 2](https://qcdn.itcharge.cn/images/20240513154022.svg)
 
 @tab <3>
 
 - 合并 $(4, 7)$：将 $4$ 的根节点（即 $fa[4] = 5$）指向 $7$，即 $fa[fa[4]] = fa[5] = 7$。
 
-![基于森林实现：合并操作 3](https://qcdn.itcharge.cn/images/20240513154030.png)
+![基于森林实现：合并操作 3](https://qcdn.itcharge.cn/images/20240513154030.svg)
 
 :::
 
@@ -202,7 +204,7 @@ class UnionFind:
 
 当集合规模较大或树结构极度不平衡时，单纯依赖「快速合并」的并查集实现效率较低。在最坏情况下，树会退化为一条链，此时单次查找操作的时间复杂度为 $O(n)$，如下图所示：
 
-![并查集最坏情况](https://qcdn.itcharge.cn/images/20240513154732.png)
+![并查集最坏情况](https://qcdn.itcharge.cn/images/20240513154732.svg)
 
 为了提升效率、避免上述最坏情况，常用的优化手段是「路径压缩」。
 
@@ -216,7 +218,7 @@ class UnionFind:
 
 如下图所示，展示了隔代压缩的过程：
 
-![路径压缩：隔代压缩](https://qcdn.itcharge.cn/images/20240513154745.png)
+![路径压缩：隔代压缩](https://qcdn.itcharge.cn/images/20240513154745.svg)
 
 隔代压缩的查找代码如下：
 
@@ -234,13 +236,15 @@ def find(self, x):
     return x  # 返回根节点编号
 ```
 
+这段代码里最关键的是 `self.fa[x] = self.fa[self.fa[x]]` 这一行：它把 $x$ 的父节点直接改成原来的**祖父节点**，相当于在查找途中「跳过一层」。每循环一次就往上走两级，被路过的节点也就顺带矮了一层。用循环而不是递归，既省函数调用，也不会因为长链触发递归深度限制。
+
 ### 2.2 完全压缩
 
 > **完全压缩**：在查找操作时，将从当前节点到根节点路径上的所有节点的父节点都直接指向根节点，从而极大地降低树的高度。这样，后续对这些节点的查找都能一步到达根节点，显著提升效率。
 
 与「隔代压缩」相比，「完全压缩」能够更彻底地扁平化树结构。如下图所示：
 
-![路径压缩：完全压缩](https://qcdn.itcharge.cn/images/20240513154759.png)
+![路径压缩：完全压缩](https://qcdn.itcharge.cn/images/20240513154759.svg)
 
 完全压缩的查找代码如下：
 
@@ -255,6 +259,8 @@ def find(self, x):
         self.fa[x] = self.find(self.fa[x])          # 路径压缩：将 x 直接连接到根节点
     return self.fa[x]                               # 返回根节点编号
 ```
+
+> **注意递归深度**：递归版代码很短，但如果合并时不做按秩合并、树退化成一条长链，第一次查找的递归深度可能达到 $O(n)$，在 Python 里会撞上递归深度限制。刷题更常用前面「隔代压缩」的 `while` 写法：同样不用递归，循环一遍就能把路径长度大致减半。
 
 ## 3. 按秩合并
 
@@ -276,7 +282,7 @@ def find(self, x):
 
 如下图所示为「按深度合并」的示意：
 
-![按秩合并：按深度合并](https://qcdn.itcharge.cn/images/20240513154814.png)
+![按秩合并：按深度合并](https://qcdn.itcharge.cn/images/20240513154814.svg)
 
 按深度合并的实现代码如下：
 
@@ -297,7 +303,7 @@ class UnionFind:
         :return: x 所在集合的根节点编号
         """
         while self.fa[x] != x:              # 如果 x 不是根节点，继续查找其父节点
-            self.fa[x] = self.fa[self.fa[x]]# 路径压缩：将 x 直接连接到祖父节点，实现隔代压缩
+            self.fa[x] = self.fa[self.fa[x]]  # 路径压缩：将 x 直接连接到祖父节点，实现隔代压缩
             x = self.fa[x]
         return x                            # 返回根节点编号
 
@@ -343,7 +349,7 @@ class UnionFind:
 
 如下图所示为按大小合并的示意：
 
-![按秩合并：按大小合并](https://qcdn.itcharge.cn/images/20240513154835.png)
+![按秩合并：按大小合并](https://qcdn.itcharge.cn/images/20240513154835.svg)
 
 按大小合并的实现代码如下：
 
@@ -406,19 +412,30 @@ class UnionFind:
 
 ### 3.3 按秩合并的注意点
 
-很多同学会疑惑：再路径压缩时，为什么不用更新 $rank$ 或 $size$？
+很多同学会疑惑：做路径压缩时，为什么不用同步更新 $rank$ 或 $size$？这里要分开看：
 
-其实，路径压缩后，$rank$ 和 $size$ 已经不再代表真实的树高或集合大小。它们只是合并时用来比较「谁大谁小」的辅助标记，只在合并操作时起作用。
+- **$rank$（按深度合并）**：路径压缩会让树变矮，所以 $rank$ 记录的「深度」可能比真实树高偏大。但这不影响正确性——$rank$ 只在合并时用来比较两棵树的高矮，它只会增大、不会减小，依然能保证「矮树挂到高树上」的策略生效。既然只需要一个粗略的高矮量度，就不必在压缩时回头修正精确值。
+- **$size$（按大小合并）**：路径压缩只改父子关系，既不改变集合的成员，也不改变根节点，所以 $size$ 记录的依然是准确的元素个数，本来就不需要更新。
 
-换句话说，我们不需要关心每个节点的真实深度或集合元素个数，只要 $rank$ 或 $size$ 能正确反映两个集合的相对大小即可。
-
-此外，路径压缩只会让树变矮，$rank$ 或 $size$ 只会增加，不会减少。因此，它们足以作为合并时的比较依据，无需在路径压缩时维护真实值。
+一句话：$rank$ 是树高的上界而不是精确值，$size$ 一直准确——两者都不用在路径压缩时维护。
 
 ## 4. 并查集的算法分析
 
-
 - **时间复杂度**：在同时使用「路径压缩」和「按秩合并」优化后，合并（union）和查找（find）操作的均摊时间复杂度非常接近 $O(1)$。更精确地说，$m$ 次操作的总时间复杂度为 $O(m \times \alpha(n))$，其中 $\alpha(n)$ 是阿克曼函数的反函数，增长极其缓慢，实际应用中可视为常数。
 - **空间复杂度**：主要由数组 $fa$（父节点数组）构成，如果采用「按秩合并」优化，还需额外的 $rank$ 或 $size$ 数组。整体空间复杂度为 $O(n)$，其中 $n$ 为元素个数。
+
+### 为什么两个优化叠加后接近 $O(1)$
+
+把两种优化的效果分开看会更清楚：
+
+| 优化组合 | 单次操作的均摊复杂度 | 说明 |
+| --- | --- | --- |
+| 都不做 | 最坏 $O(n)$ | 树可能退化成一条链 |
+| 只做按秩合并 | $O(\log n)$ | 树高被限制在对数级别，但每次查找仍要走完整条路径 |
+| 只做路径压缩 | 均摊 $O(\log n)$ | 连续查找会把路径越压越短 |
+| 路径压缩 + 按秩合并 | 均摊 $O(\alpha(n))$ | 前者摊薄查找，后者控制合并后的树高 |
+
+只做其中一项，已经能把 $O(n)$ 的最坏情况压到 $O(\log n)$；两项一起用，每次查找经过的节点都会顺手「抄近路」直接挂到根上，后续查找几乎一步到位，总代价被摊薄到几乎常数。理论上这个「几乎」由阿克曼函数的反函数 $\alpha(n)$ 刻画——它增长得极其缓慢，在 $n$ 达到 $2^{65536}$ 之前都不会超过 $5$，所以任何实际数据规模下都可以当成常数。
 
 ## 5. 并查集的推荐实现方式
 
@@ -441,7 +458,7 @@ class UnionFind:
         self.fa = [i for i in range(n)]             # 每个元素的集合编号初始化为数组 fa 的下标索引
     
     def find(self, x):                              # 查找元素根节点的集合编号内部实现方法
-        while self.fa[x] != x:                      # 递归查找元素的父节点，直到根节点
+        while self.fa[x] != x:                      # 向上查找父节点，直到根节点
             self.fa[x] = self.fa[self.fa[x]]        # 隔代压缩优化
             x = self.fa[x]
         return x                                    # 返回元素根节点的集合编号
@@ -470,7 +487,7 @@ class UnionFind:
         self.rank = [1 for i in range(n)]           # 每个元素的深度初始化为 1
     
     def find(self, x):                              # 查找元素根节点的集合编号内部实现方法
-        while self.fa[x] != x:                      # 递归查找元素的父节点，直到根节点
+        while self.fa[x] != x:                      # 向上查找父节点，直到根节点
             self.fa[x] = self.fa[self.fa[x]]        # 隔代压缩优化
             x = self.fa[x]
         return x                                    # 返回元素根节点的集合编号
@@ -498,7 +515,9 @@ class UnionFind:
 
 ## 6. 并查集的应用
 
-并查集通常用来求解不同元素之间的关系问题，比如判断两个人是否是亲戚关系、两个点之间时候存在至少一条路径连接。或者用来求解集合的个数、集合中元素的个数等等。
+并查集通常用来求解不同元素之间的关系问题，比如判断两个人是否是亲戚关系、两个点之间是否存在至少一条路径连接，或者用来求解集合的个数、集合中元素的个数等等。
+
+和图的 DFS/BFS 求连通分量相比，并查集的长处是「边一条一条来」的场景：不必先把整张图存下来，来一条边合并一次，随时都能回答「现在这两个点通了吗」。如果图是静态的、只需要数一次连通块，DFS/BFS 也很好用；一旦需要动态加边或反复判断连通性，并查集就是首选。
 
 ### 6.1 等式方程的可满足性
 
@@ -541,13 +560,15 @@ class UnionFind:
 
 #### 6.1.4 代码
 
+> 题目保证每个方程长度固定为 4，所以直接按下标取字符；`ord(ch) - 97` 把 `'a' ~ 'z'` 映射到 `0 ~ 25`，正好作为并查集的元素编号。（`List` 来自 `from typing import List`，力扣环境已默认导入。）
+
 ```python
 class UnionFind:
     def __init__(self, n):                          # 初始化
         self.fa = [i for i in range(n)]             # 每个元素的集合编号初始化为数组 fa 的下标索引
     
     def find(self, x):                              # 查找元素根节点的集合编号内部实现方法
-        while self.fa[x] != x:                      # 递归查找元素的父节点，直到根节点
+        while self.fa[x] != x:                      # 向上查找父节点，直到根节点
             self.fa[x] = self.fa[self.fa[x]]        # 隔代压缩优化
             x = self.fa[x]
         return x                                    # 返回元素根节点的集合编号
@@ -567,29 +588,64 @@ class UnionFind:
 class Solution:
     def equationsPossible(self, equations: List[str]) -> bool:
         union_find = UnionFind(26)
-        for eqation in equations:
-            if eqation[1] == "=":
-                index1 = ord(eqation[0]) - 97
-                index2 = ord(eqation[3]) - 97
+        for equation in equations:
+            if equation[1] == "=":
+                index1 = ord(equation[0]) - 97
+                index2 = ord(equation[3]) - 97
                 union_find.union(index1, index2)
 
-        for eqation in equations:
-            if eqation[1] == "!":
-                index1 = ord(eqation[0]) - 97
-                index2 = ord(eqation[3]) - 97
+        for equation in equations:
+            if equation[1] == "!":
+                index1 = ord(equation[0]) - 97
+                index2 = ord(equation[3]) - 97
                 if union_find.is_connected(index1, index2):
                     return False
         return True
 ```
 
-## 练习题目
+## 练一练
 
-- [0990. 等式方程的可满足性](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/satisfiability-of-equality-equations.md)
-- [1202. 交换字符串中的元素](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1200-1299/smallest-string-with-swaps.md)
-- [0947. 移除最多的同行或同列石头](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/most-stones-removed-with-same-row-or-column.md)
-- [0547. 省份数量](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/number-of-provinces.md)
-- [0684. 冗余连接](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/redundant-connection.md)
-- [0765. 情侣牵手](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/couples-holding-hands.md)
+### 0990. 等式方程的可满足性
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/satisfiability-of-equality-equations/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/satisfiability-of-equality-equations.md)
+
+- **题意**：给定若干形如 `a==b` 或 `a!=b` 的方程，判断能否给所有变量赋值，使它们同时成立。
+- **提示**：就是本篇 6.1 的例题。扫描两遍：第一遍把所有 `==` 的两端合并；第二遍检查每条 `!=`，若两端已经在同一集合中则立刻返回 `False`。26 个小写字母直接映射到 `0 ~ 25` 当并查集下标。
+
+### 1202. 交换字符串中的元素
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/smallest-string-with-swaps/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1200-1299/smallest-string-with-swaps.md)
+
+- **题意**：给定字符串 `s` 和若干可以互相交换的下标对，可以任意多次交换，返回能得到的字典序最小的字符串。
+- **提示**：能互相交换的下标属于同一个「块」，用并查集把所有下标对合并即可。同一块内的字符可以任意排列，于是把每块里的字符升序排好、按原下标从小到大填回去，就得到字典序最小的结果。
+
+### 0947. 移除最多的同行或同列石头
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/most-stones-removed-with-same-row-or-column/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/most-stones-removed-with-same-row-or-column.md)
+
+- **题意**：石子在整数坐标点上，如果某颗石子所在的行或列上还有别的石子，就可以把它移除，问最多能移除多少颗。
+- **提示**：把「行 $x$」和「列 $y$」都看成节点，位于 $(x, y)$ 的石子就是一条连接行 $x$ 与列 $y$ 的边。同一个连通分量里的石子最后能剩下恰好一颗，答案 = 石子总数 − 连通分量数。注意行和列编号要错开（例如行用 $x$，列用 $y + 10001$），否则行 $1$ 和列 $1$ 会被当成同一个节点。
+
+### 0547. 省份数量
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/number-of-provinces/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0500-0599/number-of-provinces.md)
+
+- **题意**：给定 $n \times n$ 的邻接矩阵，直接相连的城市属于同一个省份（具有传递性），求省份总数。
+- **提示**：遍历矩阵，`isConnected[i][j] == 1` 就 `union(i, j)`。最后有两种数法：数一数有多少个 `find(i) == i` 的根，或者用 `n` 减去成功合并的次数。
+
+### 0684. 冗余连接
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/redundant-connection/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/redundant-connection.md)
+
+- **题意**：一棵树再加上一条多余的边构成的无向图，找出那条可以删掉的边（有多个答案时返回输入中最后出现的那条）。
+- **提示**：按输入顺序逐条处理边：如果一条边的两端已经连通，说明它让图出了环，它就是答案；否则合并两端继续。这就是并查集最典型的用法——逐步加边、判断是否成环。
+
+### 0765. 情侣牵手
+
+（困难）｜[力扣原题](https://leetcode.cn/problems/couples-holding-hands/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0700-0799/couples-holding-hands.md)
+
+- **题意**：一排座位坐满成对的情侣，每次可以交换任意两个人的位置，问最少交换多少次能让每对情侣相邻。
+- **提示**：把每对情侣看成一个节点，相邻两个座位上的情侣之间连一条边，用并查集合并。一个连通分量里若有 $k$ 对情侣互相错位，最少需要 $k-1$ 次交换；所以答案 = 情侣数 − 连通分量数，也就是「合并成功的次数」。
 
 - [并查集题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E5%B9%B6%E6%9F%A5%E9%9B%86%E9%A2%98%E7%9B%AE)
 
