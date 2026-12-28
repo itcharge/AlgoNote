@@ -1,3 +1,5 @@
+如果不想像冒泡排序那样频繁交换，可以换一个角度：**每一趟只挑出最小的那个，放到它该去的位置**。选择排序就是这样——未排序区间里找最小值，与区间开头交换，一趟只交换一次。它的比较次数和冒泡一样是 $O(n^2)$，但交换次数最多只有 $n - 1$ 次，这正是它值得一看的地方。
+
 ## 1. 选择排序算法思想
 
 > **选择排序（Selection Sort）基本思想**：
@@ -23,31 +25,31 @@
 
 @tab <1>
 
-![选择排序 1](https://qcdn.itcharge.cn/images/20230816155042.png)
+![选择排序 1](https://qcdn.itcharge.cn/images/20230816155042.svg)
 
 @tab <2>
 
-![选择排序 2](https://qcdn.itcharge.cn/images/20230816155017.png)
+![选择排序 2](https://qcdn.itcharge.cn/images/20230816155017.svg)
 
 @tab <3>
 
-![选择排序 3](https://qcdn.itcharge.cn/images/20230816154955.png)
+![选择排序 3](https://qcdn.itcharge.cn/images/20230816154955.svg)
 
 @tab <4>
 
-![选择排序 4](https://qcdn.itcharge.cn/images/20230816154924.png)
+![选择排序 4](https://qcdn.itcharge.cn/images/20230816154924.svg)
 
 @tab <5>
 
-![选择排序 5](https://qcdn.itcharge.cn/images/20230816154859.png)
+![选择排序 5](https://qcdn.itcharge.cn/images/20230816154859.svg)
 
 @tab <6>
 
-![选择排序 6](https://qcdn.itcharge.cn/images/20230816154836.png)
+![选择排序 6](https://qcdn.itcharge.cn/images/20230816154836.svg)
 
 @tab <7>
 
-![选择排序 7](https://qcdn.itcharge.cn/images/20230816153324.png)
+![选择排序 7](https://qcdn.itcharge.cn/images/20230816153324.svg)
 
 :::
 
@@ -80,12 +82,17 @@ class Solution:
 | **最坏时间复杂度** | $O(n^2)$ | 无论数组状态如何，都需要 $\frac{n(n-1)}{2}$ 次比较 |
 | **平均时间复杂度** | $O(n^2)$ | 选择排序的时间复杂度与数据状态无关 |
 | **空间复杂度** | $O(1)$ | 原地排序，只使用常数空间 |
-| **稳定性** | 不稳定 | 交换操作可能改变相等元素的相对顺序 |
+| **稳定性** | 不稳定 | 跨区间交换可能改变相等元素的相对顺序 |
+
+**为什么不稳定**：以数组 $[5_a, 8, 5_b, 2]$ 为例，第一趟找到最小值 $2$，把它与第一个元素 $5_a$ 交换，数组变成 $[2, 8, 5_b, 5_a]$——两个 $5$ 的相对顺序被改变了。
+
+**为什么交换次数少**：每趟最多交换一次，总共最多 $n - 1$ 次交换；如果元素本身很大（交换成本高），这一优点有实际意义。
 
 **适用场景**：
 
 - 数据量较小（$n < 50$）
 - 对空间复杂度要求严格的场景
+- 交换成本高、希望把交换次数压到最少的场景
 
 ## 5. 总结
 
@@ -94,8 +101,13 @@ class Solution:
 - **优点**：实现简单，空间复杂度低，交换次数少
 - **缺点**：时间复杂度高，不适合大规模数据
 
-## 练习题目
+## 练一练
 
-- [0912. 排序数组](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)（选择排序会超时，仅作练习）
+### 0912. 排序数组
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/sort-an-array/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0900-0999/sort-an-array.md)
+
+- **题意**：给你一个整数数组 `nums`，请将它按升序排列并返回。
+- **提示**：选择排序可以写对，但固定需要 $\frac{n(n-1)}{2}$ 次比较、$O(n^2)$ 会超时，仅用来练习；提交时请换成本章的归并、快速或堆排序。
 
 - [排序算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
