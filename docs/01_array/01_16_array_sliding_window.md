@@ -1,3 +1,5 @@
+连续子数组类问题（比如「长度固定的连续子数组的最大和」「最长的不重复子串」）如果每个区间都从头算一遍，就是 $O(n^2)$。滑动窗口像一扇「窗」在序列上向右滑：每滑一格，只把右边新元素加进来、把左边旧元素移出去，窗口里的信息只更新变化的部分，一次遍历就能解决。这一篇讲固定长度和不定长度两种窗口。
+
 ## 1. 滑动窗口算法简介
 
 在计算机网络中，滑动窗口协议（Sliding Window Protocol）是传输层进行流控的一种措施，接收方通过通告发送方自己的窗口大小，从而控制发送方的发送速度，从而达到防止发送方发送速度过快而导致自己被淹没的目的。我们所要讲解的滑动窗口算法也是利用了同样的特性。
@@ -9,7 +11,7 @@
 
 滑动窗口本质上是双指针（快慢指针）的一种应用，可以理解为用两个指针维护一个区间，动态调整区间范围以满足题目要求。
 
-![滑动窗口](https://qcdn.itcharge.cn/images/202405092203225.png)
+![滑动窗口](https://qcdn.itcharge.cn/images/202405092203225.svg)
 
 ## 2. 滑动窗口的应用场景
 
@@ -24,7 +26,7 @@
 
 > **固定长度滑动窗口算法（Fixed Length Sliding Window）**：在数组 / 字符串上维护一个长度固定的窗口，通过不断向右滑动窗口，实时更新窗口内的数据，并根据题目要求动态维护最优解。
 
-![固定长度滑动窗口](https://qcdn.itcharge.cn/images/202405092204712.png)
+![固定长度滑动窗口](https://qcdn.itcharge.cn/images/202405092204712.svg)
 
 ### 3.1 固定长度滑动窗口算法步骤
 
@@ -59,6 +61,8 @@ while right < len(nums):
     # 右指针右移，扩大窗口
     right += 1
 ```
+
+> **说明**：模板里的 `window` 是示意用的窗口容器。实际写题时，如果只需要和、长度这类信息，用变量记着就行；如果需要知道窗口里有哪些元素，可以用 `collections.deque`（支持两端快速进出）或 `dict`/`Counter`（统计频次）。
 
 下面我们通过具体例题，详细说明如何利用固定长度滑动窗口方法高效解决相关问题。
 
@@ -112,6 +116,11 @@ while right < len(nums):
 5. 然后将 $arr[left]$ 移出窗口，$left$ 右移，保证窗口长度始终为 $k$。
 6. 重复上述过程直到遍历完整个数组，最后返回 $ans$。
 
+**两个小细节**：
+
+- 判断平均值时用的是 `window_sum >= k * threshold`，而不是先算 `window_sum / k`：不等式两边同乘 $k$ 就把除法变成了整数乘法，既更快，也避免了浮点数误差。
+- 窗口每次只挪一格，`window_sum` 减掉左边、加上右边，用 $O(1)$ 就能更新，不需要把整个长度为 $k$ 的窗口重新求和。
+
 ##### 思路 1：代码
 
 ```python
@@ -140,14 +149,14 @@ class Solution:
 
 ##### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(n)$。
-- **空间复杂度**：$O(1)$。
+- **时间复杂度**：$O(n)$。$right$ 从左到右走一遍，每个元素最多进窗口一次、出窗口一次。
+- **空间复杂度**：$O(1)$。只用了 `left`、`right`、`window_sum`、`ans` 几个变量。
 
 ## 4. 不定长度滑动窗口
 
 > **不定长滑动窗口（Sliding Window）**：在数组 / 字符串上用两个指针动态维护一个可变长度的窗口，通过左右移动指针灵活调整窗口范围，实时维护最优解。
 
-![不定长度滑动窗口](https://qcdn.itcharge.cn/images/202405092206553.png)
+![不定长度滑动窗口](https://qcdn.itcharge.cn/images/202405092206553.svg)
 
 ### 4.1 不定长度滑动窗口算法步骤
 
@@ -179,6 +188,8 @@ while right < len(nums):
     # 右指针右移，扩大窗口
     right += 1
 ```
+
+> **说明**：和固定窗口一样，`window` 在这里表示「当前窗口里有哪些元素」。统计无重复字符时，可以用 `dict` 记录每个字符出现的次数（见下面的例题）。
 
 ### 4.3 经典例题：无重复字符的最长子串
 
@@ -228,6 +239,8 @@ while right < len(nums):
 5. 重复上述过程，直到 $right$ 遍历完整个字符串。
 6. 最终返回无重复字符的最长子串长度。
 
+**为什么只检查新加进来的 `s[right]`？** 因为上一轮结束时，窗口里已经是没有重复的；新加入一个字符后，最多只会因为它产生重复。所以不断把左边的字符移出去，直到 `window[s[right]]` 重新变成 $1$，窗口就再次合法。此时窗口是以 `right` 结尾的最长合法子串，用它更新答案即可。
+
 ##### 思路 1：代码
 
 ```python
@@ -259,8 +272,8 @@ class Solution:
 
 ##### 思路 1：复杂度分析
 
-- **时间复杂度**：$O(n)$。
-- **空间复杂度**：$O(| \sum |)$。其中 $\sum$ 表示字符集，$| \sum |$ 表示字符集的大小。
+- **时间复杂度**：$O(n)$。$right$ 只向右走 $n$ 步，$left$ 也最多向右走 $n$ 步，两个指针都不会回头。
+- **空间复杂度**：$O(| \sum |)$。其中 $\sum$ 表示字符集，$| \sum |$ 表示字符集的大小，即 `window` 最多存放的字符种数。
 
 ## 5. 总结  
 
@@ -279,11 +292,28 @@ class Solution:
 
 熟练掌握滑动窗口，可高效应对各类区间类问题。
 
-## 练习题目
+## 练一练
 
-- [0643. 子数组最大平均数 I](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/maximum-average-subarray-i.md)
-- [0674. 最长连续递增序列](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/longest-continuous-increasing-subsequence.md)
-- [1004. 最大连续1的个数 III](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/max-consecutive-ones-iii.md)
+### 0643. 子数组最大平均数 I
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/maximum-average-subarray-i/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/maximum-average-subarray-i.md)
+
+- **题意**：给定数组 `nums` 和整数 `k`，找出长度为 `k` 的连续子数组的最大平均数。
+- **提示**：固定长度窗口的标准题，维护长度为 `k` 的窗口和，取最大值后再除以 `k`。
+
+### 0674. 最长连续递增序列
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/longest-continuous-increasing-subsequence/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0600-0699/longest-continuous-increasing-subsequence.md)
+
+- **题意**：给定未排序的数组 `nums`，找最长的连续递增子序列（后一个元素比前一个大），返回其长度。
+- **提示**：这是一道热身题，比较相邻元素 `nums[i] > nums[i-1]` 是否成立，不成立就重新开始计数。
+
+### 1004. 最大连续1的个数 III
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/max-consecutive-ones-iii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/max-consecutive-ones-iii.md)
+
+- **题意**：数组只含 `0` 和 `1`，最多可以把 `k` 个 `0` 变成 `1`，返回操作后最长的连续 `1` 的长度。
+- **提示**：不定长窗口：窗口里 `0` 的个数不超过 `k` 时就是合法窗口，超过就移动左边界，把多出来的 `0` 移出。
 
 - [滑动窗口题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3%E9%A2%98%E7%9B%AE)
 
