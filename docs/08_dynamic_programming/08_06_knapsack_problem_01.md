@@ -1,10 +1,12 @@
+前面几篇的 DP 都是「一个位置接一个位置」地往后推，这一篇换一种更贴近生活的模型：有一个容量有限的背包，面前摆着若干件各有重量和价值的物品，怎么挑才能让背包里的总价值最大？这就是**背包问题**，它是线性 DP 里最经典的一类模型，后面的很多题（分割等和子集、目标和、零钱兑换……）都能化归成它。本篇从最基础的 0-1 背包讲起：先写出二维 DP，再用滚动数组把它压成一维，最后用「分割等和子集」演示怎么把一道看起来不像背包的题翻译成背包。初学建议把注意力放在两个问题上：状态 $dp[i][w]$ 到底表示什么？为什么一维写法里容量 $w$ 要倒着遍历？
+
 ## 1. 背包问题简介
 
 ### 1.1 背包问题的定义
 
 > **背包问题**：背包问题是线性 DP 问题中一类经典模型。其基本描述为：给定若干物品，每种物品有各自的重量、价值和数量限制，以及一个最大承重为 $W$ 的背包。要求在不超过背包承重上限的前提下，选择若干物品放入背包，使得背包内物品的总价值最大。
 
-![背包问题](https://qcdn.itcharge.cn/images/20240514111553.png)
+![背包问题](https://qcdn.itcharge.cn/images/20240514111553.svg)
 
 根据物品数量和选择方式的不同，背包问题主要分为：0-1 背包问题、完全背包问题、多重背包问题、分组背包问题和混合背包问题等类型。
 
@@ -20,7 +22,9 @@
 
 > **0-1 背包问题**：给定 $n$ 件物品和一个最大承重为 $W$ 的背包。每件物品的重量为 $weight[i]$，价值为 $value[i]$，每种物品只能选择一次。请问在不超过背包承重的前提下，最多能获得多少总价值？
 
-![0-1 背包问题](https://qcdn.itcharge.cn/images/20240514111617.png)
+名字里的「0-1」说的是每件物品只有两种状态：不拿（0 次）或拿（1 次）。如果允许同一件物品拿无数次，就变成下一篇要讲的完全背包问题。
+
+![0-1 背包问题](https://qcdn.itcharge.cn/images/20240514111617.svg)
 
 ## 3. 0-1 背包问题的基本思路
 
@@ -52,12 +56,23 @@
 
 综上，状态转移方程为：
 
-$dp[i][w] = \begin{cases} dp[i - 1][w] & w < weight[i - 1] \\ \max\{dp[i - 1][w],\ dp[i-1][w - weight[i - 1]] + value[i - 1]\} & w \ge weight[i-1] \end{cases}$
+$$
+dp[i][w] = \begin{cases}
+dp[i - 1][w], & w < weight[i - 1] \\
+\max\{dp[i - 1][w],\ dp[i - 1][w - weight[i - 1]] + value[i - 1]\}, & w \ge weight[i - 1]
+\end{cases}
+$$
+
+下面用一个只有 3 件物品的小例子把整张表填一遍：
+
+![0-1 背包二维 dp 表](https://qcdn.itcharge.cn/images/fig-8-05.svg)
 
 ###### 4. 初始条件
 
 - 当背包容量为 $0$ 时，无论有多少物品，最大价值为 $0$，即 $dp[i][0] = 0$，$0 \le i \le size$。
 - 当没有物品时，无论背包容量多少，最大价值为 $0$，即 $dp[0][w] = 0$，$0 \le w \le W$。
+
+> 注意状态定义是「容量**不超过** $w$」，而不是「恰好装满 $w$」。正因为允许装不满，第 0 行、第 0 列直接填 $0$ 就是合法答案；如果把定义改成「恰好装满」，第 0 行除了 $dp[0][0] = 0$ 以外都要设成负无穷，用来表示「这种容量装不出来」。
 
 ###### 5. 最终结果
 
@@ -68,7 +83,7 @@ $dp[i][w] = \begin{cases} dp[i - 1][w] & w < weight[i - 1] \\ \max\{dp[i - 1][w]
 ```python
 class Solution:
     # 思路 1：动态规划（二维数组）
-    def zeroOnePackMethod1(self, weight: [int], value: [int], W: int) -> int:
+    def zeroOnePackMethod1(self, weight: List[int], value: List[int], W: int) -> int:
         """
         0-1 背包问题二维动态规划解法
         :param weight: List[int]，每件物品的重量
@@ -77,7 +92,7 @@ class Solution:
         :return: int，最大可获得价值
         """
         size = len(weight)
-        # dp[i][w] 表示前 i 件物品，容量不超过 W 时的最大价值
+        # dp[i][w] 表示前 i 件物品、容量不超过 w 时的最大价值
         dp = [[0] * (W + 1) for _ in range(size + 1)]
 
         # 遍历每一件物品
@@ -135,7 +150,9 @@ $$
 
 在处理第 $i$ 件物品时，$dp[w]$ 只依赖于上一阶段（即第 $i - 1$ 件物品处理完后）的 $dp[w]$ 和 $dp[w - weight[i - 1]]$。因此，为了避免状态被提前覆盖，必须对 $w$ 采用从大到小（即从 $W$ 到 $0$）的逆序遍历。这样可以确保每次转移用到的 $dp[w - weight[i - 1]]$ 仍然是上一阶段的值。
 
-如果采用从小到大（正序）遍历，则 $dp[w - weight[i - 1]]$ 可能已经被本轮更新，导致状态转移错误。
+如果采用从小到大（正序）遍历，则 $dp[w - weight[i - 1]]$ 可能已经被本轮更新，导致状态转移错误。举个具体例子：物品重量为 $2$、价值为 $3$，背包容量 $W = 4$。正序遍历时先算出 $dp[2] = 3$，等算到 $w = 4$，会用到「刚刚更新过的」$dp[2]$，得到 $dp[4] = 3 + 3 = 6$——同一件物品被拿了两次。逆序遍历时，算 $w = 4$ 用到的 $dp[2]$ 还是上一轮（没考虑这件物品时）的值，就不会出错。
+
+> 顺带一提：把这里的逆序改成**正序**，得到的恰好就是下一篇「完全背包」的写法——正序允许同一件物品被重复选，只是含义从 0-1 变成了无限次。
 
 实际上，当 $w < weight[i-1]$ 时，当前物品无法放入背包，$dp[w]$ 保持不变，无需更新。因此逆序遍历时只需从 $W$ 遍历到 $weight[i - 1]$。
 
@@ -152,7 +169,7 @@ $$
 ```python
 class Solution:
     # 思路 2：动态规划 + 滚动数组优化
-    def zeroOnePackMethod2(self, weight: [int], value: [int], W: int) -> int:
+    def zeroOnePackMethod2(self, weight: List[int], value: List[int], W: int) -> int:
         """
         0-1 背包问题的滚动数组优化解法
         :param weight: List[int]，每件物品的重量
@@ -161,7 +178,7 @@ class Solution:
         :return: int，背包可获得的最大价值
         """
         size = len(weight)
-        # dp[w] 表示容量为 w 时背包可获得的最大价值
+        # dp[w] 表示容量不超过 w 时背包可获得的最大价值
         dp = [0] * (W + 1)
 
         # 遍历每一件物品
@@ -169,11 +186,9 @@ class Solution:
             # 必须逆序遍历容量，防止状态被提前覆盖
             for w in range(W, weight[i] - 1, -1):
                 # 状态转移：不选第 i 件物品 or 选第 i 件物品
-                # dp[w] = max(不选, 选)
-                dp[w] = max(dp[w], dp[w - weight[i]] + value[i])
-                # 解释：
                 # dp[w]：不选第 i 件物品，价值不变
-                # dp[w - weight[i]] + value[i]：选第 i 件物品，容量减少，相应加上价值
+                # dp[w - weight[i]] + value[i]：选第 i 件物品，容量减少、价值增加
+                dp[w] = max(dp[w], dp[w - weight[i]] + value[i])
 
         return dp[W]
 ```
@@ -228,73 +243,95 @@ class Solution:
 
 这实际上就是典型的「0-1 背包问题」：
 
-1. 设数组元素和为 $sum$，目标为 $target = \frac{sum}{2}$，即背包容量。
-2. 数组中的每个元素 $nums[i]$ 视为一件物品，其重量和价值均为 $nums[i]$。
-3. 每种物品只能选择一次。
-4. 如果能恰好装满容量为 $target$ 的背包，则最大价值也为 $target$。
+1. 先看元素和 $sum$ 的奇偶：若 $sum$ 是奇数，一半不是整数，直接返回 `False`。
+2. 否则目标为 $target = \frac{sum}{2}$，问题变成「能否从数组中选出若干元素，使它们的和恰好为 $target$」。
+3. 把每个元素 $nums[i]$ 看成一件重量为 $nums[i]$、价值也为 $nums[i]$ 的物品，每件物品最多选一次。
+4. 于是问题就是：容量为 $target$ 的 0-1 背包，最多能装出多少价值？如果能装到 $target$，就说明存在这样的子集。
 
-因此，问题转化为：给定物品数组 $nums$，每件物品重量和价值均为 $nums[i]$，背包容量为 $target$，每件物品最多选一次，问能否恰好装满背包。
+下面用布尔值直接表达「能否凑出」，比记一个最大值更直观。
 
 ###### 1. 阶段划分
 
-以当前背包容量 $w$ 作为阶段。
+以当前背包容量 $w$ 作为阶段，依次处理数组中的每个元素。
 
 ###### 2. 定义状态
 
-令 $dp[w]$ 表示：从 $nums$ 中选取若干元素，恰好装入容量为 $w$ 的背包时，元素和的最大值。
+令 $dp[w]$ 表示：用已经处理过的元素，能否凑出和为 $w$（布尔值，`True` / `False`）。
 
 ###### 3. 状态转移方程
 
-$dp[w] = \begin{cases}
-dp[w] & w < nums[i - 1] \\
-\max\{dp[w],\ dp[w - nums[i - 1]] + nums[i - 1]\} & w \geq nums[i - 1]
-\end{cases}$
+对每个元素 $num = nums[i]$，容量 $w$ 从 $target$ 倒着遍历到 $num$：
+
+- **不选 $num$**：$dp[w]$ 保持原样；
+- **选 $num$**：要看「凑出 $w - num$」是否可行，即 $dp[w - num]$ 是否为 `True`。
+
+因此 $dp[w] = dp[w] \ \text{or}\ dp[w - num]$。写成 Python 就是 `dp[w] = dp[w] or dp[w - num]`。
 
 ###### 4. 初始条件
 
-- 对所有 $0 \leq w \leq W$，$dp[w] = 0$，即不选任何物品时最大和为 $0$。
+- $dp[0] = \text{True}$：一个元素都不选，和为 $0$，这是唯一不用选就能凑出的和。
+- 其余 $dp[w] = \text{False}$。
 
 ###### 5. 最终结果
 
-只需判断 $dp[target]$ 是否等于 $target$。如果 $dp[target] == target$，说明存在子集和为 $target$，返回 `True`；否则返回 `False`。
+最终答案就是 $dp[target]$：能凑出 $target$ 就返回 `True`，否则返回 `False`。
 
 ##### 思路 1：代码
 
 ```python
 class Solution:
-    # 动态规划 + 滚动数组优化的 0-1 背包实现
-    def zeroOnePackMethod2(self, weight: list[int], value: list[int], W: int) -> int:
-        size = len(weight)
-        dp = [0] * (W + 1)  # dp[w] 表示容量为 w 时的最大价值
-
-        # 枚举每一件物品
-        for i in range(size):
-            # 必须逆序遍历容量，防止同一物品被重复选择
-            for w in range(W, weight[i] - 1, -1):
-                # 状态转移：不选 / 选第 i 件物品
-                dp[w] = max(dp[w], dp[w - weight[i]] + value[i])
-        return dp[W]
-
-    def canPartition(self, nums: list[int]) -> bool:
+    def canPartition(self, nums: List[int]) -> bool:
         total = sum(nums)
-        # 如果总和为奇数，无法平分
+        # 总和为奇数，不可能平分
         if total % 2 != 0:
             return False
         target = total // 2
-        # 0-1 背包：每个数只能选一次，能否恰好装满 target
-        return self.zeroOnePackMethod2(nums, nums, target) == target
+        # dp[w] 表示能否凑出和为 w
+        dp = [False] * (target + 1)
+        dp[0] = True
+        for num in nums:
+            # 逆序更新，保证每个数只被选一次
+            for w in range(target, num - 1, -1):
+                dp[w] = dp[w] or dp[w - num]
+        return dp[target]
 ```
+
+> 这里不用先判断 `dp[w]` 是不是 `True` 再更新：`dp[w]` 一旦为 `True` 就不会再变回 `False`，所以直接 `dp[w] = dp[w] or dp[w - num]` 即可。另外，把每个数同时当作重量和价值，用上一节的 0-1 背包模板做，最后判断 `dp[target] == target` 是否成立，两种写法本质完全相同。
 
 ##### 思路 1：复杂度分析
 
 - **时间复杂度**：$O(n \times target)$，其中 $n$ 为数组 $nums$ 的元素个数，$target$ 是整个数组元素和的一半。
 - **空间复杂度**：$O(target)$。
 
-## 练习题目
+## 练一练
 
-- [0416. 分割等和子集](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/partition-equal-subset-sum.md)
-- [0494. 目标和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/target-sum.md)
-- [1049. 最后一块石头的重量 II](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/last-stone-weight-ii.md)
+### 0416. 分割等和子集
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/partition-equal-subset-sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/partition-equal-subset-sum.md)
+
+- **题意**：给定只含正整数的非空数组 `nums`，判断能否把它分成两个子集，使两个子集的元素和相等（每个元素必须属于其中一个子集）。
+- **提示**：本篇 5.1 例题。总和为奇数直接返回 `False`；否则转化为「容量 $target = sum / 2$ 的 0-1 背包能否恰好装满」。布尔 `dp[w]` 逆序更新：`dp[w] = dp[w] or dp[w - num]`；也可以用「重量 = 价值 = nums[i]」的模板看 `dp[target] == target`。
+
+### 0494. 目标和
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/target-sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/target-sum.md)
+
+- **题意**：给定非负整数数组 `nums` 和目标 `target`，在每个数前面添加 `+` 或 `-` 并串联成表达式，求运算结果等于 `target` 的不同表达式数目。
+- **提示**：设加 `+` 的数之和为 $p$、加 `-` 的数之和为 $q$，则 $p + q = sum$、$p - q = target$，解得 $p = (sum + target) / 2$，问题变成「从 `nums` 中选若干个数（每个至多一次），和为 $p$ 的方案数」。若 $|target| > sum$ 或 $sum + target$ 为奇数，答案为 0。计数型 0-1 背包：`dp[0] = 1`，对每个数倒序 `dp[w] += dp[w - num]`，返回 `dp[p]`。
+
+### 0474. 一和零
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/ones-and-zeroes/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0400-0499/ones-and-zeroes.md)
+
+- **题意**：给定二进制字符串数组 `strs` 和两个整数 `m`、`n`，从 `strs` 中选出尽量多的字符串，要求所有选中字符串中 `'0'` 的总数不超过 `m`、`'1'` 的总数不超过 `n`，返回最多能选出的字符串个数。
+- **提示**：二维费用的 0-1 背包：每个字符串「花费」`c0` 个 `0` 和 `c1` 个 `1`、「价值」为 1。`dp[i][j]` 表示用至多 $i$ 个 `0` 和 $j$ 个 `1` 最多能选出的字符串数，对每个字符串容量两维都**逆序**：`dp[i][j] = max(dp[i][j], dp[i - c0][j - c1] + 1)`，答案 `dp[m][n]`。
+
+### 1049. 最后一块石头的重量 II
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/last-stone-weight-ii/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1000-1099/last-stone-weight-ii.md)
+
+- **题意**：有一堆整数重量的石头，每次任选两块相碰：若重量不同，留下的新石头重量为两者之差；若相同，两块都消失。求最后最多只剩一块石头时，它的最小可能重量（没有石头剩则为 0）。
+- **提示**：可以证明最终结果等价于：把石头分成两堆，让两堆重量之差尽量小。设总和为 $S$，用 0-1 背包（重量 = 价值 = `nums[i]`）求容量 $S // 2$ 时能装出的最大重量 $w = dp[S // 2]$，另一堆重 $S - w$，答案就是 $(S - w) - w = S - 2w$。
 
 - [0-1 背包问题题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#0-1-%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98%E9%A2%98%E7%9B%AE)
 
