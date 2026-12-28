@@ -1,3 +1,5 @@
+上一节认识了二叉树的结构：根节点、左子树、右子树。这一节要回答一个更实际的问题——**怎样按顺序把树里的每个节点都访问一遍**。遍历是二叉树几乎所有算法的地基：判断深度、翻转二叉树、按层输出、验证二叉搜索树，本质上都是一次遍历加上一点处理。本节的 4 种遍历（前序、中序、后序、层序）会反复出现在后面的题目里，建议对照图例把顺序记牢。
+
 ## 1. 二叉树的遍历简介
 
 > **二叉树的遍历**：是指从根节点出发，按照特定顺序依次访问二叉树中的所有节点，确保每个节点被且仅被访问一次。
@@ -12,6 +14,8 @@
 - **广度优先遍历（BFS）**：按照层次自上而下、每层从左到右依次访问所有节点，称为 **层序遍历**。
 
 这些遍历方式为二叉树的各种操作和算法奠定了基础。
+
+> **记忆口诀**：前序「根左右」、中序「左根右」、后序「左右根」——看「根」在访问顺序里排第几，就知道它叫什么序遍历。层序则是「一层一层、从左到右」。
 
 ## 2. 二叉树前序遍历
 
@@ -29,7 +33,7 @@
 
 如下图所示，该二叉树的前序遍历结果为：$A - B - D - H - I - E - C - F - J - G - K$。
 
-![二叉树的前序遍历](https://qcdn.itcharge.cn/images/20240511171628.png)
+![二叉树的前序遍历](https://qcdn.itcharge.cn/images/20240511171628.svg)
 
 ### 2.1 二叉树前序遍历的递归实现
 
@@ -124,11 +128,13 @@ class Solution:
 
 如下图所示，该二叉树的中序遍历结果为：$H - D - I - B - E - A - F - J - C - K - G$。
 
-![二叉树的中序遍历](https://qcdn.itcharge.cn/images/20240511171643.png)
+![二叉树的中序遍历](https://qcdn.itcharge.cn/images/20240511171643.svg)
+
+> **小技巧**：二叉搜索树的中序遍历结果一定是一个从小到大的有序序列。很多与二叉搜索树相关的题目（如验证二叉搜索树、二叉搜索树中第 $k$ 小的元素）都利用了这条性质。
 
 ### 3.1 二叉树中序遍历的递归实现
 
-二叉树的序遍历递归实现的基本步骤：
+二叉树中序遍历递归实现的基本步骤：
 
 1. 如果当前节点为空，直接返回。
 2. 递归遍历左子树。
@@ -222,7 +228,7 @@ class Solution:
 
 如下图所示，该二叉树的后序遍历结果为：$H - I - D - E - B - J - F - K - G - C - A$。
 
-![二叉树的后序遍历](https://qcdn.itcharge.cn/images/20240511171658.png)
+![二叉树的后序遍历](https://qcdn.itcharge.cn/images/20240511171658.svg)
 
 ### 4.1 二叉树后序遍历的递归实现
 
@@ -335,7 +341,7 @@ class Solution:
 
 如下图所示，该二叉树的层序遍历结果为：$A - B - C - D - E - F - G - H - I - J - K$。
 
-![二叉树的层序遍历](https://qcdn.itcharge.cn/images/20240511175431.png)
+![二叉树的层序遍历](https://qcdn.itcharge.cn/images/20240511175431.svg)
 
 层序遍历通常借助队列（Queue）来实现。具体流程如下：
 
@@ -433,14 +439,50 @@ class Solution:
    - 不适用于递归实现
    - 空间复杂度可能较高（对于宽树）
 
-## 练习题目
+## 练一练
 
-- [0144. 二叉树的前序遍历](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/binary-tree-preorder-traversal.md)
-- [0094. 二叉树的中序遍历](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/binary-tree-inorder-traversal.md)
-- [0145. 二叉树的后序遍历](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/binary-tree-postorder-traversal.md)
-- [0102. 二叉树的层序遍历](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/binary-tree-level-order-traversal.md)
-- [0104. 二叉树的最大深度](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/maximum-depth-of-binary-tree.md)
-- [0112. 路径总和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/path-sum.md)
+### 0144. 二叉树的前序遍历
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/binary-tree-preorder-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/binary-tree-preorder-traversal.md)
+
+- **题意**：按「根 → 左 → 右」的顺序返回二叉树所有节点的值。
+- **提示**：递归写法只需三行；非递归用显式栈，入栈时先压右孩子、再压左孩子，弹出时才先访问左子树。进阶可要求用迭代实现。
+
+### 0094. 二叉树的中序遍历
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/binary-tree-inorder-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/binary-tree-inorder-traversal.md)
+
+- **题意**：按「左 → 根 → 右」的顺序返回二叉树所有节点的值。
+- **提示**：递归时把「访问节点」放在两次递归之间；非递归用栈沿左链一路入栈，出栈后才访问节点，再转向右子树。
+
+### 0145. 二叉树的后序遍历
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/binary-tree-postorder-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/binary-tree-postorder-traversal.md)
+
+- **题意**：按「左 → 右 → 根」的顺序返回二叉树所有节点的值。
+- **提示**：递归时把「访问节点」放在两次递归之后；非迭代可把前序「根左右」倒过来（根右左）再整体反转，得到「左右根」。
+
+### 0102. 二叉树的层序遍历
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/binary-tree-level-order-traversal/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/binary-tree-level-order-traversal.md)
+
+- **题意**：按层从上到下、每层从左到右返回二叉树节点值（结果是二维数组）。
+- **提示**：用队列做广度优先搜索；处理每一层前先记录当前队列长度 `size`，只弹出 `size` 个节点，就能把「层」分出来。
+
+### 0104. 二叉树的最大深度
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/maximum-depth-of-binary-tree/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/maximum-depth-of-binary-tree.md)
+
+- **题意**：返回根节点到最远叶子节点的最长路径上的节点数。
+- **提示**：递归：`max(左子树最大深度, 右子树最大深度) + 1`；也可以用层序遍历统计一共多少层。
+
+### 0112. 路径总和
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/path-sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0100-0199/path-sum.md)
+
+- **题意**：判断二叉树中是否存在从根节点到叶子节点的路径，其节点值之和等于给定的目标和。
+- **提示**：递归时把目标和逐层减去当前节点值；到达叶子且剩余目标为 0 时返回真。起点必须是根、终点必须是叶子。
+
 
 - [二叉树的遍历题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86%E9%A2%98%E7%9B%AE)
 
@@ -449,6 +491,6 @@ class Solution:
 1. 【书籍】数据结构教程 第 3 版 - 唐发根 著
 2. 【书籍】大话数据结构 程杰 著
 3. 【书籍】算法训练营 陈小玉 著
-3. 【题解】[LeetCode 二叉树前序遍历（递归法 + 非递归法）- 二叉树的前序遍历 - 力扣](https://leetcode.cn/problems/binary-tree-preorder-traversal/solution/acm-xuan-shou-tu-jie-leetcode-er-cha-shu-pqpz/)
-3. 【题解】[二叉树遍历通解（递归和迭代解法）- 完全模拟递归 - 二叉树的后序遍历 - 力扣](https://leetcode.cn/problems/binary-tree-postorder-traversal/solution/bian-li-tong-jie-by-long_wotu/)
-3. 【题解】[迭代后序遍历 - 二叉树的后序遍历 - 力扣](https://leetcode.cn/problems/binary-tree-postorder-traversal/solution/die-dai-hou-xu-bian-li-by-wang-mo-ji-98ob/)
+4. 【题解】[LeetCode 二叉树前序遍历（递归法 + 非递归法）- 二叉树的前序遍历 - 力扣](https://leetcode.cn/problems/binary-tree-preorder-traversal/solution/acm-xuan-shou-tu-jie-leetcode-er-cha-shu-pqpz/)
+5. 【题解】[二叉树遍历通解（递归和迭代解法）- 完全模拟递归 - 二叉树的后序遍历 - 力扣](https://leetcode.cn/problems/binary-tree-postorder-traversal/solution/bian-li-tong-jie-by-long_wotu/)
+6. 【题解】[迭代后序遍历 - 二叉树的后序遍历 - 力扣](https://leetcode.cn/problems/binary-tree-postorder-traversal/solution/die-dai-hou-xu-bian-li-by-wang-mo-ji-98ob/)
