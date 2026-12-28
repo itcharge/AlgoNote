@@ -1,3 +1,5 @@
+有些题目一时想不出巧妙的算法，但答案的范围是有限的：把所有可能的情况一个个试过去，总能找到答案。这就是**枚举（穷举）**——最朴素、也最容易验证正确性的算法思路。它本身往往不够快，但「先写对暴力解，再想办法少试一些」是解决算法题非常实用的起点。这一篇讲枚举的三步套路，并用「百钱买百鸡」和「两数之和」看看怎样给枚举「瘦身」。
+
 ## 1. 枚举算法简介
 
 > **枚举算法（Enumeration Algorithm）**，又称穷举算法，是指根据问题的特点，逐一列出所有可能的解，并与目标条件进行比较，找出满足要求的答案。枚举时要确保不遗漏、不重复。
@@ -31,6 +33,10 @@
 - 增加约束条件，减少无效枚举。
 - 利用某些问题特有的性质（例如对称性等），避免重复计算。
 
+![枚举算法：先枚举全部可能，再逐一检验](https://qcdn.itcharge.cn/images/fig-7-01.svg)
+
+所谓「不遗漏、不重复」，落到代码里就是两件事：枚举的范围要覆盖全部可能的解（不漏），每种情况只被检查一次（不重）。下面用「百钱买百鸡」看看这两条怎么落实。
+
 ### 2.2 枚举算法的简单应用
 
 以经典的「百钱买百鸡问题」为例：
@@ -56,9 +62,9 @@
                             print("公鸡 %s 只，母鸡 %s 只，小鸡 %s 只" % (x, y, z))
     ```
 
-3. **优化枚举效率**   
+3. **优化枚举效率**
    - 利用 $z = 100 - x - y$ 减少一重循环
-   - 缩小枚举范围：$x \in [0, 20]$，$y \in [0, 33]$
+   - 缩小枚举范围：$x \in [0, 20]$，$y \in [0, 33]$（因为 $5x \le 100$、$3y \le 100$，再多钱就不够用了）
 
     ```python
     class Solution:
@@ -69,6 +75,8 @@
                     if z % 3 == 0 and 5 * x + 3 * y + z // 3 == 100:
                         print("公鸡 %s 只，母鸡 %s 只，小鸡 %s 只" % (x, y, z))
     ```
+
+两段代码输出完全一致，共 4 组解：`(0, 25, 75)`、`(4, 18, 78)`、`(8, 11, 81)`、`(12, 4, 84)`。但循环次数从 $101^3 \approx 103$ 万降到了 $21 \times 34 = 714$ 次（约 $1/1440$）。这就是枚举优化的核心：**不改变「试遍所有情况」的思路，只让「试」的次数变少**。
 
 
 ## 3. 枚举算法的应用
@@ -116,6 +124,8 @@
 1. 通过两重循环，依次枚举数组中所有可能的下标对 $(i, j)$（其中 $i < j$），判断 $nums[i] + nums[j]$ 是否等于 $target$。
 2. 一旦找到满足条件的下标对，即 $nums[i] + nums[j] == target$，立即返回这两个下标 $[i, j]$ 作为答案。
 
+> **为什么第二重循环从 `i + 1` 开始**：题目要求同一个元素不能使用两次，所以 `j` 不能等于 `i`；而 $(i, j)$ 与 $(j, i)$ 的和相同，只枚举 $i < j$ 就不会重复检查同一对下标。
+
 ##### 思路 1：代码
 
 ```python
@@ -135,6 +145,8 @@ class Solution:
 
 - **时间复杂度**：$O(n^2)$，其中 $n$ 为数组 $nums$ 的元素数量。
 - **空间复杂度**：$O(1)$。
+
+枚举能保证得到正确答案，但 $O(n^2)$ 在 $n = 10^4$ 时约为 $10^8$ 次运算，容易超时。本题的标准做法是用哈希表边遍历边记录 `target - nums[i]` 出现过的下标，把时间复杂度降到 $O(n)$，属于「枚举 + 哈希加速」的典型用法，详见本站题解。
 
 ### 3.2 统计平方和三元组的数目
 
@@ -181,6 +193,7 @@ class Solution:
 
 
 - 注意：为避免浮点误差，可以用 $\sqrt{a^2 + b^2 + 1}$ 代替 $\sqrt{a^2 + b^2}$，这样判断 $c$ 是否为整数更安全。
+  - 原因：当 $a^2 + b^2$ 是某个整数 $c$ 的平方时，浮点数开方可能得到略小于 $c$ 的值，`int()` 截断后会变成 $c - 1$。加 $1$ 再开方会把结果往上抬一点，截断后恰好等于 $c$；而 $a^2 + b^2 + 1$ 不是完全平方数时，截断结果也不会让 `c * c == a * a + b * b` 成立。
 
 ##### 思路 1：代码
 
@@ -211,13 +224,48 @@ class Solution:
 
 实践建议是：先写出「能过的暴力正确解」，再围绕「减分支、减范围、减重算」迭代优化；当复杂度仍难以接受时，考虑切换到更合适的范式，例如哈希加速、双指针与滑动窗口、二分查找、分治、动态规划或图算法等。
 
-## 练习题目
+## 练一练
 
-- [0001. 两数之和](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/two-sum.md)
-- [0204. 计数质数](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/count-primes.md)
-- [1925. 统计平方和三元组的数目](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1900-1999/count-square-sum-triples.md)
-- [2427. 公因子的数目](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2400-2499/number-of-common-factors.md)
-- [LCR 180. 文件组合](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/LCR/he-wei-sde-lian-xu-zheng-shu-xu-lie-lcof.md)
-- [2249. 统计圆内格点数目](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2200-2299/count-lattice-points-inside-a-circle.md)
+### 0001. 两数之和
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/two-sum/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0001-0099/two-sum.md)
+
+- **题意**：在数组中找出和为 `target` 的两个数，返回它们的下标（同一元素不能重复使用）。
+- **提示**：枚举做法是两重循环检查所有下标对 $(i, j)$，$O(n^2)$；想要 $O(n)$，就用哈希表记住每个数出现过的下标，边遍历边查 `target - nums[i]`。
+
+### 0204. 计数质数
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/count-primes/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/0200-0299/count-primes.md)
+
+- **题意**：给定非负整数 `n`，统计小于 `n` 的质数的个数。
+- **提示**：枚举每个数 $i$，只需用 $2 \sim \sqrt{i}$ 的数逐个试除，就能判断 $i$ 是否为质数；数据范围大时改用「埃氏筛」：从 2 开始，把每个质数的倍数全部标记为合数。
+
+### 1925. 统计平方和三元组的数目
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/count-square-sum-triples/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1900-1999/count-square-sum-triples.md)
+
+- **题意**：统计满足 $1 \le a, b, c \le n$ 且 $a^2 + b^2 = c^2$ 的三元组个数（$a$、$b$ 交换算不同解）。
+- **提示**：枚举 $a$、$b$，用 `int(sqrt(a*a + b*b + 1))` 求出可能的 $c$，再检验 $c \le n$ 且 $c^2 = a^2 + b^2$。时间 $O(n^2)$。
+
+### 2427. 公因子的数目
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/number-of-common-factors/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2400-2499/number-of-common-factors.md)
+
+- **题意**：返回同时整除正整数 `a` 和 `b` 的正整数个数。
+- **提示**：枚举 $1 \sim \min(a, b)$ 中的每个数，看它是否同时整除 $a$ 和 $b$；也可以先求 $\gcd(a, b)$，再枚举最大公因数的因子。
+
+### LCR 180. 文件组合
+
+（简单）｜[力扣原题](https://leetcode.cn/problems/he-wei-sde-lian-xu-zheng-shu-xu-lie-lcof/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/LCR/he-wei-sde-lian-xu-zheng-shu-xu-lie-lcof.md)
+
+- **题意**：找出所有和为 `target` 的连续正整数序列（每个序列至少包含两个数）。
+- **提示**：枚举序列的起点 `start`（从 1 到 `target // 2`），向后累加直到和达到或超过 `target`；用双指针或求和公式可以把枚举过程做得更快。
+
+### 2249. 统计圆内格点数目
+
+（中等）｜[力扣原题](https://leetcode.cn/problems/count-lattice-points-inside-a-circle/)｜[本站题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/2200-2299/count-lattice-points-inside-a-circle.md)
+
+- **题意**：给定若干个圆，统计至少落在一个圆内或圆上的整数格点个数（同一个点只算一次）。
+- **提示**：先遍历所有圆求出横、纵坐标的最小值和最大值，确定格点枚举范围；再枚举范围内的每个格点，检查它是否满足任意一个圆 $(x - x_i)^2 + (y - y_i)^2 \le r_i^2$。
 
 - [枚举算法题目列表](https://github.com/ITCharge/AlgoNote/tree/main/docs/00_preface/00_06_categories_list.md#%E6%9E%9A%E4%B8%BE%E7%AE%97%E6%B3%95%E9%A2%98%E7%9B%AE)
