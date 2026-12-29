@@ -64,3 +64,7 @@ class Solution:
         return self.subarraysMostKDistinct(nums, k) - self.subarraysMostKDistinct(nums, k - 1)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为数组长度；分别计算「至多 $k$ 种」与「至多 $k - 1$ 种」的滑动窗口，各遍历一遍。
+- **空间复杂度**：$O(n)$，哈希表最多保存窗口中不同整数的计数。

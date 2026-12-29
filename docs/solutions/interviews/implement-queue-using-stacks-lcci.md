@@ -74,3 +74,7 @@ class MyQueue:
         return len(self.outStack) == 0 and len(self.inStack) == 0
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`push`、`empty` 为 $O(1)$；`pop`、`peek` 均摊 $O(1)$（每次入栈元素至多被转移到出栈一次），单次最坏 $O(n)$。
+- **空间复杂度**：$O(n)$，两个栈合计保存 $n$ 个元素。

@@ -56,3 +56,7 @@ class CBTInserter:
         return self.nodelist[1]
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：初始化 $O(n)$，其中 $n$ 为节点数（代码使用 `list.pop(0)`，最坏为 $O(n^2)$，改用双端队列即可为 $O(n)$）；`insert` 与 `get_root` 均为 $O(1)$。
+- **空间复杂度**：$O(n)$，层序数组保存全部节点。

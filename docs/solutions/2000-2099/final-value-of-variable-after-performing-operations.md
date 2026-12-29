@@ -42,3 +42,7 @@ def finalValueAfterOperations(self, operations):
         return res
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为操作数量，每个操作判断一次。
+- **空间复杂度**：$O(1)$，只使用常数个变量。

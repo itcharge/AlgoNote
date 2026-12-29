@@ -46,3 +46,7 @@ class Solution:
         return dp[size]
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n \times S)$，其中 $n$ 为数组长度、$S = (target + sum(nums)) / 2$ 为背包容量；0-1 背包枚举每个元素与容量。
+- **空间复杂度**：$O(S)$，`dp` 数组长度为 $S + 1$。

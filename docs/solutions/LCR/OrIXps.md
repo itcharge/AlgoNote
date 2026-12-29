@@ -83,3 +83,7 @@ class LRUCache:
         self.add_node(node)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`get` 与 `put` 均为 $O(1)$（哈希表定位 + 双向链表节点摘挂）。
+- **空间复杂度**：$O(capacity)$，哈希表与双向链表最多保存 `capacity` 个键值对。

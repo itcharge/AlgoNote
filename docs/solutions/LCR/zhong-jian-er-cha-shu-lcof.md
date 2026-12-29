@@ -43,3 +43,7 @@ class Solution:
         return createTree(preorder, inorder, len(inorder))
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n^2)$ 最坏，其中 $n$ 为节点数；每层递归在中序数组中线性查找根节点位置，且切片复制需要 $O(n)$。
+- **空间复杂度**：$O(n^2)$ 最坏，每层切片拷贝的累计空间（递归栈深度为 $n$）。

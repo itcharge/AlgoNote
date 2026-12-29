@@ -47,3 +47,7 @@ class Solution:
         return root
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n^2)$ 最坏，其中 $n$ 为节点数；`pruneTree` 对每个节点调用一次 `containsOnlyZero` 遍历其子树。
+- **空间复杂度**：$O(h)$，递归栈深度为树的高度 $h$（最坏为 $n$）。

@@ -39,3 +39,8 @@ class Solution:
     def defangIPaddr(self, address: str) -> str:
         return address.replace('.', '[.]')
 ```
+
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为地址字符串长度；`replace` 需要线性扫描并构造新字符串。
+- **空间复杂度**：$O(n)$，返回的新字符串长度为 $O(n)$。

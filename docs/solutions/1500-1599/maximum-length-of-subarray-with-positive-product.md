@@ -68,6 +68,11 @@ class Solution:
         return ans
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为数组长度，每个位置只根据前一位置的正负状态转移。
+- **空间复杂度**：$O(n)$，`pos` 与 `neg` 数组长度为 $n + 1$。
+
 ## 参考资料
 
 - 【题解】[递推就完事了，巨好理解~ - 乘积为正数的最长子数组长度 - 力扣](https://leetcode.cn/problems/maximum-length-of-subarray-with-positive-product/solution/di-tui-jiu-wan-shi-liao-ju-hao-li-jie-by-time-limi/)

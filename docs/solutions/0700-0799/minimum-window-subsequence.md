@@ -67,6 +67,11 @@ class Solution:
         return ""
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n \times m)$ 最坏，其中 $n$、$m$ 分别为 `s1`、`s2` 的长度；每次匹配完 `s2` 后需要回退最多 $m$ 步收缩窗口。
+- **空间复杂度**：$O(1)$，只使用常数个指针变量。
+
 ## 参考资料
 
 - 【题解】[c++ 简单好理解的 滑动窗口解法 和 动态规划解法 - 最小窗口子序列 - 力扣](https://leetcode.cn/problems/minimum-window-subsequence/solution/c-jian-dan-hao-li-jie-de-hua-dong-chuang-wguk/)

@@ -65,3 +65,8 @@ class Solution:
                 colSum[col] -= board[row][col]
         return board
 ```
+
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(rc)$，其中 $r$、$c$ 为行数与列数，每个格子计算一次并更新剩余行列和。
+- **空间复杂度**：$O(rc)$，需要返回 $r \times c$ 的矩阵。

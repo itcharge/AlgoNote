@@ -91,3 +91,8 @@ class MapSum:
         return self.trie_tree.search(prefix)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`insert` 为 $O(L)$；`sum` 为 $O(L + S)$，其中 $L$ 为键或前缀长度、$S$ 为匹配前缀的子树节点数。
+- **空间复杂度**：$O(W)$，其中 $W$ 为所有插入键的总字符数。
+

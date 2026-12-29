@@ -46,3 +46,7 @@ class Solution:
         return self.pre(high) - self.pre(low - 1)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(1)$，只需常数次算术运算。
+- **空间复杂度**：$O(1)$，不需要额外空间。

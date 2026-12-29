@@ -51,3 +51,7 @@ class Solution:
         return self.isSubStructure(A.left, B) or self.isSubStructure(A.right, B)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(nm)$ 最坏，其中 $n$、$m$ 分别为树 $A$、$B$ 的节点数；对 $A$ 的每个节点都要与 $B$ 做一次匹配。
+- **空间复杂度**：$O(n)$，递归栈深度最坏为树 $A$ 的节点数。

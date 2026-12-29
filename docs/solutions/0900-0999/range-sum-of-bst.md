@@ -42,3 +42,7 @@ class Solution:
         return root.val + self.rangeSumBST(root.left, low, high) + self.rangeSumBST(root.right, low, high)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$ 最坏，其中 $n$ 为二叉搜索树的节点数，每个节点最多访问一次（利用 BST 性质剪枝）。
+- **空间复杂度**：$O(h)$，递归栈深度为树的高度 $h$（最坏为 $n$）。

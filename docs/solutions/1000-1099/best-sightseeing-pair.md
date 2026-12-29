@@ -31,3 +31,8 @@ class Solution:
             max_score = max(max_score, values[i] + i)
         return ans
 ```
+
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为数组 `values` 的长度，只需遍历一遍。
+- **空间复杂度**：$O(1)$，只使用常数个变量。

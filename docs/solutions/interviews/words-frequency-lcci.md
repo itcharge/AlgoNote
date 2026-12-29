@@ -78,3 +78,7 @@ class WordsFrequency:
         return self.tire_tree.search(word)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：构造函数为 $O(L)$，其中 $L$ 为 `book` 中所有单词的总字符数；`get` 为 $O(|word|)$，沿字典树逐字符查找。
+- **空间复杂度**：$O(L)$，字典树节点数为 $O(L)$。

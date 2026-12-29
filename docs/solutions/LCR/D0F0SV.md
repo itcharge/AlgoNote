@@ -40,3 +40,7 @@ class Solution:
         return dp[target]
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(target \times n)$，其中 $target$ 为目标值、$n$ 为数组 `nums` 的长度，两重循环填满 `dp` 数组。
+- **空间复杂度**：$O(target)$，`dp` 数组长度为 $target + 1$。

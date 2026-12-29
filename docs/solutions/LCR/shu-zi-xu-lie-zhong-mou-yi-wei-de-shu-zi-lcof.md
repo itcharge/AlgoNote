@@ -49,6 +49,11 @@ class Solution:
         return int(str(number)[idx])
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(\log n)$，其中 $n$ 为第 $n$ 位数字；按位数分组，循环次数与结果的位数同阶。
+- **空间复杂度**：$O(1)$，只使用常数个变量。
+
 ## 参考资料
 
 - 【题解】[面试题44. 数字序列中某一位的数字（迭代 + 求整 / 求余，清晰图解） - 数字序列中某一位的数字 - 力扣](https://leetcode.cn/problems/shu-zi-xu-lie-zhong-mou-yi-wei-de-shu-zi-lcof/solution/mian-shi-ti-44-shu-zi-xu-lie-zhong-mou-yi-wei-de-6/)

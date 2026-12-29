@@ -133,3 +133,7 @@ class RangeModule:
         self.__update_interval(left, right - 1, False, self.tree)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`addRange`、`queryRange`、`removeRange` 均为 $O(\log C)$，其中 $C = 10^9$ 为坐标范围。
+- **空间复杂度**：$O(k \log C)$，其中 $k$ 为操作次数，动态开点线段树最多创建 $O(k \log C)$ 个节点。

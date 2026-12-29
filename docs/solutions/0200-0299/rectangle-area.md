@@ -35,3 +35,7 @@ class Solution:
         return area_a + area_b - area_overlap
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(1)$，只需常数次算术运算。
+- **空间复杂度**：$O(1)$，只使用常数个变量。

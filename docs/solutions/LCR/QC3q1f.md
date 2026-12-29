@@ -90,3 +90,7 @@ class Trie:
         return cur is not None
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`insert`、`search`、`startsWith` 均为 $O(L)$，其中 $L$ 为单词或前缀的长度。
+- **空间复杂度**：$O(W \times L)$ 级别：字典树存储所有已插入单词的字符，若总字符数为 $W$ 则为 $O(W)$。

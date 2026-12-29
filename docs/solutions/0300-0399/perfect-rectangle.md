@@ -276,6 +276,11 @@ class Solution:
         return True
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n \log n)$，其中 $n$ 为矩形数量；坐标排序、建树与每条边的区间更新、查询均为 $O(\log n)$ 级别。
+- **空间复杂度**：$O(n)$，需要保存坐标压缩字典、边分类哈希表与线段树。
+
 ## 参考资料
 
 - 【题解】[线段树+扫描线 - 完美矩形 - 力扣](https://leetcode.cn/problems/perfect-rectangle/solution/xian-duan-shu-sao-miao-xian-by-lucifer10-raw5/)

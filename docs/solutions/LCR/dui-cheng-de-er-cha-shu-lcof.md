@@ -41,3 +41,7 @@ class Solution:
         return self.check(left.left, right.right) and self.check(left.right, right.left)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为二叉树的节点数，每对对称位置的节点只比较一次。
+- **空间复杂度**：$O(h)$，递归栈深度为树的高度 $h$（最坏为 $n$）。

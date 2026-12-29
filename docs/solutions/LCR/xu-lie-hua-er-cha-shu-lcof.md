@@ -66,3 +66,7 @@ class Codec:
         return dfs(datalist)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`serialize` 为 $O(n)$；`deserialize` 为 $O(n^2)$，其中 $n$ 为节点数，因 `list.pop(0)` 每次需要移动元素（改用下标指针可降为 $O(n)$）。
+- **空间复杂度**：$O(n)$，序列化字符串、切分后的记号列表与递归栈均为 $O(n)$。

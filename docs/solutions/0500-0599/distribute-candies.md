@@ -32,3 +32,7 @@ class Solution:
         return min(len(candyType) // 2, len(candy_set))
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为糖果数量，建集合需要遍历一遍。
+- **空间复杂度**：$O(n)$，集合最多保存 $n$ 种糖果类型。

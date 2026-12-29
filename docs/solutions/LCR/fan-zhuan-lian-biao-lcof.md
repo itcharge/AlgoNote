@@ -62,6 +62,11 @@ class Solution:
         return pre
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为链表长度，每个节点只遍历一次。
+- **空间复杂度**：$O(1)$，只使用常数个指针变量。
+
 ### 思路 2：代码
 
 ```python
@@ -75,8 +80,12 @@ class Solution:
         return new_head
 ```
 
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为链表长度，每个节点只处理一次。
+- **空间复杂度**：$O(n)$，递归栈深度为 $n$。
+
 ## 参考资料
 
 - 【题解】[反转链表 - 反转链表 - 力扣](https://leetcode.cn/problems/reverse-linked-list/solution/fan-zhuan-lian-biao-by-leetcode-solution-d1k2/)
 - 【题解】[【反转链表】：双指针，递归，妖魔化的双指针 - 反转链表 - 力扣（LeetCode）](https://leetcode.cn/problems/reverse-linked-list/solution/fan-zhuan-lian-biao-shuang-zhi-zhen-di-gui-yao-mo-/)
-

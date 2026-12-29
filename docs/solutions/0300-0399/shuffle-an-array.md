@@ -76,6 +76,11 @@ class Solution:
         return self.shuffle_nums
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：初始化与 `reset` 为 $O(1)$，`shuffle` 为 $O(n)$，其中 $n$ 为数组长度（Fisher-Yates 洗牌）。
+- **空间复杂度**：$O(n)$，`shuffle` 需要一份原数组的副本。
+
 ## 参考资料
 
 - 【题解】[「Python/Java/JavaScript/Go」 洗牌算法 - 打乱数组 - 力扣](https://leetcode.cn/problems/shuffle-an-array/solution/pythonjavajavascriptgo-xi-pai-suan-fa-by-k7i2/)

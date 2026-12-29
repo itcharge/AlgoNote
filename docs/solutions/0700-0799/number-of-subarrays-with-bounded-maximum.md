@@ -42,3 +42,7 @@ class Solution:
         return self.numSubarrayMaxK(nums, right) - self.numSubarrayMaxK(nums, left - 1)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为数组 `nums` 的长度；两次线性统计「最大值不超过 $k$ 的子数组个数」再作差。
+- **空间复杂度**：$O(1)$，只使用常数个变量。

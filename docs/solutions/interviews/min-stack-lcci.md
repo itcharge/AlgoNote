@@ -59,3 +59,7 @@ class MinStack:
         return self.stack[-1].min
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`push`、`pop`、`top`、`getMin` 均为 $O(1)$。
+- **空间复杂度**：$O(n)$，栈中保存 $n$ 个节点，每个节点额外记录当前最小值。

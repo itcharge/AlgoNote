@@ -43,3 +43,7 @@ class Solution:
             return -1
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(amount \times n)$，其中 $amount$ 为目标金额、$n$ 为硬币种类数；完全背包枚举每种硬币与金额。
+- **空间复杂度**：$O(amount)$，`dp` 数组长度为 $amount + 1$。

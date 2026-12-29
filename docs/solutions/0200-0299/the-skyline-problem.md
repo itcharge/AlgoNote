@@ -85,6 +85,11 @@ class Solution:
         return ans
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n \log n)$，其中 $n$ 为建筑数量；$2n$ 个端点排序需要 $O(n \log n)$，每个端点对有序列表的插入、删除与取最大值各为 $O(\log n)$。
+- **空间复杂度**：$O(n)$，有序列表与答案最多保存 $O(n)$ 个高度或关键点。
+
 ## 参考资料
 
 - 【题解】[【宫水三叶】扫描线算法基本思路 & 优先队列维护当前最大高度 - 天际线问题 - 力扣](https://leetcode.cn/problems/the-skyline-problem/solution/gong-shui-san-xie-sao-miao-xian-suan-fa-0z6xc/)

@@ -159,3 +159,8 @@ class NumArray:
     def sumRange(self, left: int, right: int) -> int:
         return self.STree.query_interval(left, right)
 ```
+
+### 思路 1：复杂度分析
+
+- **时间复杂度**：初始化建树 $O(n)$，`sumRange` 为 $O(\log n)$，其中 $n$ 为数组长度。
+- **空间复杂度**：$O(n)$，线段树需要 $4n$ 个节点。

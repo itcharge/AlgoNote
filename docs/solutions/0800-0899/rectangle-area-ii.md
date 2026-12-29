@@ -161,6 +161,11 @@ class Solution:
         return ans
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n \log n + n \log C)$，其中 $n$ 为矩形数量、$C = 10^9$ 为坐标范围；排序需要 $O(n \log n)$，每条扫描线的查询与区间更新各为 $O(\log C)$。
+- **空间复杂度**：$O(n \log C)$，动态开点线段树最多创建 $O(n \log C)$ 个节点。
+
 ## 参考资料
 
 - 【文章】[【hdu1542】线段树求矩形面积并 - 拦路雨偏似雪花](https://www.cnblogs.com/KonjakJuruo/p/6024266.html)

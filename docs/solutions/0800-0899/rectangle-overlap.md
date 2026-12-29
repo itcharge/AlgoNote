@@ -33,3 +33,7 @@ class Solution:
          return min(rec1[2], rec2[2]) > max(rec1[0], rec2[0]) and min(rec1[3], rec2[3]) > max(rec1[1], rec2[1])
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(1)$，只需常数次比较运算。
+- **空间复杂度**：$O(1)$，不需要额外空间。

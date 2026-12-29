@@ -54,3 +54,7 @@ class MovingAverage:
         return self.sum / len(self.queue)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：单次 `next` 最坏 $O(size)$，其中 $size$ 为窗口大小；追加与求和为 $O(1)$，但 `list.pop(0)` 需要移动元素（改用双端队列可降为 $O(1)$）。
+- **空间复杂度**：$O(size)$，队列最多保存 $size$ 个数字。

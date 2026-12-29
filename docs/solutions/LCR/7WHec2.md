@@ -63,3 +63,7 @@ class Solution:
         return self.merge_sort(head, None)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n \log n)$，其中 $n$ 为链表节点数；归并排序每层合并需要 $O(n)$，共 $\log n$ 层。
+- **空间复杂度**：$O(\log n)$，归并递归栈深度为 $\log n$（节点原地重连，不额外分配节点）。

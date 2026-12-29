@@ -44,3 +44,7 @@ class NumMatrix:
         return self.pre_sum[row2 + 1][col2 + 1] - self.pre_sum[row2 + 1][col1] - self.pre_sum[row1][col2 + 1] + self.pre_sum[row1][col1]
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：初始化 $O(mn)$，`sumRegion` 为 $O(1)$，其中 $m$、$n$ 为矩阵的行数与列数。
+- **空间复杂度**：$O(mn)$，需要 $(m + 1) \times (n + 1)$ 的二维前缀和数组。

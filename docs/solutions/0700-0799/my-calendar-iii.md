@@ -201,3 +201,8 @@ class MyCalendarThree:
 # obj = MyCalendarThree()
 # param_1 = obj.book(start,end)
 ```
+
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`book` 为 $O(\log C)$，其中 $C = 10^9$ 为时间坐标范围；区间更新与整段查询各沿动态线段树下探一条路径。
+- **空间复杂度**：$O(k \log C)$，其中 $k$ 为 `book` 的调用次数，动态开点线段树最多创建 $O(k \log C)$ 个节点。

@@ -56,6 +56,11 @@ class Solution:
         return -1
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为加油站数量，最多正向、反向各遍历一遍。
+- **空间复杂度**：$O(1)$，只使用常数个变量。
+
 ## 参考资料
 
 - [贪心算法/前缀和 - 加油站 - 力扣（LeetCode）](https://leetcode.cn/problems/gas-station/solution/tan-xin-suan-fa-qian-zhui-he-by-antione/)

@@ -72,3 +72,7 @@ class RandomizedSet:
         return random.choice(self.list)
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`insert`、`remove`、`getRandom` 均为均摊 $O(1)$，哈希表与数组配合可在常数时间内完成定位与尾部交换删除。
+- **空间复杂度**：$O(n)$，哈希表与数组各保存 $n$ 个元素。

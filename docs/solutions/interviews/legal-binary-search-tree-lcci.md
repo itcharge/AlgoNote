@@ -46,3 +46,7 @@ class Solution:
         return preorderTraversal(root, float('-inf'), float('inf'))
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为二叉树节点数；每个节点只访问一次并检查值域上下界。
+- **空间复杂度**：$O(h)$，递归栈深度为树的高度 $h$（最坏为 $n$）。

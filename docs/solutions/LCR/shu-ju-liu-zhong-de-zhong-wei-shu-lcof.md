@@ -60,3 +60,7 @@ class MedianFinder:
         return (-self.queMin[0] + self.queMax[0]) / 2
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`addNum` 为 $O(\log n)$，`findMedian` 为 $O(1)$，其中 $n$ 为已加入的数字个数；每次向堆中插入或弹出元素。
+- **空间复杂度**：$O(n)$，两个堆合计保存全部 $n$ 个数字。

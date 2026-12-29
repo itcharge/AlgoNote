@@ -192,3 +192,8 @@ class MyCalendarTwo:
         self.STree.update_interval(start, end - 1, 1)
         return True
 ```
+
+### 思路 1：复杂度分析
+
+- **时间复杂度**：`book` 为 $O(\log C)$，其中 $C = 10^9$ 为时间坐标范围；查询与区间更新各沿动态线段树下探一条路径。
+- **空间复杂度**：$O(k \log C)$，其中 $k$ 为 `book` 的调用次数，动态开点线段树最多创建 $O(k \log C)$ 个节点。

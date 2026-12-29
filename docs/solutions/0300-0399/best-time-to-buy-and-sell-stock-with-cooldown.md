@@ -85,3 +85,7 @@ class Solution:
         return max(dp[size - 1][0], dp[size - 1][1], dp[size - 1][2])
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为数组 `prices` 的长度，每个位置有 3 个固定状态。
+- **空间复杂度**：$O(n)$，需要 $n \times 4$ 的二维 `dp` 数组。

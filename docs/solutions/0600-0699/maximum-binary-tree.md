@@ -49,3 +49,7 @@ class Solution:
         return self.createBinaryTree(nums, 0, len(nums))
 ```
 
+### 思路 1：复杂度分析
+
+- **时间复杂度**：$O(n^2)$ 最坏，其中 $n$ 为数组长度；每层递归线性查找区间最大值，数组有序时退化为 $O(n^2)$。
+- **空间复杂度**：$O(n)$，递归栈深度最坏为 $n$。
