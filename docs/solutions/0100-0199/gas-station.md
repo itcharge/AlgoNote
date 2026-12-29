@@ -54,6 +54,6 @@ class Solution:
         return -1
 ```
 
-## 参考链接
+## 参考资料
 
 - [贪心算法/前缀和 - 加油站 - 力扣（LeetCode）](https://leetcode.cn/problems/gas-station/solution/tan-xin-suan-fa-qian-zhui-he-by-antione/)

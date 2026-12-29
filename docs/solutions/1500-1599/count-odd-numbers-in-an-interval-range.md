@@ -35,9 +35,7 @@
 
 计算奇数个数的公式为：$pre(x) = \lfloor \frac{x + 1}{2} \rfloor$。
 
-## 代码
-
-### 思路 1 代码：
+### 思路 1：代码
 
 ```python
 class Solution:

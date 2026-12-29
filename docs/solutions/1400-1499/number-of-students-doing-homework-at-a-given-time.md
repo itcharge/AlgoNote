@@ -38,7 +38,7 @@
 - 如果 $queryTime$ 在区间 $[startTime[i], endTime[i]]$ 之间，即 $startTime[i] <= queryTime <= endTime[i]$，则令 $cnt$ 加 $1$。
 - 遍历完输出统计人数 $cnt$。
 
-### 思路 1：枚举算法代码
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -62,7 +62,7 @@ class Solution:
 - 然后遍历所有学生的开始时间和结束时间，并将区间 $[startTime[i], endTime[i]]$ 值加 $1$。
 - 在线段树中查询 $queryTime$ 对应的单点区间 $[queryTime, queryTime]$ 的最大值为多少。
 
-### 思路 2：线段树代码
+### 思路 2：代码
 
 ```python
 # 线段树的节点类
@@ -251,7 +251,7 @@ class Solution:
 - 然后遍历所有学生的开始时间和结束时间，将树状数组上 $startTime[i]$ 的值增加 $1$，再将树状数组上$endTime[i]$ 的值减少 $1$。
 - 则查询 $queryTime$ 位置的前缀和即为答案。
 
-### 思路 3：树状数组代码
+### 思路 3：代码
 
 ```python
 class BinaryIndexTree:

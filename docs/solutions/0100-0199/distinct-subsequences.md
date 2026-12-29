@@ -64,7 +64,7 @@ $\underline{rab}b\underline{bit}$
 
 根据我们之前定义的状态，`dp[i][j]` 表示为：以第 `i - 1` 个字符为结尾的 `s` 子序列中出现以第 `j - 1` 个字符为结尾的 `t` 的个数。则最终结果为 `dp[size_s][size_t]`，将其返回即可。
 
-### 思路 1：动态规划代码
+### 思路 1：代码
 
 ```python
 class Solution:

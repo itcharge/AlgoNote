@@ -82,6 +82,6 @@ class Solution:
 - **时间复杂度**：$O(n)$。
 - **空间复杂度**：$O(1)$。
 
-## 参考资料：
+## 参考资料
 
 - [字节题库 - #剑62 - 简单 - 圆圈中最后剩下的数字 - 1刷](https://leetcode.cn/problems/yuan-quan-zhong-zui-hou-sheng-xia-de-shu-zi-lcof/solution/zi-jie-ti-ku-jian-62-jian-dan-yuan-quan-3hlji/)

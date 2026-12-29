@@ -46,7 +46,7 @@
 
 按照上述规则，对原数组进行排序。这里使用了 `functools.cmp_to_key` 自定义排序函数。
 
-### 思路 1：自定义排序代码
+### 思路 1：代码
 
 ```python
 import functools

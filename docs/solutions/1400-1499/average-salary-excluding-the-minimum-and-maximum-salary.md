@@ -41,9 +41,7 @@
 - 计算出所有工资和之后再减去最小工资和最大工资，即 `total = sum(salary) - min_s - max_s`。
 - 求剩下工资的平均值，并返回，即 `return total / (len(salary) - 2)`。
 
-## 代码
-
-### 思路 1 代码：
+### 思路 1：代码
 
 ```python
 class Solution:

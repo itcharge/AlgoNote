@@ -88,7 +88,7 @@ class Solution:
 - 如果 `sum > target` 时，说明需要缩小窗口，则 `left += 1`。
 - 直到 `left >= right` 时停止，返回答案数组。
 
-### 思路 2：滑动窗口代码
+### 思路 2：代码
 
 ```python
 class Solution:

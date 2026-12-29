@@ -110,7 +110,7 @@ class Solution:
 
 根据我们之前定义的状态，$dp[i][j][k]$ 表示为：从位置 $(i, j)$ 最多移动 $k$ 次最终穿过边界的所有路径数量。则最终答案为 $dp[startRow][startColumn][maxMove]$。
 
-### 思路 2：动态规划代码
+### 思路 2：代码
 
 ```python
 class Solution:

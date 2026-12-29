@@ -52,7 +52,7 @@
 
 ## 解题思路
 
-### 思路 1:三维动态规划
+### 思路 1：三维动态规划
 
 这是一个多维约束的 01 背包问题。我们需要在员工数量不超过 $n$ 的约束下,选择若干工作,使得利润至少为 $minProfit$。
 
@@ -79,7 +79,7 @@ $dp[0][0][0] = 1$,表示不选择任何工作,使用 0 个员工,获得 0 利润
 
 $\sum_{j=0}^{n} dp[length][j][minProfit]$,即考虑所有工作后,使用不超过 $n$ 个员工,获得至少 $minProfit$ 利润的方案数之和。
 
-### 思路 1:代码
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -119,7 +119,7 @@ class Solution:
         return result
 ```
 
-### 思路 1:复杂度分析
+### 思路 1：复杂度分析
 
 - **时间复杂度**:$O(length \times n \times minProfit)$,其中 $length$ 是工作数量。需要填充三维 $dp$ 数组。
 - **空间复杂度**:$O(length \times n \times minProfit)$,需要存储三维 $dp$ 数组。可以使用滚动数组优化到 $O(n \times minProfit)$。

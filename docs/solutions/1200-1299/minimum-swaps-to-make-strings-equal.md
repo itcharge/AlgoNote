@@ -65,7 +65,7 @@
 
 以上结果可以统一写成 $xyCnt \div 2 + yxCnt \div 2 + xyCnt \mod 2 \times 2$。
 
-### 思路 1：贪心算法代码
+### 思路 1：代码
 
 ```python
 class Solution:

@@ -74,7 +74,7 @@ $dp[i] += \begin{cases} dp[i-1] & \quad s[i] \ne 0 \cr dp[i-2] & \quad s[i-1] \n
 根据我们之前定义的状态，$dp[i]$ 表示为：字符串 $s$ 前 $i$ 个字符构成的字符串可能构成的翻译方案数。则最终结果为 $dp[size]$，$size$ 为字符串长度。
 
 
-### 思路 1：动态规划代码
+### 思路 1：代码
 
 ```python
 class Solution:

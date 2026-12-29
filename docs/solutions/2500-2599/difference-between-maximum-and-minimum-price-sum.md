@@ -119,7 +119,7 @@ class Solution:
 - **时间复杂度**：$O(n)$，其中 $n$ 为树中节点个数。
 - **空间复杂度**：$O(n)$。
 
-## 参考链接
+## 参考资料
 
 - 【题解】[二维差分模板 双指针 树形DP 树的直径【力扣周赛 328】](https://www.bilibili.com/video/BV1QT41127kJ/)
 - 【题解】[2538. 最大价值和与最小价值和的差值 题解](https://github.com/doocs/leetcode/blob/main/solution/2500-2599/2538.Difference Between Maximum and Minimum Price Sum/README.md)

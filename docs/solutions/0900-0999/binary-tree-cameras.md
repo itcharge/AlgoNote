@@ -19,7 +19,7 @@
 
 ![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/29/bst_cameras_01.png)
 
-```
+```python
 输入：[0,0,null,0,0]
 输出：1
 解释：如图所示，一台摄像头足以监控所有节点。
@@ -29,7 +29,7 @@
 
 ![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/29/bst_cameras_02.png)
 
-```
+```python
 输入：[0,0,null,0,null,0,null,null,0]
 输出：2
 解释：需要至少两个摄像头来监视树的所有节点。 上图显示了摄像头放置的有效位置之一。

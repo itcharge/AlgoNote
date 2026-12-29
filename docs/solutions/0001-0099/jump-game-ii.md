@@ -54,7 +54,7 @@
 
 根据我们之前定义的状态，`dp[i]` 表示为：跳到下标 `i` 所需要的最小跳跃次数。则最终结果为 `dp[size - 1]`。
 
-### 思路 1：动态规划（超时）代码
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -92,7 +92,7 @@ class Solution:
 
 最后，将最终结果 `dp[size - 1]` 返回即可。
 
-### 思路 2：动态规划 + 贪心代码
+### 思路 2：代码
 
 ```python
 class Solution:
@@ -131,7 +131,7 @@ class Solution:
   2. 如果索引 `i` 到达了 `end` 边界，则：更新 `end` 为新的当前位置 `max_pos`，并令步数 `setps` 加 `1`。
 3. 最终返回跳跃次数 `steps`。
 
-### 思路 2：贪心算法代码
+### 思路 2：代码
 
 ```python
 class Solution:

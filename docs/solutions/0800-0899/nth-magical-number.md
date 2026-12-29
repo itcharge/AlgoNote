@@ -41,7 +41,7 @@
 
 ## 解题思路
 
-### 思路 1:二分查找 + 容斥原理
+### 思路 1：二分查找 + 容斥原理
 
 要找第 $n$ 个神奇数字,我们可以使用二分查找。关键是如何计算不超过 $x$ 的神奇数字个数。
 
@@ -55,7 +55,7 @@ $$count(x) = \lfloor \frac{x}{a} \rfloor + \lfloor \frac{x}{b} \rfloor - \lfloor
 - 左边界:$1$
 - 右边界:$n \times \min(a, b)$
 
-### 思路 1:代码
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -84,7 +84,7 @@ class Solution:
         return left % MOD
 ```
 
-### 思路 1:复杂度分析
+### 思路 1：复杂度分析
 
 - **时间复杂度**:$O(\log(n \times \min(a, b)))$,二分查找的时间复杂度。
 - **空间复杂度**:$O(1)$,只使用常数额外空间。
