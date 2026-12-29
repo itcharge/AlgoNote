@@ -38,7 +38,7 @@
 
 ## 解题思路
 
-### 思路 1：
+### 思路 1：向量叉积
 
 设三点坐标为 $A = (x1, y1)$，$B = (x2, y2)$，$C = (x3, y3)$，则向量 $\overrightarrow{AB} = (x2 - x1, y2 - y1)$，$\overrightarrow{BC} = (x3 - x2, y3 - y2)$。
 
