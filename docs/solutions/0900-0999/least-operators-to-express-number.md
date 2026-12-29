@@ -53,8 +53,6 @@
 
 ### 思路 1：记忆化搜索 + 动态规划
 
-#### 思路
-
 这道题要求用最少的运算符表示目标数字 $target$。我们可以将 $target$ 看作 $x$ 进制数，每一位可以是 $0$ 到 $x$（允许进位）。
 
 **关键观察**：
@@ -73,7 +71,7 @@
   - $cost[0] = 2$（$x / x$ 需要 $2$ 个运算符）
   - $cost[i] = i$（$i \ge 1$ 时，$x^i$ 需要 $i$ 个运算符）
 
-#### 代码
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -112,7 +110,7 @@ class Solution:
         return dp(0, target) - 1
 ```
 
-#### 复杂度分析
+### 思路 1：复杂度分析
 
 - **时间复杂度**：$O(\log_x target \times \log target)$，递归深度最多为 $O(\log_x target)$，每个状态最多被计算一次。
 - **空间复杂度**：$O(\log_x target \times \log target)$，记忆化搜索的缓存空间。
