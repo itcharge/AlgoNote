@@ -19,7 +19,7 @@
 
 如果两个链表相交，那么从相交位置开始，到结束，必有一段等长且相同的节点。假设链表 A 的长度为 m、链表 B 的长度为 n，他们的相交序列有 k 个，则相交情况可以如下如所示：
 
-![](https://qcdn.itcharge.cn/images/20210401113538.png)
+![相交链表：两条链表从交点起共用同一段尾链](https://qcdn.itcharge.cn/images/20210401113538.svg)
 
 现在问题是如何找到 m-k 或者 n-k 的位置。
 
@@ -29,7 +29,7 @@
 
 否则走到两个链表末尾，返回 None。
 
-![](https://qcdn.itcharge.cn/images/20210401114100.png)
+![走完自己再走对方：两条等长路线末尾 k 个位置重合](https://qcdn.itcharge.cn/images/20210401114100.svg)
 
 ## 代码
 
