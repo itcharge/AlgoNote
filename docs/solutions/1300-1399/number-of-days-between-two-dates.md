@@ -135,7 +135,7 @@ class Solution:
 
 Python 的 `datetime` 库内置了日期计算功能，可以直接使用。
 
-#### 2. 思路 2：代码
+### 思路 2：代码
 
 ```python
 from datetime import datetime
@@ -147,7 +147,7 @@ class Solution:
         return abs((d1 - d2).days)
 ```
 
-#### 3. 思路 2：复杂度分析
+### 思路 2：复杂度分析
 
 - **时间复杂度**：$O(1)$，库函数高效实现。
 - **空间复杂度**：$O(1)$。

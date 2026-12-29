@@ -168,7 +168,7 @@ $$dp[i] = \min(dp[i], \; dp[L_j] + 1) \quad \text{其中 } L_j < i \le R_j$$
 
 初始 $dp[0] = 0$，其余为 $+\infty$。最终 $dp[n]$ 即为答案。
 
-#### 3. 思路 2：代码
+### 思路 2：代码
 
 ```python
 class Solution:
@@ -186,7 +186,7 @@ class Solution:
         return dp[n] if dp[n] != INF else -1
 ```
 
-#### 4. 思路 2：复杂度分析
+### 思路 2：复杂度分析
 
 - **时间复杂度**：$O(n \times k)$，其中 $k$ 是水龙头的平均覆盖范围，最坏 $O(n^2)$。
 - **空间复杂度**：$O(n)$。

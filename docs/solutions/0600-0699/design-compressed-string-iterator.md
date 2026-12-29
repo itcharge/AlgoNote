@@ -53,8 +53,6 @@ stringIterator.hasNext(); // 返回 True
 
 ### 思路 1：双指针解析
 
-#### 思路 1：算法描述
-
 这道题目要求设计一个迭代压缩字符串的数据结构。压缩字符串的格式是每个字母后面紧跟一个正整数，表示该字母的重复次数。
 
 我们可以在初始化时解析压缩字符串，将字符和对应的重复次数存储起来，然后使用指针来跟踪当前位置。
@@ -74,7 +72,7 @@ stringIterator.hasNext(); // 返回 True
    - 如果 $idx < len(chars)$ 或 $count > 0$，返回 $True$。
    - 否则返回 $False$。
 
-#### 思路 1：代码
+### 思路 1：代码
 
 ```python
 class StringIterator:
@@ -123,7 +121,7 @@ class StringIterator:
 # param_2 = obj.hasNext()
 ```
 
-#### 思路 1：复杂度分析
+### 思路 1：复杂度分析
 
 - **时间复杂度**：
   - 初始化：$O(n)$，其中 $n$ 是压缩字符串的长度。

@@ -61,8 +61,6 @@ circularDeque.getFront();				// 返回 4
 
 ### 思路 1：数组实现循环双端队列
 
-#### 思路 1：算法描述
-
 这道题目要求设计实现一个循环双端队列。我们可以使用数组来实现。
 
 需要维护以下变量：
@@ -83,7 +81,7 @@ circularDeque.getFront();				// 返回 4
 7. **isEmpty**：判断队列是否为空。当 $front = rear$ 时，队列为空。
 8. **isFull**：判断队列是否已满。当 $(rear + 1) \% capacity = front$ 时，队列已满。
 
-#### 思路 1：代码
+### 思路 1：代码
 
 ```python
 class MyCircularDeque:
@@ -154,7 +152,7 @@ class MyCircularDeque:
 # param_8 = obj.isFull()
 ```
 
-#### 思路 1：复杂度分析
+### 思路 1：复杂度分析
 
 - **时间复杂度**：所有操作的时间复杂度均为 $O(1)$。
 - **空间复杂度**：$O(k)$。需要使用长度为 $k + 1$ 的数组存储队列元素。
