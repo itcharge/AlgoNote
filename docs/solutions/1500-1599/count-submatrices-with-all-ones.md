@@ -198,6 +198,8 @@ class Solution:
 
 遍历每一行 $i$，更新 $heights$。对于每个位置 $j$，从 $j$ 向左扩展左边界 $l$，同时维护区间 $[l, j]$ 的最小高度 $minH$，累加 $minH$。
 
+### 思路 2：代码
+
 ```python
 from typing import List
 

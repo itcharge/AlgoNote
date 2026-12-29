@@ -154,6 +154,8 @@ class TweetCounts:
 
 可以通过维护 $dirty$ 标志来避免重复排序：
 
+### 思路 2：代码
+
 ```python
 class TweetCounts:
 
@@ -192,3 +194,8 @@ class TweetCounts:
 ```
 
 惰性排序在多次 $recordTweet$ 之间只排序一次，效率更高。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：`recordTweet` 为 $O(1)$ 追加；查询时若未排序先做一次 $O(k \log k)$ 排序（同一条推文两次 `recordTweet` 之间至多排一次），再对 $size$ 个区间各做常数次二分，即 $O(size \log k)$，其中 $k$ 为该推文的记录条数。
+- **空间复杂度**：$O(k)$，按推文名保存时间列表与排序标记。

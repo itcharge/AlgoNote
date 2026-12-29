@@ -148,6 +148,8 @@ class Solution:
 
 遍历每个单元格 $(i, j)$，只检查右侧和下边的相邻单元格（避免重复加边）。如果字符相同且已连通，则有环。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def containsCycle(self, grid: List[List[str]]) -> bool:

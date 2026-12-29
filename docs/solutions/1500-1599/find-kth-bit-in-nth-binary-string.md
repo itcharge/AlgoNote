@@ -130,6 +130,8 @@ class Solution:
 
 也可以用迭代代替递归，从 $n$ 开始向下直到 $1$，记录翻转次数。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def findKthBit(self, n: int, k: int) -> str:
@@ -145,3 +147,8 @@ class Solution:
             n -= 1
         return "0" if flip % 2 == 0 else "1"
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，循环每轮 $n$ 减 $1$，直到 $n = 1$ 或命中中点；位运算为 $O(1)$。
+- **空间复杂度**：$O(1)$，只用常数个变量。

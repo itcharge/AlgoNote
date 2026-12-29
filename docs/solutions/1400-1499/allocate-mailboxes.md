@@ -133,6 +133,8 @@ class Solution:
 
 注意到 $dp[j]$ 只依赖 $dp[j-1]$，可以滚动数组优化 DP 空间。同时 $cost$ 可以用递推 $O(n^2)$ 计算。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def minDistance(self, houses: List[int], k: int) -> int:
@@ -167,3 +169,8 @@ class Solution:
 
         return dp[n - 1]
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n \log n + k \times n^2)$：排序 $O(n \log n)$，递推 `cost` 表 $O(n^2)$，DP 共 $k$ 轮、每轮 $O(n^2)$。
+- **空间复杂度**：$O(n^2)$，主要是 `cost` 距离表；`dp` 使用滚动数组只占 $O(n)$。

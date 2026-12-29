@@ -165,6 +165,8 @@ class Solution:
 
 **第 3 步**：最终结果 $ans = \sum_{f=0}^{fuel} dp[f][finish]$。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def countRoutes(self, locations: List[int], start: int, finish: int, fuel: int) -> int:

@@ -95,6 +95,8 @@ class Solution:
 
 如果面试中不允许使用 `int.bit_count()`，可以自己实现：
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def sortByBits(self, arr: List[int]) -> List[int]:
@@ -109,3 +111,8 @@ class Solution:
 ```
 
 `x & (x - 1)` 是 Brian Kernighan 算法，每次将最低位的 $1$ 置为 $0$，循环次数等于 $1$ 的个数。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n \log n \cdot \log M)$，其中 $n$ 为数组长度、$M$ 为元素最大值：排序需 $O(n \log n)$ 次比较，每次 `bit_count` 的循环次数等于二进制中 $1$ 的个数（不超过 $\log M$）。
+- **空间复杂度**：$O(n)$，排序结果数组；`bit_count` 只用常数空间。

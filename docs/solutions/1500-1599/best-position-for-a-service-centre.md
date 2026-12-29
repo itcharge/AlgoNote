@@ -163,6 +163,8 @@ class Solution:
 
 **第 5 步**：温度足够低时停止。
 
+### 思路 2：代码
+
 ```python
 import math
 import random

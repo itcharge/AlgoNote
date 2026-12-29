@@ -102,6 +102,8 @@ class Solution:
 
 由于只有小写字母，可以用计数排序做到 $O(n)$：
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def checkIfCanBreak(self, s1: str, s2: str) -> bool:
@@ -133,3 +135,8 @@ class Solution:
 
         return can_break(s1, s2) or can_break(s2, s1)
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为字符串长度：两次检查各统计计数 $O(n)$，双指针扫描 26 个字母 $O(26)$。
+- **空间复杂度**：$O(1)$，两个长度为 26 的计数数组（与字母表大小相关，常数）。

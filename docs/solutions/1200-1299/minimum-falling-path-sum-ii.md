@@ -141,6 +141,8 @@ class Solution:
 
 ### 思路 2：无优化的 $O(n^3)$ 版本（直观理解）
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def minFallingPathSum(self, grid: List[List[int]]) -> int:
@@ -161,3 +163,8 @@ class Solution:
 ```
 
 这个版本更直观易懂，$n \le 200$ 时 $O(n^3) = 800$ 万次操作，在 Python 中也可以顺利通过。但面试时能给出 $O(n^2)$ 的最小-次小值优化版本会更好。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n^3)$，其中 $n$ 为网格边长：共 $n^2$ 个状态，每个状态枚举上一行的 $n$ 列求最小值（$n \le 200$ 时约 $800$ 万次操作）。
+- **空间复杂度**：$O(n^2)$，存储完整的 $n \times n$ `dp` 表。

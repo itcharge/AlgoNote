@@ -134,6 +134,8 @@ class Solution:
 
 由于 $m, n \le 100$，可以直接用 `sum()` 计算每行战斗力：
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def kWeakestRows(self, mat: List[List[int]], k: int) -> List[int]:
@@ -143,6 +145,11 @@ class Solution:
 ```
 
 复杂度 $O(m \times n + m \log m)$，对于 $100 \times 100$ 规模完全可行。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(m \times n + m \log m)$，其中 $m$ 为行数、$n$ 为列数：每行 `sum` 为 $O(n)$，排序 $m$ 个二元组为 $O(m \log m)$。
+- **空间复杂度**：$O(m)$，存放每行（士兵数，行号）的列表及返回结果。
 
 ---
 

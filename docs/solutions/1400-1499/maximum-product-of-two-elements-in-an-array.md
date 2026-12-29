@@ -75,6 +75,8 @@ class Solution:
 
 ### 思路 2：一次遍历找最大和次大
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
@@ -89,3 +91,8 @@ class Solution:
 ```
 
 $O(n)$ 时间，$O(1)$ 空间。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，一次遍历维护最大与次大值。
+- **空间复杂度**：$O(1)$，只使用常数个变量。

@@ -150,6 +150,8 @@ class Solution:
 
 使用滚动数组将 DP 空间优化到 $O(n)$。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def maxSizeSlices(self, slices: List[int]) -> int:

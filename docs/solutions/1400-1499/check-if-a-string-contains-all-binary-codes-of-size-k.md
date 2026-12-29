@@ -92,6 +92,8 @@ class Solution:
 
 将子串转为整数，避免字符串截取：
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def hasAllCodes(self, s: str, k: int) -> bool:
@@ -117,3 +119,8 @@ class Solution:
 ```
 
 滚动哈希将每个子串处理降为 $O(1)$，总复杂度 $O(n)$。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，其中 $n$ 为字符串长度：滚动哈希每次滑动 $O(1)$，集合去重均摊 $O(1)$。
+- **空间复杂度**：$O(\min(n, 2^k))$，`seen` 集合最多保存 $2^k$ 个或 $n - k + 1$ 个子串值。

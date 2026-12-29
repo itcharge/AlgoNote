@@ -133,6 +133,8 @@ class Solution:
 
 为避免递归栈溢出（最坏情况下树退化为链），可以用栈实现迭代后序遍历：
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def numOfMinutes(self, n: int, headID: int, manager: List[int], informTime: List[int]) -> int:
@@ -164,3 +166,8 @@ class Solution:
 ```
 
 迭代法避免了最大递归深度限制，在 $n=10^5$ 的最坏情况下访问更稳定。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，每个节点入栈两次（第一次访问与子节点处理完），每条树边只被遍历常数次。
+- **空间复杂度**：$O(n)$，`children`、`time_needed` 数组及栈的大小均为 $O(n)$。

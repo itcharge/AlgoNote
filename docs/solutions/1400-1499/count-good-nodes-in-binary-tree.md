@@ -109,6 +109,8 @@ class Solution:
 
 ### 思路 2：迭代栈
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def goodNodes(self, root: TreeNode) -> int:
@@ -127,3 +129,8 @@ class Solution:
                 stack.append((node.left, max_val))
         return count
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，每个节点入栈、出栈各一次并做一次比较。
+- **空间复杂度**：$O(n)$，栈中存放（节点，路径最大值）对，最坏（链状树）为 $O(n)$。

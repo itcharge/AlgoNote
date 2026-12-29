@@ -97,6 +97,8 @@ class Solution:
 
 ### 思路 2：哈希表优化到 $O(n)$
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def countTriplets(self, arr: List[int]) -> int:
@@ -127,3 +129,8 @@ class Solution:
 ```
 
 哈希法巧妙地将 $O(n^2)$ 优化为 $O(n)$。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，单次遍历中每个前缀异或值用哈希表 $O(1)$ 查询与更新。
+- **空间复杂度**：$O(n)$，`count` 与 `total` 哈希表最多各存 $n + 1$ 个前缀异或值。

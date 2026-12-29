@@ -129,6 +129,8 @@ class Solution:
 
 由于掩码范围是 $[0, 1024)$，可以用数组代替哈希表以获得更快的速度。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def longestAwesome(self, s: str) -> int:

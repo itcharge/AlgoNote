@@ -75,6 +75,8 @@ class Solution:
 
 ### 思路 2：哈希计数
 
+### 思路 2：代码
+
 ```python
 from collections import Counter
 
@@ -84,3 +86,8 @@ class Solution:
 ```
 
 $O(n)$ 时间，$O(n)$ 空间。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n)$，`Counter` 统计两个数组各 $O(n)$，比较计数为 $O(n)$。
+- **空间复杂度**：$O(n)$，两个 `Counter` 最多各存 $n$ 个键。

@@ -129,6 +129,8 @@ class Solution:
 
 Python 中可以用 `functools.cmp_to_key` 实现更直观的比较逻辑，但用负数组构造 tuple 的写法更简洁高效。另一种写法是直接用 lambda：
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def rankTeams(self, votes: List[str]) -> str:
@@ -151,3 +153,8 @@ class Solution:
         teams.sort(key=lambda t: ([-count[t][i] for i in range(m)], t))
         return ''.join(teams)
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(V \times m + m^2 \log m)$，其中 $V$ 为票数、$m$ 为团队数：统计得票 $O(V \times m)$；排序时每次比较需构造并比较长度为 $m$ 的元组，$O(m \log m)$ 次比较共 $O(m^2 \log m)$。
+- **空间复杂度**：$O(m^2)$，`count` 为每个团队保存长度为 $m$ 的名次计数数组。

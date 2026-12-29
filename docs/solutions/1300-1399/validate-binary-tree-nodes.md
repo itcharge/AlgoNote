@@ -151,6 +151,8 @@ class Solution:
 2. 合并时不能形成环（两个节点已经在同一集合中）。
 3. 最终仅有一个连通分量。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def validateBinaryTreeNodes(self, n: int, leftChild: List[int],
@@ -187,3 +189,8 @@ class Solution:
         root_set = set(find(i) for i in range(n))
         return len(root_set) == 1
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n \alpha(n))$，遍历 $2n$ 条父子边并对每条做一次并查集合并（含路径压缩），$\alpha$ 为反阿克曼函数；最后检查 $n$ 个节点的根。
+- **空间复杂度**：$O(n)$，`parent`、`indegree` 数组及根集合。

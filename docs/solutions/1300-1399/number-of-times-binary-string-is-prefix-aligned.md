@@ -107,7 +107,7 @@ class Solution:
 
 ---
 
-### 思路 2：对比类似问题
+### 对比类似问题
 
 本题与「[0769. 最多能完成排序的块](https://leetcode.cn/problems/max-chunks-to-make-sorted/)」的核心思想相似：
 - 769 题：将 $[0, n-1]$ 的排列分段，使得每段排序后整体有序

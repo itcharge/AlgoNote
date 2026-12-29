@@ -101,6 +101,8 @@ class BrowserHistory:
 
 用双向链表实现，$visit$ 时不需要截断复制：
 
+### 思路 2：代码
+
 ```python
 class ListNode:
     def __init__(self, val):
@@ -130,3 +132,8 @@ class BrowserHistory:
             steps -= 1
         return self.cur.val
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：`visit` 为 $O(1)$；`back` / `forward` 为 $O(\text{steps})$，最坏 $O(n)$（沿链表逐个移动）。
+- **空间复杂度**：$O(n)$，双向链表保存访问过的页面节点（`back` 后前向节点保留到下次 `visit` 覆盖）。

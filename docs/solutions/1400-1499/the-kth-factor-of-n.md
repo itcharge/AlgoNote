@@ -86,6 +86,8 @@ class Solution:
 
 因子成对出现，可以枚举到 $\sqrt{n}$，收集所有因子排序后取第 $k$ 个。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def kthFactor(self, n: int, k: int) -> int:
@@ -100,3 +102,8 @@ class Solution:
 ```
 
 $O(\sqrt{n})$ 时间，在 $n=10^4$ 或更大时更高效。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(\sqrt{n} + d \log d)$，其中 $d$ 为 $n$ 的约数个数：枚举到 $\sqrt{n}$ 收集约数，再对 $d$ 个约数排序（$d \le 2\sqrt{n}$）。
+- **空间复杂度**：$O(d)$，保存全部约数的列表。

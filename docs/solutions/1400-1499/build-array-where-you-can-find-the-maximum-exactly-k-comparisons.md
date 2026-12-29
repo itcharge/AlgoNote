@@ -139,6 +139,8 @@ class Solution:
 
 对 $x > j$ 的循环可以用前缀和优化到 $O(1)$，将 $O(m^2)$ 降为 $O(m)$。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def numOfArrays(self, n: int, m: int, k: int) -> int:
@@ -165,3 +167,8 @@ class Solution:
         ans = sum(dp[n][j][k] for j in range(1, m + 1)) % MOD
         return ans
 ```
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n \times m \times k)$，三层状态每个转移 $O(1)$（内层用后缀和 `suffix` 维护）。
+- **空间复杂度**：$O(n \times m \times k)$，完整的三维 `dp` 表（本版未做滚动数组）。

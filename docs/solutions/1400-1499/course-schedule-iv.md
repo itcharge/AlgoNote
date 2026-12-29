@@ -98,6 +98,8 @@ class Solution:
 
 也可以对每个点 BFS 找出所有能到达的节点：
 
+### 思路 2：代码
+
 ```python
 from collections import deque
 
@@ -129,3 +131,8 @@ class Solution:
 ```
 
 BFS 每个点 $O(n \times (n + m))$，$n=100$ 同样可行。
+
+### 思路 2：复杂度分析
+
+- **时间复杂度**：$O(n \times (n + m))$，其中 $m$ 为 `prerequisites` 的边数：对 $n$ 个点各做一次 BFS，每次 $O(n + m)$；每次查询直接查表 $O(1)$。
+- **空间复杂度**：$O(n^2)$，`reachable` 布尔表为 $n \times n$；BFS 的队列与 `visited` 为 $O(n)$。

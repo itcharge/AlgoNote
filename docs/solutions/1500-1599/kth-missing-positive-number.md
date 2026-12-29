@@ -105,6 +105,8 @@ $arr[i-1]$ 之前缺失的正整数个数为 $arr[i-1] - i$（因为前 $i$ 个�
 
 最终缺失的第 $k$ 个数 = $i + k$。
 
+### 思路 2：代码
+
 ```python
 class Solution:
     def findKthPositive(self, arr: List[int], k: int) -> int:
