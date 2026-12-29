@@ -9,9 +9,9 @@
 
 ## 题目大意
 
-给定一个较长字符串 `big` 和一个包含较短字符串的数组 `smalls`。
+**描述**：给定一个较长字符串 `big` 和一个包含较短字符串的数组 `smalls`。
 
-要求：设计一个方法，根据 `smalls` 中的每一个较短字符串，对 `big` 进行搜索。输出 `smalls` 中的字符串在 `big` 里出现的所有位置 `positions`，其中 `positions[i]` 为 `smalls[i]` 出现的所有位置。
+**要求**：设计一个方法，根据 `smalls` 中的每一个较短字符串，对 `big` 进行搜索。输出 `smalls` 中的字符串在 `big` 里出现的所有位置 `positions`，其中 `positions[i]` 为 `smalls[i]` 出现的所有位置。
 
 ## 解题思路
 

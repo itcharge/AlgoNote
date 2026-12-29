@@ -9,7 +9,7 @@
 
 ## 题目大意
 
-给定一个嵌套的整数列表 `nestedList` 。列表中元素类型为 NestedInteger 类。每个元素（NestedInteger 对象）要么是一个整数，要么是一个列表；该列表的元素也可能是整数或者是其他列表。
+**描述**：给定一个嵌套的整数列表 `nestedList` 。列表中元素类型为 NestedInteger 类。每个元素（NestedInteger 对象）要么是一个整数，要么是一个列表；该列表的元素也可能是整数或者是其他列表。
 
 NestedInteger 类提供了三个方法：
 
@@ -17,7 +17,7 @@ NestedInteger 类提供了三个方法：
 - `getInteger()` ，如果当前存储的元素是 int 型的，那么返回当前的结果 int，否则调用会失败；
 - `getList()`，如果当前存储的元素是 `List<NestedInteger>` 型的，那么返回该 List，否则调用会失败。
 
-要求：实现一个迭代器将其扁平化，使之能够遍历这个列表中的所有整数。
+**要求**：实现一个迭代器将其扁平化，使之能够遍历这个列表中的所有整数。
 
 实现扁平迭代器类 NestedIterator：
 

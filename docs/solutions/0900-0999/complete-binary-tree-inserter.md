@@ -9,7 +9,7 @@
 
 ## 题目大意
 
-要求：设计一个用完全二叉树初始化的数据结构 `CBTInserter`，并支持以下几种操作：
+**要求**：设计一个用完全二叉树初始化的数据结构 `CBTInserter`，并支持以下几种操作：
 
 - `CBTInserter(TreeNode root)` 使用根节点为 `root` 的给定树初始化该数据结构；
 - `CBTInserter.insert(int v)`  向树中插入一个新节点，节点类型为 `TreeNode`，值为 `v`。使树保持完全二叉树的状态，并返回插入的新节点的父节点的值；

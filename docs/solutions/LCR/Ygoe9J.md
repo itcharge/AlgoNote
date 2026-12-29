@@ -9,11 +9,11 @@
 
 ## 题目大意
 
-给定一个无重复元素的正整数数组 `candidates` 和一个正整数 `target`。
+**描述**：给定一个无重复元素的正整数数组 `candidates` 和一个正整数 `target`。
 
-要求：找出 `candidates` 中所有可以使数字和为目标数 `target` 的唯一组合。
+**要求**：找出 `candidates` 中所有可以使数字和为目标数 `target` 的唯一组合。
 
-注意：数组 `candidates` 中的数字可以无限重复选取，且 `1 ≤ candidates[i] ≤ 200`。
+**说明**：数组 `candidates` 中的数字可以无限重复选取，且 `1 ≤ candidates[i] ≤ 200`。
 
 ## 解题思路
 

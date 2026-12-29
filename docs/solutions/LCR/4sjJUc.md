@@ -9,9 +9,9 @@
 
 ## 题目大意
 
-给定一个数组 `candidates` 和一个目标数 `target`。
+**描述**：给定一个数组 `candidates` 和一个目标数 `target`。
 
-要求：找出 `candidates` 中所有可以使数字和为目标数 `target` 的组合。
+**要求**：找出 `candidates` 中所有可以使数字和为目标数 `target` 的组合。
 
 数组 `candidates` 中的数字在每个组合中只能使用一次，且 `1 ≤ candidates[i] ≤ 50`。
 

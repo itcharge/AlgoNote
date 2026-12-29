@@ -9,9 +9,9 @@
 
 ## 题目大意
 
-给定一个二维矩阵 `matrix`。
+**描述**：给定一个二维矩阵 `matrix`。
 
-要求：满足以下多个请求：
+**要求**：满足以下多个请求：
 
 - ` def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:`计算以 `(row1, col1)` 为左上角、`(row2, col2)` 为右下角的子矩阵中各个元素的和。
 - `def __init__(self, matrix: List[List[int]]):` 对二维矩阵 `matrix` 进行初始化操作。
