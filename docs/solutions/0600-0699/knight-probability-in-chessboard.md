@@ -13,7 +13,7 @@
 
 象棋骑士有 `8` 种可能的走法，如下图所示。每次移动在基本方向上是两个单元格，然后在正交方向上是一个单元格。
 
-![象棋骑士的 8 种可能走法](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/10/12/knight.png)
+![题面图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/10/12/knight.png)
 
 每次骑士要移动时，它都会随机从 `8` 种可能的移动中选择一种（即使棋子会离开棋盘），然后移动到那里。骑士继续移动，直到它走了 `k` 步或离开了棋盘。
 

@@ -40,7 +40,7 @@
 
 - 示例 1：
 
-![示例 1 图示：pick 与其余方法的操作序列](https://assets.leetcode.com/uploads/2021/07/24/lc-pickrandomrec.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/07/24/lc-pickrandomrec.jpg)
 
 ```python
 输入: 

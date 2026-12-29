@@ -30,7 +30,7 @@
 - 示例 1：
 
 ```python
-![示例 1 图示：3 个房子、可选的水井与管道连接](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/08/23/1359_ex1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/08/23/1359_ex1.png)
 
 输入：n = 3, wells = [1,2,2], pipes = [[1,2,1],[2,3,1]]
 输出：3

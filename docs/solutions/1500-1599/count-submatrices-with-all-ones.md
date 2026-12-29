@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：mat = [[1,0,1],[1,1,0],[1,1,0]]](https://assets.leetcode.com/uploads/2021/10/27/ones1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/10/27/ones1-grid.jpg)
 
 ```python
 输入：mat = [[1,0,1],[1,1,0],[1,1,0]]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：mat = [[0,1,1,0],[0,1,1,1],[1,1,1,0]]](https://assets.leetcode.com/uploads/2021/10/27/ones2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/10/27/ones2-grid.jpg)
 
 ```python
 输入：mat = [[0,1,1,0],[0,1,1,1],[1,1,1,0]]

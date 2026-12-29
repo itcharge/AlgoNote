@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/binarysearchtree_improved.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/binarysearchtree_improved.png)
 
 ```python
 输入: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8

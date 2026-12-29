@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：radius = 1, xCenter = 0, yCenter = 0, x1 = 1, y1 = -1, x2 = 3, y2 = 1](https://assets.leetcode.com/uploads/2020/02/20/sample_4_1728.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/02/20/sample_4_1728.png)
 
 ```python
 输入：radius = 1, xCenter = 0, yCenter = 0, x1 = 1, y1 = -1, x2 = 3, y2 = 1
@@ -38,7 +38,7 @@
 
 - 示例 3：
 
-![示例 3 图示：radius = 1, xCenter = 0, yCenter = 0, x1 = -1, y1 = 0, x2 = 0, y2 = 1](https://assets.leetcode.com/uploads/2020/02/20/sample_2_1728.png)
+![示例 3 图示](https://assets.leetcode.com/uploads/2020/02/20/sample_2_1728.png)
 
 ```python
 输入：radius = 1, xCenter = 0, yCenter = 0, x1 = -1, y1 = 0, x2 = 0, y2 = 1

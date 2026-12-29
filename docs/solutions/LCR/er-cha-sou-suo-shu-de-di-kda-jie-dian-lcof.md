@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [7, 3, 9, 1, 5], cnt = 2](https://pic.leetcode.cn/1695101634-kzHKZW-image.png)
+![示例 1 图示](https://pic.leetcode.cn/1695101634-kzHKZW-image.png)
 
 ```python
 输入：root = [7, 3, 9, 1, 5], cnt = 2
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [10, 5, 15, 2, 7, null, 20, 1, null, 6, 8], cnt = 4](https://pic.leetcode.cn/1695101636-ESZtLa-image.png)
+![示例 2 图示](https://pic.leetcode.cn/1695101636-ESZtLa-image.png)
 
 ```python
 输入: root = [10, 5, 15, 2, 7, null, 20, 1, null, 6, 8], cnt = 4

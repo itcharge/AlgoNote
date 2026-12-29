@@ -41,7 +41,7 @@
 
 - 示例 1：
 
-![示例 1 图示：nums = [2,-1,1,2,2]](https://pic.leetcode.cn/1723688159-qYjpWT-image.png)
+![示例 1 图示](https://pic.leetcode.cn/1723688159-qYjpWT-image.png)
 
 ```python
 输入：nums = [2,-1,1,2,2]
@@ -52,7 +52,7 @@
 
 - 示例 2：
 
-![示例 2 图示：nums = [-1,-2,-3,-4,-5,6]](https://pic.leetcode.cn/1723688183-lRSkjp-image.png)
+![示例 2 图示](https://pic.leetcode.cn/1723688183-lRSkjp-image.png)
 
 ```python
 输入：nums = [-1,-2,-3,-4,-5,6]

@@ -33,7 +33,7 @@
 
 - 示例 1：
 
-![示例 1 图示：img1 = [[1,1,0],[0,1,0],[0,1,0]], img2 = [[0,0,0],[0,1,1],[0,0,1]]](https://assets.leetcode.com/uploads/2020/09/09/overlap1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/09/overlap1.jpg)
 
 ```python
 输入：img1 = [[1,1,0],[0,1,0],[0,1,0]], img2 = [[0,0,0],[0,1,1],[0,0,1]]
@@ -41,13 +41,13 @@
 解释：将 img1 向右移动 1 个单位，再向下移动 1 个单位。
 ```
 
-![示例 1 图示：img1 与 img2 相对平移的过程](https://assets.leetcode.com/uploads/2020/09/09/overlap_step1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/09/overlap_step1.jpg)
 
 ```python
 两个图像都具有 1 的位置的数目是 3（用红色标识）。
 ```
 
-![示例 1 图示：img1 与 img2 重叠后，3 个位置同时为 1（红色标出）](https://assets.leetcode.com/uploads/2020/09/09/overlap_step2.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/09/overlap_step2.jpg)
 
 
 - 示例 2：

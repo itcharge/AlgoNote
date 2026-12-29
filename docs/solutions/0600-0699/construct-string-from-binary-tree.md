@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4]](https://assets.leetcode.com/uploads/2021/05/03/cons1-tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/05/03/cons1-tree.jpg)
 
 ```python
 输入：root = [1,2,3,4]
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,2,3,null,4]](https://assets.leetcode.com/uploads/2021/05/03/cons2-tree.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/05/03/cons2-tree.jpg)
 
 ```python
 输入：root = [1,2,3,null,4]

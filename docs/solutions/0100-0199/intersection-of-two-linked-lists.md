@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2…](https://assets.leetcode.com/uploads/2018/12/13/160_example_1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2018/12/13/160_example_1.png)
 
 ```python
 输入：intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2, skipB = 3
@@ -41,7 +41,7 @@
 
 - 示例 2：
 
-![示例 2 图示：intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1](https://assets.leetcode.com/uploads/2021/03/05/160_example_2.png)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/05/160_example_2.png)
 
 ```python
 输入：intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1

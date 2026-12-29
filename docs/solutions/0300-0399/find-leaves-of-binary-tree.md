@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4,5]](https://assets.leetcode.com/uploads/2021/03/16/remleaves-tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/16/remleaves-tree.jpg)
 
 ```python
 输入：root = [1,2,3,4,5]

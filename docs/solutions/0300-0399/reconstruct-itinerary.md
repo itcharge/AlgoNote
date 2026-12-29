@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![示例 1 图示：tickets = [["MUC","LHR"],["JFK","MUC"],["SFO","SJC"],["LHR","SFO"]]](https://assets.leetcode.com/uploads/2021/03/14/itinerary1-graph.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/14/itinerary1-graph.jpg)
 
 ```python
 输入：tickets = [["MUC","LHR"],["JFK","MUC"],["SFO","SJC"],["LHR","SFO"]]
@@ -45,7 +45,7 @@
 
 - 示例 2：
 
-![示例 2 图示：5 张机票 tickets 构成的行程图](https://assets.leetcode.com/uploads/2021/03/14/itinerary2-graph.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/14/itinerary2-graph.jpg)
 
 ```python
 输入：tickets = [["JFK","SFO"],["JFK","ATL"],["SFO","ATL"],["ATL","JFK"],["ATL","SFO"]]

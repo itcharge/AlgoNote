@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [1,2,3,4]](https://pic.leetcode-cn.com/1626420311-PkUiGI-image.png)
+![示例 1 图示](https://pic.leetcode-cn.com/1626420311-PkUiGI-image.png)
 
 ```python
 输入：head = [1,2,3,4]
@@ -30,7 +30,7 @@
 
 - 示例 2：
 
-![示例 2 图示：head = [1,2,3,4,5]](https://pic.leetcode-cn.com/1626420320-YUiulT-image.png)
+![示例 2 图示](https://pic.leetcode-cn.com/1626420320-YUiulT-image.png)
 
 ```python
 输入：head = [1,2,3,4,5]

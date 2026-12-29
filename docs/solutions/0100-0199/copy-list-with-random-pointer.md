@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [[7,null],[13,0],[11,4],[10,2],[1,0]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e1.png)
 
 ```python
 输入：head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![示例 2 图示：head = [[1,1],[2,1]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e2.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e2.png)
 
 ```python
 输入：head = [[1,1],[2,1]]

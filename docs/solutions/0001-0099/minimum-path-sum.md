@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![示例 1 图示：grid = [[1,3,1],[1,5,1],[4,2,1]]](https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg)
 
 ```python
 输入：grid = [[1,3,1],[1,5,1],[4,2,1]]

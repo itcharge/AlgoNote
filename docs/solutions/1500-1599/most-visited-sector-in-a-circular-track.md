@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 4, rounds = [1,3,1,2]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/3rd45e.jpg)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/3rd45e.jpg)
 
 ```python
 输入：n = 4, rounds = [1,3,1,2]

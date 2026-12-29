@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [1,4,3,2,5,2], x = 3](https://assets.leetcode.com/uploads/2021/01/04/partition.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/01/04/partition.jpg)
 
 ```python
 输入：head = [1,4,3,2,5,2], x = 3

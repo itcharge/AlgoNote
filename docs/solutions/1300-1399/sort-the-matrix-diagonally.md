@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：mat = [[3,3,1,1],[2,2,1,2],[1,1,1,2]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/25/1482_example_1_2.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/25/1482_example_1_2.png)
 
 ```python
 输入：mat = [[3,3,1,1],[2,2,1,2],[1,1,1,2]]

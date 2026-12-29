@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![示例 1 图示：mat = [[1,2,3],[4,5,6],[7,8,9]]](https://assets.leetcode.com/uploads/2021/04/10/diag1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/04/10/diag1-grid.jpg)
 
 ```python
 输入：mat = [[1,2,3],[4,5,6],[7,8,9]]

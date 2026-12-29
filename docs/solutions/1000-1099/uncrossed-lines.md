@@ -16,7 +16,7 @@
 - `nums1[i] == nums2[j]`。
 - 绘制的直线不与其他任何直线相交。
 
-例如：![两个数组元素之间不相交的连线示例](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/04/28/142.png)
+例如：![题面图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/04/28/142.png)
 
 现在要求：计算出能绘制的最大直线数目。
 

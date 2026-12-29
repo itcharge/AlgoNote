@@ -17,7 +17,7 @@
 
 
 
-![示例 1 图示：root = [0,0,null,0,0]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/29/bst_cameras_01.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/29/bst_cameras_01.png)
 
 ```
 输入：[0,0,null,0,0]
@@ -27,7 +27,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [0,0,null,0,null,0,null,null,0]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/29/bst_cameras_02.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/29/bst_cameras_02.png)
 
 ```
 输入：[0,0,null,0,null,0,null,null,0]

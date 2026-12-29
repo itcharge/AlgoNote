@@ -47,7 +47,7 @@ $n$ 张多米诺骨牌排成一行，将每张多米诺骨牌垂直竖立。在�
 
 - 示例 2：
 
-![示例 2 图示：dominoes = ".L.R...LR..L.."](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/05/18/domino.png)
+![示例 2 图示](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/05/18/domino.png)
 
 ```python
 输入：dominoes = ".L.R...LR..L.."

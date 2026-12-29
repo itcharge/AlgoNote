@@ -33,7 +33,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [1,2,3], k = 5](https://assets.leetcode.com/uploads/2021/06/13/split1-lc.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/13/split1-lc.jpg)
 
 ```python
 输入：head = [1,2,3], k = 5
@@ -45,7 +45,7 @@
 
 - 示例 2：
 
-![示例 2 图示：head = [1,2,3,4,5,6,7,8,9,10], k = 3](https://assets.leetcode.com/uploads/2021/06/13/split2-lc.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/06/13/split2-lc.jpg)
 
 ```python
 输入：head = [1,2,3,4,5,6,7,8,9,10], k = 3

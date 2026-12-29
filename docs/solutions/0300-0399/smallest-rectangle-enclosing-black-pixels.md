@@ -41,7 +41,7 @@
 - 示例 1：
 
 ```python
-![示例 1 图示：像素网格 image，黑像素起点坐标为 x = 0, y = 2](https://assets.leetcode.com/uploads/2021/03/14/pixel-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/14/pixel-grid.jpg)
 
 输入：image = [["0","0","1","0"],["0","1","1","0"],["0","1","0","0"]], x = 0, y = 2
 输出：6

@@ -29,7 +29,7 @@
 输入：arr = [2,1,3,5,4,6,7], k = 2
 输出：5
 解释：一起看一下本场游戏每回合的情况：
-![示例 1 图示：每回合数组元素比较的过程](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/30/q-example.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/30/q-example.png)
 因此将进行 4 回合比赛，其中 5 是赢家，因为它连胜 2 回合。
 ```
 

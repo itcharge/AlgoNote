@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：grid = [[1,1,0,0,0],[1,1,0,0,0],[0,0,0,1,1],[0,0,0,1,1]]](https://assets.leetcode.com/uploads/2021/05/01/distinctisland1-1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/05/01/distinctisland1-1-grid.jpg)
 
 ```python
 输入: grid = [[1,1,0,0,0],[1,1,0,0,0],[0,0,0,1,1],[0,0,0,1,1]]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：grid = [[1,1,0,1,1],[1,0,0,0,0],[0,0,0,0,1],[1,1,0,1,1]]](https://assets.leetcode.com/uploads/2021/05/01/distinctisland1-2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/05/01/distinctisland1-2-grid.jpg)
 
 ```python
 输入: grid = [[1,1,0,1,1],[1,0,0,0,0],[0,0,0,0,1],[1,1,0,1,1]]

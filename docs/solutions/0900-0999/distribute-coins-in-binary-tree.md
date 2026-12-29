@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [3,0,0]](https://assets.leetcode.com/uploads/2019/01/18/tree1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2019/01/18/tree1.png)
 
 ```python
 输入：root = [3,0,0]
@@ -40,7 +40,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [0,3,0]](https://assets.leetcode.com/uploads/2019/01/18/tree2.png)
+![示例 2 图示](https://assets.leetcode.com/uploads/2019/01/18/tree2.png)
 
 ```python
 输入：root = [0,3,0]

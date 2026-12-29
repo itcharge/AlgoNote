@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![示例 1 图示：parent = [-1,0,0,1,1,2], s = "abacbe"](https://assets.leetcode.com/uploads/2022/03/25/testingdrawio.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2022/03/25/testingdrawio.png)
 
 ```python
 输入：parent = [-1,0,0,1,1,2], s = "abacbe"
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：parent = [-1,0,0,0], s = "aabc"](https://assets.leetcode.com/uploads/2022/03/25/graph2drawio.png)
+![示例 2 图示](https://assets.leetcode.com/uploads/2022/03/25/graph2drawio.png)
 
 ```python
 输入：parent = [-1,0,0,0], s = "aabc"

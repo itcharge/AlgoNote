@@ -26,9 +26,9 @@
 
 - 示例 1：
 
-![示例 1 图示：平面上的 5 个点 points](https://assets.leetcode.com/uploads/2020/08/26/d.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/08/26/d.png)
 
-![示例 1 图示：连接所有点的最小费用方案：各边费用 4、3、9、4，总计 20](https://assets.leetcode.com/uploads/2020/08/26/c.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/08/26/c.png)
 
 ```python
 输入：points = [[0,0],[2,2],[3,10],[5,2],[7,0]]

@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![示例 1 图示：mat = [[1,0,0],[0,0,1],[1,0,0]]](https://assets.leetcode.com/uploads/2021/12/23/special1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/12/23/special1.jpg)
 
 ```python
 输入：mat = [[1,0,0],[0,0,1],[1,0,0]]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![示例 2 图示：mat = [[1,0,0],[0,1,0],[0,0,1]]](https://assets.leetcode.com/uploads/2021/12/24/special-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/12/24/special-grid.jpg)
 
 ```python
 输入：mat = [[1,0,0],[0,1,0],[0,0,1]]

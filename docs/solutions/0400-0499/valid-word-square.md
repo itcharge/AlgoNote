@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：words = ["abcd","bnrt","crmy","dtye"]](https://assets.leetcode.com/uploads/2021/04/09/validsq1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/04/09/validsq1-grid.jpg)
 
 ```python
 输入: words = ["abcd","bnrt","crmy","dtye"]
@@ -44,7 +44,7 @@
 
 - 示例 2：
 
-![示例 2 图示：words = ["abcd","bnrt","crm","dt"]](https://assets.leetcode.com/uploads/2021/04/09/validsq2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/04/09/validsq2-grid.jpg)
 
 ```python
 输入: words = ["abcd","bnrt","crm","dt"]

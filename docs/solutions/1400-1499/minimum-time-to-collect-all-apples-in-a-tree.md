@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]]…](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/10/min_time_collect_apple_1.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/10/min_time_collect_apple_1.png)
 
 ```python
 输入：n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,true,false,true,true,false]
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]]…](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/10/min_time_collect_apple_2.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/10/min_time_collect_apple_2.png)
 
 ```python
 输入：n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,true,false,false,true,false]

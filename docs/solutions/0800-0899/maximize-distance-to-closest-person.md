@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：seats = [1,0,0,0,1,0,1]](https://assets.leetcode.com/uploads/2020/09/10/distance.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/10/distance.jpg)
 
 ```python
 输入：seats = [1,0,0,0,1,0,1]

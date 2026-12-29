@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4,5,6,7,8,9,10,11], n = 11, x = 3](https://assets.leetcode.com/uploads/2019/08/01/1480-binary-tree-coloring-game.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2019/08/01/1480-binary-tree-coloring-game.png)
 
 ```python
 输入：root = [1,2,3,4,5,6,7,8,9,10,11], n = 11, x = 3

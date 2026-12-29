@@ -31,7 +31,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [3,5,1,6,2,0,8,null,null,7,4]](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/07/01/sketch1.png)
+![示例 1 图示](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/07/01/sketch1.png)
 
 ```python
 输入：root = [3,5,1,6,2,0,8,null,null,7,4]

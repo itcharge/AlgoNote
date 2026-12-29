@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [5,2,-3]](https://assets.leetcode.com/uploads/2021/04/24/freq1-tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/04/24/freq1-tree.jpg)
 
 ```python
 输入: root = [5,2,-3]
@@ -36,7 +36,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [5,2,-5]](https://assets.leetcode.com/uploads/2021/04/24/freq2-tree.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/04/24/freq2-tree.jpg)
 
 ```python
 输入: root = [5,2,-5]

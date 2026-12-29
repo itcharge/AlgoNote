@@ -34,7 +34,7 @@ $m \times n$ 网格 $grid$ 中，每个单元格可以有以下三个值之一�
 
 - 示例 1：
 
-![示例 1 图示：grid = [[2,1,1],[1,1,0],[0,1,1]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/16/oranges.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/16/oranges.png)
 
 ```python
 输入：grid = [[2,1,1],[1,1,0],[0,1,1]]

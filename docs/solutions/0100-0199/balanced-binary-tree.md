@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [3,9,20,null,null,15,7]](https://assets.leetcode.com/uploads/2020/10/06/balance_1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/10/06/balance_1.jpg)
 
 ```python
 输入：root = [3,9,20,null,null,15,7]
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,2,2,3,3,null,null,4,4]](https://assets.leetcode.com/uploads/2020/10/06/balance_2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/10/06/balance_2.jpg)
 
 ```python
 输入：root = [1,2,2,3,3,null,null,4,4]

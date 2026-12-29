@@ -19,7 +19,7 @@
 
 设向量 P 为 `(x1, y1)` 向量，Q 为 `(x2, y2)`，则向量 P、Q 的叉积定义为：$P × Q = x_1y_2 - x_2y_1$，其几何意义表示为如果以向量 P 和向量 Q 为边构成一个平行四边形，那么这两个向量叉乘的模长与这个平行四边形的正面积相等。
 
-![向量 P、Q 的叉积等于它们所构成的平行四边形面积](https://img.geek-docs.com/mathematical-basis/linear-algebra/220px-Cross_product_parallelogram.png)
+![题面图示](https://img.geek-docs.com/mathematical-basis/linear-algebra/220px-Cross_product_parallelogram.png)
 
 - 如果 `P × Q = 0`，则 P 与 Q 共线，有可能同向，也有可能反向。
 - 如果 `P × Q > 0`，则 P 在 Q 的顺时针方向。

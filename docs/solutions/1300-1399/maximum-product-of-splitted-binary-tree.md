@@ -19,7 +19,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4,5,6]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/02/sample_1_1699.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/02/sample_1_1699.png)
 
 ```python
 输入：root = [1,2,3,4,5,6]
@@ -29,7 +29,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,null,2,3,4,null,null,5,6]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/02/sample_2_1699.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/02/sample_2_1699.png)
 
 ```python
 输入：root = [1,null,2,3,4,null,null,5,6]

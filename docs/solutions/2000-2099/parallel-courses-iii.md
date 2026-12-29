@@ -38,7 +38,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 3, relations = [[1,3],[2,3]], time = [3,2,5]](https://assets.leetcode.com/uploads/2021/10/07/ex1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/10/07/ex1.png)
 
 ```python
 输入：n = 3, relations = [[1,3],[2,3]], time = [3,2,5]
@@ -51,7 +51,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 5, relations = [[1,5],[2,5],[3,5],[3,4],[4,5]], time = [1,2,3,4,5]](https://assets.leetcode.com/uploads/2021/10/07/ex2.png)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/10/07/ex2.png)
 
 ```python
 输入：n = 5, relations = [[1,5],[2,5],[3,5],[3,4],[4,5]], time = [1,2,3,4,5]

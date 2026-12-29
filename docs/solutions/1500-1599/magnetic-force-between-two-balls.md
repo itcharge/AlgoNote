@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：position = [1,2,3,4,7], m = 3](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/16/q3v1.jpg)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/16/q3v1.jpg)
 
 ```python
 输入：position = [1,2,3,4,7], m = 3

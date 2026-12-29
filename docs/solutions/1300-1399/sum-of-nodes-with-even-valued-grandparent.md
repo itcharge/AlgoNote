@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/10/1473_ex1.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/10/1473_ex1.png)
 
 ```python
 输入：root = [6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]

@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 5](https://assets.leetcode.com/uploads/2021/04/09/arrangecoins1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/04/09/arrangecoins1-grid.jpg)
 
 ```python
 输入：n = 5
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 8](https://assets.leetcode.com/uploads/2021/04/09/arrangecoins2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/04/09/arrangecoins2-grid.jpg)
 
 ```python
 输入：n = 8

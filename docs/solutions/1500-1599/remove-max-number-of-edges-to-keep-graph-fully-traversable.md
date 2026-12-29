@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 4, edges = [[3,1,2],[3,2,3],[1,1,3],[1,2,4],[1,1,2],[2,3,4]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/06/5510ex1.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/06/5510ex1.png)
 
 ```python
 输入：n = 4, edges = [[3,1,2],[3,2,3],[1,1,3],[1,2,4],[1,1,2],[2,3,4]]
@@ -34,7 +34,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 4, edges = [[3,1,2],[3,2,3],[1,1,4],[2,1,4]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/06/5510ex2.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/06/5510ex2.png)
 
 ```python
 输入：n = 4, edges = [[3,1,2],[3,2,3],[1,1,4],[2,1,4]]

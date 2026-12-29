@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![示例 1 图示：ring = "godding", key = "gd"](https://assets.leetcode.com/uploads/2018/10/22/ring.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2018/10/22/ring.jpg)
 
 ```python
 输入: ring = "godding", key = "gd"

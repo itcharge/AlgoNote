@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：events = [[1,2],[2,3],[3,4]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/16/e1.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/16/e1.png)
 
 ```python
 输入：events = [[1,2],[2,3],[3,4]]

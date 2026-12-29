@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [2,3,1,3,1,null,1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/23/palindromic_paths_1.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/23/palindromic_paths_1.png)
 
 ```python
 输入：root = [2,3,1,3,1,null,1]
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [2,1,1,1,3,null,null,null,null,null,1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/23/palindromic_paths_2.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/23/palindromic_paths_2.png)
 
 ```python
 输入：root = [2,1,1,1,3,null,null,null,null,null,1]

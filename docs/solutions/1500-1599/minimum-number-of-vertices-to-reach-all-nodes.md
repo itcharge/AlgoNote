@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 6, edges = [[0,1],[0,2],[2,5],[3,4],[4,2]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5480e1.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5480e1.png)
 
 ```python
 输入：n = 6, edges = [[0,1],[0,2],[2,5],[3,4],[4,2]]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 5, edges = [[0,1],[2,1],[3,1],[1,4],[2,4]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5480e2.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5480e2.png)
 
 ```python
 输入：n = 5, edges = [[0,1],[2,1],[3,1],[1,4],[2,4]]

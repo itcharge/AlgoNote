@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![示例 1 图示：FindElements 的构造与 find 操作序列](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/16/untitled-diagram-4-1.jpg)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/16/untitled-diagram-4-1.jpg)
 
 ```python
 输入：
@@ -50,7 +50,7 @@ findElements.find(2); // return True
 
 - 示例 2：
 
-![示例 2 图示：FindElements 的构造与 find 操作序列](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/16/untitled-diagram-4.jpg)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/16/untitled-diagram-4.jpg)
 
 ```python
 输入：

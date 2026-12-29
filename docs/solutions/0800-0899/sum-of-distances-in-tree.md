@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]](https://assets.leetcode.com/uploads/2021/07/23/lc-sumdist1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/07/23/lc-sumdist1.jpg)
 
 ```python
 输入: n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]
@@ -40,7 +40,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 2, edges = [[1,0]]](https://assets.leetcode.com/uploads/2021/07/23/lc-sumdist3.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/07/23/lc-sumdist3.jpg)
 
 ```python
 输入: n = 2, edges = [[1,0]]

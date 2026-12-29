@@ -33,7 +33,7 @@
 
 - 示例 1：
 
-![示例 1 图示：grid = [[1,2],[3,4]]](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/02/shadow.png)
+![示例 1 图示](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/02/shadow.png)
 
 ```python
 输入：[[1,2],[3,4]]

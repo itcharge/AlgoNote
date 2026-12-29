@@ -23,7 +23,7 @@
 2. 原来的根节点变成新的右子节点
 3. 原来的右子节点变成新的左子节点
 
-![上下翻转二叉树：原左子节点变为新根，原根变为新右子节点，原右子节点变为新左子节点](https://assets.leetcode.com/uploads/2020/08/29/main.jpg)
+![题面图示](https://assets.leetcode.com/uploads/2020/08/29/main.jpg)
 
 上面的步骤逐层进行。题目数据保证每个右节点都有一个同级节点（即共享同一父节点的左节点）且不存在子节点。
 
@@ -38,7 +38,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4,5]](https://assets.leetcode.com/uploads/2020/08/29/updown.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/08/29/updown.jpg)
 
 ```python
 输入：root = [1,2,3,4,5]

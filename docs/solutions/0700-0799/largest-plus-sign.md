@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 5, mines = [[4, 2]]](https://assets.leetcode.com/uploads/2021/06/13/plus1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/13/plus1-grid.jpg)
 
 ```python
 输入: n = 5, mines = [[4, 2]]
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 1, mines = [[0, 0]]](https://assets.leetcode.com/uploads/2021/06/13/plus2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/06/13/plus2-grid.jpg)
 
 ```python
 输入: n = 1, mines = [[0, 0]]

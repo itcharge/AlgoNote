@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：board = [[0,1,1,0],[0,1,1,0],[1,0,0,1],[1,0,0,1]]](https://assets.leetcode.com/uploads/2021/06/29/chessboard1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/29/chessboard1-grid.jpg)
 
 ```python
 输入: board = [[0,1,1,0],[0,1,1,0],[1,0,0,1],[1,0,0,1]]
@@ -41,7 +41,7 @@
 
 - 示例 2：
 
-![示例 2 图示：board = [[0, 1], [1, 0]]](https://assets.leetcode.com/uploads/2021/06/29/chessboard2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/06/29/chessboard2-grid.jpg)
 
 ```python
 输入: board = [[0, 1], [1, 0]]

@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：grid = [[3,0,8,4],[2,4,5,7],[9,2,6,3],[0,3,1,0]]](https://assets.leetcode.com/uploads/2021/06/21/807-ex1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/21/807-ex1.png)
 
 ```python
 输入：grid = [[3,0,8,4],[2,4,5,7],[9,2,6,3],[0,3,1,0]]

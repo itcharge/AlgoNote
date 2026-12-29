@@ -15,7 +15,7 @@
 
 比如：链表 A 为 `[4, 1, 8, 4, 5]`，链表 B 为 `[5, 0, 1, 8, 4, 5]`。则如下图所示，两个链表相交的起始节点为 `8`，则输出结果为 `8`。
 
-![两个链表 A 与 B 相交于值为 8 的节点](https://assets.leetcode.com/uploads/2018/12/13/160_example_1.png)
+![题面图示](https://assets.leetcode.com/uploads/2018/12/13/160_example_1.png)
 
 
 

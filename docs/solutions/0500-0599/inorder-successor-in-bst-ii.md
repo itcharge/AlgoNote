@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：tree = [2,1,3], node = 1](https://assets.leetcode.com/uploads/2019/01/23/285_example_1.PNG)
+![示例 1 图示](https://assets.leetcode.com/uploads/2019/01/23/285_example_1.PNG)
 
 ```python
 输入：tree = [2,1,3], node = 1
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![示例 2 图示：tree = [5,3,6,2,4,null,null,1], node = 6](https://assets.leetcode.com/uploads/2019/01/23/285_example_2.PNG)
+![示例 2 图示](https://assets.leetcode.com/uploads/2019/01/23/285_example_2.PNG)
 
 ```python
 输入：tree = [5,3,6,2,4,null,null,1], node = 6

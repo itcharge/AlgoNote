@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]](https://assets.leetcode.com/uploads/2021/02/19/tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/02/19/tree.jpg)
 
 ```python
 输入: preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]

@@ -33,7 +33,7 @@
 
 - 示例 1：
 
-![示例 1 图示：positions = [[1,2],[2,3],[6,1]]](https://assets.leetcode.com/uploads/2021/04/28/fallingsq1-plane.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/04/28/fallingsq1-plane.jpg)
 
 ```python
 输入：positions = [[1,2],[2,3],[6,1]]

@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4,5,6]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/15/complete-binary-tree-1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/15/complete-binary-tree-1.png)
 
 ```python
 输入：root = [1,2,3,4,5,6]
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,2,3,4,5,null,7]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/15/complete-binary-tree-2.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/15/complete-binary-tree-2.png)
 
 ```python
 输入：root = [1,2,3,4,5,null,7]

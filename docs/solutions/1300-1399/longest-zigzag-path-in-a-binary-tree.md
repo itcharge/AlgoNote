@@ -17,7 +17,7 @@
 
 - 示例 1：
 
-![示例 1 图示：二叉树 root](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/07/sample_1_1702.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/07/sample_1_1702.png)
 
 ```python
 输入：root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1,null,1]
@@ -27,7 +27,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,1,1,null,1,null,null,1,1,null,1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/07/sample_2_1702.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/07/sample_2_1702.png)
 
 ```python
 输入：root = [1,1,1,null,1,null,null,1,1,null,1]

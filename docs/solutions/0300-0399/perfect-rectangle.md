@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![示例 1 图示：rectangles = [[1,1,3,3],[3,1,4,2],[3,2,4,4],[1,3,2,4],[2,3,3,4]]](https://assets.leetcode.com/uploads/2021/03/27/perectrec1-plane.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/27/perectrec1-plane.jpg)
 
 ```python
 输入：rectangles = [[1,1,3,3],[3,1,4,2],[3,2,4,4],[1,3,2,4],[2,3,3,4]]
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![示例 2 图示：rectangles = [[1,1,2,3],[1,3,2,4],[3,1,4,2],[3,2,4,4]]](https://assets.leetcode.com/uploads/2021/03/27/perfectrec2-plane.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/27/perfectrec2-plane.jpg)
 
 ```python
 输入：rectangles = [[1,1,2,3],[1,3,2,4],[3,1,4,2],[3,2,4,4]]
@@ -43,7 +43,7 @@
 
 - 示例 3：
 
-![示例 3 图示：rectangles = [[1,1,3,3],[3,1,4,2],[1,3,2,4],[2,2,4,4]]](https://assets.leetcode.com/uploads/2021/03/27/perfecrrec4-plane.jpg)
+![示例 3 图示](https://assets.leetcode.com/uploads/2021/03/27/perfecrrec4-plane.jpg)
 
 ```python
 输入：rectangles = [[1,1,3,3],[3,1,4,2],[1,3,2,4],[2,2,4,4]]

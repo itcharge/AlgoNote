@@ -29,7 +29,7 @@
 
 - 示例 2：
 
-![示例 2 图示：num_people = 4](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/16/5125_example_2.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/16/5125_example_2.png)
 
 ```python
 输入：num_people = 4

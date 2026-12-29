@@ -36,7 +36,7 @@ struct Node {
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,4,5,6,7]](https://assets.leetcode.com/uploads/2019/02/14/116_sample.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2019/02/14/116_sample.png)
 
 ```python
 输入：root = [1,2,3,4,5,6,7]

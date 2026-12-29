@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：path = "NES"](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/06/28/screen-shot-2020-06-10-at-123929-pm.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/06/28/screen-shot-2020-06-10-at-123929-pm.png)
 
 ```python
 输入：path = "NES"
@@ -34,7 +34,7 @@
 
 - 示例 2：
 
-![示例 2 图示：path = "NESWW"](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/06/28/screen-shot-2020-06-10-at-123843-pm.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/06/28/screen-shot-2020-06-10-at-123843-pm.png)
 
 ```python
 输入：path = "NESWW"

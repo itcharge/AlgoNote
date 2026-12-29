@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：4×5 字符矩阵 matrix](https://pic.leetcode.cn/1722912576-boIxpm-image.png)
+![示例 1 图示](https://pic.leetcode.cn/1722912576-boIxpm-image.png)
 
 ```python
 输入：matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]

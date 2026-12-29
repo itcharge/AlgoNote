@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![示例 1 图示：p = [1,2,3], q = [1,2,3]](https://assets.leetcode.com/uploads/2020/12/20/ex1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/12/20/ex1.jpg)
 
 ```python
 输入：p = [1,2,3], q = [1,2,3]
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![示例 2 图示：p = [1,2], q = [1,null,2]](https://assets.leetcode.com/uploads/2020/12/20/ex2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/12/20/ex2.jpg)
 
 ```python
 输入：p = [1,2], q = [1,null,2]

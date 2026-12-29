@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：customers = [8,3], boardingCost = 5, runningCost = 6](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/26/wheeldiagram12.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/26/wheeldiagram12.png)
 
 ```python
 输入：customers = [8,3], boardingCost = 5, runningCost = 6

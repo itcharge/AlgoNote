@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![示例 1 图示：s = "4(2(3)(1))(6(5))"](https://assets.leetcode.com/uploads/2020/09/02/butree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/02/butree.jpg)
 
 ```python
 输入： s = "4(2(3)(1))(6(5))"

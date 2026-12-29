@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 4, left = [4,3], right = [0,1]](https://assets.leetcode.com/uploads/2020/06/17/ants.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/06/17/ants.jpg)
 
 ```python
 输入：n = 4, left = [4,3], right = [0,1]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 7, left = [], right = [0,1,2,3,4,5,6,7]](https://assets.leetcode.com/uploads/2020/06/17/ants2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/06/17/ants2.jpg)
 
 ```python
 输入：n = 7, left = [], right = [0,1,2,3,4,5,6,7]

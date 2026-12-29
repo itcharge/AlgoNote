@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3](https://assets.leetcode.com/uploads/2020/10/05/mat.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/10/05/mat.jpg)
 
 ```python
 输入：matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![示例 2 图示：matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/11/25/mat2.jpg)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/11/25/mat2.jpg)
 
 ```python
 输入：matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13

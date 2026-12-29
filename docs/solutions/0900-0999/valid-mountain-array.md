@@ -18,7 +18,7 @@
 - $arr[0] < arr[1] < ... arr[i-1] < arr[i]$
 - $arr[i] > arr[i+1] > ... > arr[arr.length - 1]$
 
-![山脉数组示意：先严格递增到峰值 arr[i]，再严格递减](https://assets.leetcode.com/uploads/2019/10/20/hint_valid_mountain_array.png)
+![题面图示](https://assets.leetcode.com/uploads/2019/10/20/hint_valid_mountain_array.png)
 
 给定一个整数数组 $arr$。
 

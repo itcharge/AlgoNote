@@ -11,11 +11,11 @@
 
 **描述**：象棋骑士可以垂直移动两个方格，水平移动一个方格，或者水平移动两个方格，垂直移动一个方格（两者都形成一个 $L$ 的形状），如下图所示。
 
-![象棋骑士的 8 种 L 形走法](https://assets.leetcode.com/uploads/2020/08/18/chess.jpg)
+![题面图示](https://assets.leetcode.com/uploads/2020/08/18/chess.jpg)
 
 现在我们有一个象棋其实和一个电话垫，如下图所示，骑士只能站在一个数字单元格上（$0 \sim 9$）。
 
-![骑士可站立的电话拨号盘（数字 0~9）](https://assets.leetcode.com/uploads/2020/08/18/phone.jpg)
+![题面图示](https://assets.leetcode.com/uploads/2020/08/18/phone.jpg)
 
 现在给定一个整数 $n$。
 

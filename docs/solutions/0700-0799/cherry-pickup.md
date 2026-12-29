@@ -39,7 +39,7 @@
 
 - 示例 1：
 
-![示例 1 图示：grid = [[0,1,-1],[1,0,-1],[1,1,1]]](https://assets.leetcode.com/uploads/2020/12/14/grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/12/14/grid.jpg)
 
 ```python
 输入：grid = [[0,1,-1],[1,0,-1],[1,1,1]]

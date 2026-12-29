@@ -28,7 +28,7 @@
 输出：7
 ```
 
-![示例 1 图示：二叉树 [1,2,3,4,null,5,6,null,null,7]](https://assets.leetcode.com/uploads/2020/12/14/tree2.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/12/14/tree2.jpg)
 
 ## 解题思路
 

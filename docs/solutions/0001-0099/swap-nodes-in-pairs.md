@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [1,2,3,4]](https://assets.leetcode.com/uploads/2020/10/03/swap_ex1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/10/03/swap_ex1.jpg)
 
 ```python
 输入：head = [1,2,3,4]

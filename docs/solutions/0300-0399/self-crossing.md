@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![示例 1 图示：distance = [2,1,1,2]](https://assets.leetcode.com/uploads/2021/03/14/selfcross1-plane.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/14/selfcross1-plane.jpg)
 
 ```python
 输入：distance = [2,1,1,2]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：distance = [1,2,3,4]](https://assets.leetcode.com/uploads/2021/03/14/selfcross2-plane.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/14/selfcross2-plane.jpg)
 
 ```python
 输入：distance = [1,2,3,4]

@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：heights = [[1,2,2],[3,8,2],[5,3,5]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/10/25/ex1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/10/25/ex1.png)
 
 ```python
 输入：heights = [[1,2,2],[3,8,2],[5,3,5]]
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![示例 2 图示：heights = [[1,2,3],[3,8,4],[5,3,5]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/10/25/ex2.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/10/25/ex2.png)
 
 ```python
 输入：heights = [[1,2,3],[3,8,4],[5,3,5]]

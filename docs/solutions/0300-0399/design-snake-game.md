@@ -43,7 +43,7 @@
 
 - 示例 1：
 
-![示例 1 图示：SnakeGame 的操作序列与输出](https://assets.leetcode.com/uploads/2021/01/13/snake.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/01/13/snake.jpg)
 
 ```python
 输入：

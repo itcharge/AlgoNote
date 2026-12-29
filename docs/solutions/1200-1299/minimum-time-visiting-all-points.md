@@ -31,7 +31,7 @@
 
 - 示例 1：
 
-![示例 1 图示：points = [[1,1],[3,4],[-1,0]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/24/1626_example_1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/24/1626_example_1.png)
 
 ```python
 输入：points = [[1,1],[3,4],[-1,0]]

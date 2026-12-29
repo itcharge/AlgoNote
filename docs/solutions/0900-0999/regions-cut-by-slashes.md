@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![示例 1 图示：grid = [" /","/ "]](https://assets.leetcode.com/uploads/2018/12/15/1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2018/12/15/1.png)
 
 ```python
 输入：grid = [" /","/ "]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![示例 2 图示：由斜杠、反斜杠字符组成的 2×2 网格](https://assets.leetcode.com/uploads/2018/12/15/4.png)
+![示例 2 图示](https://assets.leetcode.com/uploads/2018/12/15/4.png)
 
 ```python
 输入：grid = ["/\\","\\/"]

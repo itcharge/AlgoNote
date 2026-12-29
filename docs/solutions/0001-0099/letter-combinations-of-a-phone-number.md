@@ -11,7 +11,7 @@
 
 **描述**：给定一个只包含数字 2~9 的字符串 `digits`。给出数字到字母的映射如下（与电话按键相同）。注意 $1$ 不对应任何字母。
 
-![电话九宫格键盘：数字 2~9 到字母的映射](https://assets.leetcode-cn.com/aliyun-lc-upload/original_images/17_telephone_keypad.png)
+![题面图示](https://assets.leetcode-cn.com/aliyun-lc-upload/original_images/17_telephone_keypad.png)
 
 **要求**：返回字符串 `digits` 在九宫格键盘上所能表示的所有字母组合。答案可以按 「任意顺序」返回。
 

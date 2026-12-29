@@ -11,7 +11,7 @@
 
 **描述**：给定一个整数 $n$，代表一根长度为 $n$ 个单位的木根，木棍从 $0 \sim n$ 标记了若干位置。例如，长度为 $6$ 的棍子可以标记如下：
 
-![长度为 6 的木棍及其切割位置标记](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/08/09/statement.jpg)
+![题面图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/08/09/statement.jpg)
 
 再给定一个整数数组 $cuts$，其中 $cuts[i]$ 表示需要将棍子切开的位置。
 
@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 7, cuts = [1,3,4,5]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/08/09/e1.jpg)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/08/09/e1.jpg)
 
 ```python
 输入：n = 7, cuts = [1,3,4,5]
@@ -41,7 +41,7 @@
 第一次切割长度为 7 的棍子，成本为 7 。第二次切割长度为 6 的棍子（即第一次切割得到的第二根棍子），第三次切割为长度 4 的棍子，最后切割长度为 3 的棍子。总成本为 7 + 6 + 4 + 3 = 20 。而将切割顺序重新排列为 [3, 5, 1, 4] 后，总成本 = 16（如示例图中 7 + 4 + 3 + 2 = 16）。
 ```
 
-![示例 1 图示：长度为 7 的木棍按不同顺序切割的过程，cuts = [1,3,4,5]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/08/09/e11.jpg)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/08/09/e11.jpg)
 
 - 示例 2：
 

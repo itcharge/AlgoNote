@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![示例 1 图示：isConnected = [[1,1,0],[1,1,0],[0,0,1]]](https://assets.leetcode.com/uploads/2020/12/24/graph1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/12/24/graph1.jpg)
 
 ```python
 输入：isConnected = [[1,1,0],[1,1,0],[0,0,1]]
@@ -43,7 +43,7 @@
 
 - 示例 2：
 
-![示例 2 图示：isConnected = [[1,0,0],[0,1,0],[0,0,1]]](https://assets.leetcode.com/uploads/2020/12/24/graph2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/12/24/graph2.jpg)
 
 ```python
 输入：isConnected = [[1,0,0],[0,1,0],[0,0,1]]

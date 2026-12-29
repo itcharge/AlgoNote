@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root1 = [2,1,4], root2 = [1,0,3]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/12/29/q2-e1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/12/29/q2-e1.png)
 
 ```python
 输入：root1 = [2,1,4], root2 = [1,0,3]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root1 = [1,null,8], root2 = [8,1]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/12/29/q2-e5-.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/12/29/q2-e5-.png)
 
 ```python
 输入：root1 = [1,null,8], root2 = [8,1]

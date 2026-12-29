@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![示例 1 图示：m = 3, n = 3, positions = [[0,0],[0,1],[1,2],[2,1]]](https://assets.leetcode.com/uploads/2021/03/10/tmp-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/10/tmp-grid.jpg)
 
 ```python
 输入：m = 3, n = 3, positions = [[0,0],[0,1],[1,2],[2,1]]

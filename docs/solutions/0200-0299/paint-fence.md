@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 3, k = 2](https://assets.leetcode.com/uploads/2021/02/28/paintfenceex1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/02/28/paintfenceex1.png)
 
 ```python
 输入：n = 3, k = 2

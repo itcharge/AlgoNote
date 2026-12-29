@@ -31,7 +31,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [4,2,5,1,3]，目标值 = 3.714286，且 k = 2](https://assets.leetcode.com/uploads/2021/03/12/closest1-1-tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/12/closest1-1-tree.jpg)
 
 ```python
 输入: root = [4,2,5,1,3]，目标值 = 3.714286，且 k = 2

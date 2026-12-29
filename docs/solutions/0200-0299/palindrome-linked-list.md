@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [1,2,2,1]](https://assets.leetcode.com/uploads/2021/03/03/pal1linked-list.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/03/pal1linked-list.jpg)
 
 ```python
 输入：head = [1,2,2,1]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：head = [1,2]](https://assets.leetcode.com/uploads/2021/03/03/pal2linked-list.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/03/pal2linked-list.jpg)
 
 ```python
 输入：head = [1,2]

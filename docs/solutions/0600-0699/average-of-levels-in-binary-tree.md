@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [3,9,20,null,null,15,7]](https://assets.leetcode.com/uploads/2021/03/09/avg1-tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/09/avg1-tree.jpg)
 
 ```python
 输入：root = [3,9,20,null,null,15,7]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [3,9,20,15,7]](https://assets.leetcode.com/uploads/2021/03/09/avg2-tree.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/09/avg2-tree.jpg)
 
 ```python
 输入：root = [3,9,20,15,7]

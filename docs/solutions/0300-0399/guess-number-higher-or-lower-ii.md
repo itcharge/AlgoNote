@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 10](https://assets.leetcode.com/uploads/2020/09/10/graph.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/10/graph.png)
 
 ```python
 输入：n = 10

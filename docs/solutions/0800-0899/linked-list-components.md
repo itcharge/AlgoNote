@@ -31,7 +31,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [0,1,2,3], nums = [0,1,3]](https://assets.leetcode.com/uploads/2021/07/22/lc-linkedlistcom1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/07/22/lc-linkedlistcom1.jpg)
 
 ```python
 输入: head = [0,1,2,3], nums = [0,1,3]
@@ -41,7 +41,7 @@
 
 - 示例 2：
 
-![示例 2 图示：head = [0,1,2,3,4], nums = [0,3,1,4]](https://assets.leetcode.com/uploads/2021/07/22/lc-linkedlistcom2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/07/22/lc-linkedlistcom2.jpg)
 
 ```python
 输入: head = [0,1,2,3,4], nums = [0,3,1,4]

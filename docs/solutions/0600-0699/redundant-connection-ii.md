@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![示例 1 图示：edges = [[1,2],[1,3],[2,3]]](https://assets.leetcode.com/uploads/2020/12/20/graph1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/12/20/graph1.jpg)
 
 ```python
 输入：edges = [[1,2],[1,3],[2,3]]
@@ -43,7 +43,7 @@
 
 - 示例 2：
 
-![示例 2 图示：edges = [[1,2],[2,3],[3,4],[4,1],[1,5]]](https://assets.leetcode.com/uploads/2020/12/20/graph2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/12/20/graph2.jpg)
 
 ```python
 输入：edges = [[1,2],[2,3],[3,4],[4,1],[1,5]]

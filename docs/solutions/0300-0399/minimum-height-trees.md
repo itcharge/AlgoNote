@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：n = 4, edges = [[1,0],[1,2],[1,3]]](https://assets.leetcode.com/uploads/2020/09/01/e1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/01/e1.jpg)
 
 ```python
 输入：n = 4, edges = [[1,0],[1,2],[1,3]]
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![示例 2 图示：n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]](https://assets.leetcode.com/uploads/2020/09/01/e2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/09/01/e2.jpg)
 
 ```python
 输入：n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]

@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,2,3,null,4], distance = 3](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/26/e1.jpg)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/26/e1.jpg)
 
 ```python
 输入：root = [1,2,3,null,4], distance = 3
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,2,3,4,5,6,7], distance = 3](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/26/e2.jpg)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/26/e2.jpg)
 
 ```python
 输入：root = [1,2,3,4,5,6,7], distance = 3

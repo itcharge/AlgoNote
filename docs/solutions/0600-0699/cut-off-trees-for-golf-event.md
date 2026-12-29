@@ -39,7 +39,7 @@
 
 - 示例 1：
 
-![示例 1 图示：forest = [[1,2,3],[0,0,4],[7,6,5]]](https://assets.leetcode.com/uploads/2020/11/26/trees1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/11/26/trees1.jpg)
 
 ```python
 输入：forest = [[1,2,3],[0,0,4],[7,6,5]]
@@ -49,7 +49,7 @@
 
 - 示例 2：
 
-![示例 2 图示：forest = [[1,2,3],[0,0,0],[7,6,5]]](https://assets.leetcode.com/uploads/2020/11/26/trees2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/11/26/trees2.jpg)
 
 ```python
 输入：forest = [[1,2,3],[0,0,0],[7,6,5]]

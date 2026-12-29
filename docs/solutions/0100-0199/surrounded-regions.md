@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：4×4 棋盘 board](https://assets.leetcode.com/uploads/2021/02/19/xogrid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/02/19/xogrid.jpg)
 
 ```python
 输入：board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]]

@@ -36,7 +36,7 @@
 - 示例 1：
 
 ```python
-![示例 1 图示：地下城网格 dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]]](https://assets.leetcode.com/uploads/2021/03/13/dungeon-grid-1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/13/dungeon-grid-1.jpg)
 
 输入：dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]]
 输出：7

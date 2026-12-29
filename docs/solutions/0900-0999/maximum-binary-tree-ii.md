@@ -42,9 +42,9 @@
 
 - 示例 1：
 
-![示例 1 图示：插入 val = 5 前的最大二叉树 root = [4,1,3,null,null,2]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-1-1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-1-1.png)
 
-![示例 1 图示：插入 5 后的最大二叉树 [5,4,null,1,3,null,null,2]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-1-2.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-1-2.png)
 
 ```python
 输入：root = [4,1,3,null,null,2], val = 5
@@ -54,9 +54,9 @@
 
 - 示例 2：
 
-![示例 2 图示：插入 val = 3 前的最大二叉树 root = [5,2,4,null,1]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-2-1.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-2-1.png)
 
-![示例 2 图示：插入 3 后的最大二叉树 [5,2,4,null,1,null,3]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-2-2.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/02/23/maximum-binary-tree-2-2.png)
 
 ```python
 输入：root = [5,2,4,null,1], val = 3

@@ -24,7 +24,7 @@
 
 示例：
 
-![示例图示：图 A 为建筑物的位置与高度，图 B 为形成的天际线与关键点](https://assets.leetcode.com/uploads/2020/12/01/merged.jpg)
+![题面图示](https://assets.leetcode.com/uploads/2020/12/01/merged.jpg)
 
 - 图 A 显示输入的所有建筑物的位置和高度。
 - 图 B 显示由这些建筑物形成的天际线。图 B 中的红点表示输出列表中的关键点。

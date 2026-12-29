@@ -43,7 +43,7 @@ class Node {
 2. 如果当前网格的值不同，将 $isLeaf$ 设为 False，将 $val$ 设为任意值，然后如下图所示，将当前网格划分为四个子网格。
 3. 使用适当的子网格递归每个子节点。
 
-![网格四叉树划分示意：当前网格值不同时划分为四个子网格](https://assets.leetcode.com/uploads/2020/02/11/new_top.png)
+![题面图示](https://assets.leetcode.com/uploads/2020/02/11/new_top.png)
 
 **说明**：
 
@@ -58,9 +58,9 @@ class Node {
 
 - 示例 1：
 
-![示例 1 图示：四叉树 quadTree1](https://assets.leetcode.com/uploads/2020/02/11/qt1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/02/11/qt1.png)
 
-![示例 1 图示：四叉树 quadTree2](https://assets.leetcode.com/uploads/2020/02/11/qt2.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/02/11/qt2.png)
 
 ```python
 输入：quadTree1 = [[0,1],[1,1],[1,1],[1,0],[1,0]]
@@ -71,7 +71,7 @@ class Node {
 注意，我们展示的二进制矩阵仅仅是为了更好地说明题意，你无需构造二进制矩阵来获得结果四叉树。
 ```
 
-![示例 1 图示：两棵四叉树按位或运算结果对应的四叉树](https://assets.leetcode.com/uploads/2020/02/11/qtr.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/02/11/qtr.png)
 
 - 示例 2：
 

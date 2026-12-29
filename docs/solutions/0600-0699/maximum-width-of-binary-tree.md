@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [1,3,2,5,3,null,9]](https://assets.leetcode.com/uploads/2021/05/03/width1-tree.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/05/03/width1-tree.jpg)
 
 ```python
 输入：root = [1,3,2,5,3,null,9]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![示例 2 图示：root = [1,3,2,5,null,null,9,6,null,7]](https://assets.leetcode.com/uploads/2022/03/14/maximum-width-of-binary-tree-v3.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2022/03/14/maximum-width-of-binary-tree-v3.jpg)
 
 ```python
 输入：root = [1,3,2,5,null,null,9,6,null,7]

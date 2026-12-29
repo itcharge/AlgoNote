@@ -20,7 +20,7 @@
 
 - 示例 1：
 
-![示例 1 图示：tree = [7,4,3,null,null,6,19], target = 3](https://assets.leetcode.com/uploads/2020/02/21/e1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/02/21/e1.png)
 
 ```python
 输入: tree = [7,4,3,null,null,6,19], target = 3
@@ -30,7 +30,7 @@
 
 - 示例 2：
 
-![示例 2 图示：tree = [7], target = 7](https://assets.leetcode.com/uploads/2020/02/21/e2.png)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/02/21/e2.png)
 
 ```python
 输入: tree = [7], target =  7

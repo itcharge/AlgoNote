@@ -38,7 +38,7 @@
 
 - 示例 1：
 
-![示例 1 图示：board = ["O "," "," "]](https://assets.leetcode.com/uploads/2021/05/15/tictactoe1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/05/15/tictactoe1-grid.jpg)
 
 ```python
 输入：board = ["O  ","   ","   "]
@@ -48,7 +48,7 @@
 
 - 示例 2：
 
-![示例 2 图示：board = ["XOX"," X "," "]](https://assets.leetcode.com/uploads/2021/05/15/tictactoe2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/05/15/tictactoe2-grid.jpg)
 
 ```python
 输入：board = ["XOX"," X ","   "]

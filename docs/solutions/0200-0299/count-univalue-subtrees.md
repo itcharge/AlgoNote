@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [5,1,5,5,5,null,5]](https://assets.leetcode.com/uploads/2020/08/21/unival_e1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/08/21/unival_e1.jpg)
 
 ```python
 输入：root = [5,1,5,5,5,null,5]

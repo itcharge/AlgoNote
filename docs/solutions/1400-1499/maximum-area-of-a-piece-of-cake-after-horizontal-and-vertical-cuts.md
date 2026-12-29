@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：h = 5, w = 4, horizontalCuts = [1,2,4], verticalCuts = [1,3]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/leetcode_max_area_2.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/leetcode_max_area_2.png)
 
 ```python
 输入：h = 5, w = 4, horizontalCuts = [1,2,4], verticalCuts = [1,3]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：h = 5, w = 4, horizontalCuts = [3,1], verticalCuts = [1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/leetcode_max_area_3.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/leetcode_max_area_3.png)
 
 ```python
 输入：h = 5, w = 4, horizontalCuts = [3,1], verticalCuts = [1]

@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：p = 2, q = 1](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/06/18/reflection.png)
+![示例 1 图示](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/06/18/reflection.png)
 
 ```python
 输入：p = 2, q = 1

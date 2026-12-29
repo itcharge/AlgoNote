@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![示例 1 图示：edges = [[0,1],[0,2]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/10/31/1397_example_1.png)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/10/31/1397_example_1.png)
 
 ```python
 输入：edges = [[0,1],[0,2]]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![示例 2 图示：edges = [[0,1],[1,2],[2,3],[1,4],[4,5]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/10/31/1397_example_2.png)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/10/31/1397_example_2.png)
 
 ```python
 输入：edges = [[0,1],[1,2],[2,3],[1,4],[4,5]]

@@ -29,7 +29,7 @@
 解释：如下图所示，4 皇后问题存在两个不同的解法。
 ```
 
-![示例 1 图示：4 皇后问题的两种不同解法](https://assets.leetcode.com/uploads/2020/11/13/queens.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/11/13/queens.jpg)
 
 ## 解题思路
 

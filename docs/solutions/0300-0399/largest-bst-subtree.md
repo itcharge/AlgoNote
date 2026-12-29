@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [10,5,15,1,8,null,7]](https://assets.leetcode.com/uploads/2020/10/17/tmp.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/10/17/tmp.jpg)
 
 ```python
 输入：root = [10,5,15,1,8,null,7]

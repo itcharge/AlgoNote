@@ -33,7 +33,7 @@
 
 - 示例 1：
 
-![示例 1 图示：matrix = [[1,0,1],[0,-2,3]], k = 2](https://assets.leetcode.com/uploads/2021/03/18/sum-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/18/sum-grid.jpg)
 
 ```python
 输入：matrix = [[1,0,1],[0,-2,3]], k = 2

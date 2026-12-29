@@ -33,7 +33,7 @@
 
 - 示例 1：
 
-![示例 1 图示：firstList = [[0,2],[5,10],[13,23],[24,25]]…](https://assets.leetcode.com/uploads/2019/01/30/interval1.png)
+![示例 1 图示](https://assets.leetcode.com/uploads/2019/01/30/interval1.png)
 
 ```python
 输入：firstList = [[0,2],[5,10],[13,23],[24,25]], secondList = [[1,5],[8,12],[15,24],[25,26]]

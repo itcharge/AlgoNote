@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![示例 1 图示：root = [5,3,6,2,4,null,7], key = 3](https://assets.leetcode.com/uploads/2020/09/04/del_node_1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/04/del_node_1.jpg)
 
 ```python
 输入：root = [5,3,6,2,4,null,7], key = 3

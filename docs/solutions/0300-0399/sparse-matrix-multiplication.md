@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：mat1 = [[1,0,0],[-1,0,3]], mat2 = [[7,0,0],[0,0,0],[0,0,1]]](https://assets.leetcode.com/uploads/2021/03/12/mult-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/12/mult-grid.jpg)
 
 ```python
 输入：mat1 = [[1,0,0],[-1,0,3]], mat2 = [[7,0,0],[0,0,0],[0,0,1]]

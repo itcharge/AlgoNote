@@ -37,7 +37,7 @@
 
 - 示例 1：
 
-![示例 1 图示：5×5 迷宫 maze、start 与 destination](https://assets.leetcode.com/uploads/2021/03/31/maze1-1-grid.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/31/maze1-1-grid.jpg)
 
 ```python
 输入: maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [4,4]
@@ -48,7 +48,7 @@
 
 - 示例 2：
 
-![示例 2 图示：5×5 迷宫 maze、start 与 destination](https://assets.leetcode.com/uploads/2021/03/31/maze1-2-grid.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2021/03/31/maze1-2-grid.jpg)
 
 ```python
 输入: maze = [[0,0,1,0,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,1,1],[0,0,0,0,0]], start = [0,4], destination = [3,2]

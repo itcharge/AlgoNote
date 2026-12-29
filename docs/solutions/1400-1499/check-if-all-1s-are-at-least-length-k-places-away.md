@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![示例 1 图示：nums = [1,0,0,0,1,0,0,1], k = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/03/sample_1_1791.png)
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/03/sample_1_1791.png)
 
 ```python
 输入：nums = [1,0,0,0,1,0,0,1], k = 2
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：nums = [1,0,0,1,0,1], k = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/03/sample_2_1791.png)
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/03/sample_2_1791.png)
 
 ```python
 输入：nums = [1,0,0,1,0,1], k = 2

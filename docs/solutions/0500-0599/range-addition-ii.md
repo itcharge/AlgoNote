@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![示例 1 图示：m = 3, n = 3，ops = [[2,2],[3,3]]](https://assets.leetcode.com/uploads/2020/10/02/ex1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/10/02/ex1.jpg)
 
 ```python
 输入: m = 3, n = 3，ops = [[2,2],[3,3]]

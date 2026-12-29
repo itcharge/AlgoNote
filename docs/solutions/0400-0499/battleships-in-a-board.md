@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![示例 1 图示：board = [["X",".",".","X"],[".",".",".","X"],[".",".",".","X"]]](https://pic.leetcode.cn/1719200420-KKnzye-image.png)
+![示例 1 图示](https://pic.leetcode.cn/1719200420-KKnzye-image.png)
 
 ```python
 输入：board = [["X",".",".","X"],[".",".",".","X"],[".",".",".","X"]]

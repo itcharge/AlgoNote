@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![示例 1 图示：cost = [[15, 96], [36, 2]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/09/20/ex1.jpg)
+![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/09/20/ex1.jpg)
 
 ```python
 输入：cost = [[15, 96], [36, 2]]
@@ -40,7 +40,7 @@
 
 - 示例 2：
 
-![示例 2 图示：cost = [[1, 3, 5], [4, 1, 1], [1, 5, 3]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/09/20/ex2.jpg)
+![示例 2 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/09/20/ex2.jpg)
 
 ```python
 输入：cost = [[1, 3, 5], [4, 1, 1], [1, 5, 3]]

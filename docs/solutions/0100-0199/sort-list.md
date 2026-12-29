@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![示例 1 图示：head = [4,2,1,3]](https://assets.leetcode.com/uploads/2020/09/14/sort_list_1.jpg)
+![示例 1 图示](https://assets.leetcode.com/uploads/2020/09/14/sort_list_1.jpg)
 
 ```python
 输入：head = [4,2,1,3]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![示例 2 图示：head = [-1,5,3,4,0]](https://assets.leetcode.com/uploads/2020/09/14/sort_list_2.jpg)
+![示例 2 图示](https://assets.leetcode.com/uploads/2020/09/14/sort_list_2.jpg)
 
 ```python
 输入：head = [-1,5,3,4,0]
