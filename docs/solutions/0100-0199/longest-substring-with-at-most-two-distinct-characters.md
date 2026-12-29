@@ -13,6 +13,8 @@
 
 ## 解题思路
 
+### 思路 1：滑动窗口
+
 使用滑动窗口来求解。
 
 left，right 指向字符串开始位置。
@@ -23,7 +25,7 @@ left，right 指向字符串开始位置。
 
 最后使用 max_count 来维护最长子串 t 的长度。
 
-## 代码
+### 思路 1：代码
 
 ```python
 import collections

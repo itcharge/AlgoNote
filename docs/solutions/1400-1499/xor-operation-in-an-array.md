@@ -54,9 +54,7 @@ $sumXor(x) = \begin{cases} \begin{array} \ x, & x = 4i, k \in Z \cr 1, & x = 4i+
 
 总结下来就是 `e = start & n & 1`。
 
-## 代码
-
-1. 模拟
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -67,7 +65,7 @@ class Solution:
         return ans
 ```
 
-2. 规律
+### 思路 2：代码
 
 ```python
 class Solution:

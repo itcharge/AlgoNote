@@ -15,6 +15,8 @@
 
 ## 解题思路
 
+### 思路 1：字典树
+
 如果字符串 `words[i] + words[j]` 能构成一个回文串，把 `words[i]` 分成 `words_left[i]` 和 `words_right[i]` 两部分。即 `words[i] + words[j] = words_left[i] + words_right[i] + words[j]`。则：
 
 - `words_right[i]` 本身是回文串，`words_left[i]` 和 `words[j]` 互为逆序。
@@ -29,7 +31,7 @@
 
 至于判断 `words[i][0:j+1]` 的逆序和 `words[i][j+1:]` 的逆序是否在单词列表中，以及获取 `words[i][0:j+1]` 的逆序和 `words[i][j+1:]` 的逆序所对应单词的索引下标可以通过构建字典树的方式获取。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Trie:

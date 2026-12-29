@@ -50,9 +50,7 @@
 提交代码中的最快代码是调用了 Python 的 heapq 库，或者 sort 方法。
 这样的确可以通过，但是不建议这样做。借用标准库实现，只能说对这个库的 API 和相关数据结构的用途相对熟悉，而不代表着掌握了这个数据结构。可以问问自己，如果换一种语言，自己还能不能实现对应的数据结构？刷题的本质目的是为了把算法学会学透，而不仅仅是调 API。
 
-## 代码
-
-1. 堆排序
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -93,7 +91,7 @@ class Solution:
         return nums[0]
 ```
 
-2. 快速排序
+### 思路 2：代码
 
 ```python
 import random
@@ -130,7 +128,7 @@ class Solution:
         return quickSort(nums, 0, len(nums)-1, k)
 ```
 
-3. 借用标准库
+### 思路 3：代码
 
 ```python
 class Solution:

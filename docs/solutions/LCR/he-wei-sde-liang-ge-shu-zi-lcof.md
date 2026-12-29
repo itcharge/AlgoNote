@@ -15,6 +15,8 @@
 
 ## 解题思路
 
+### 思路 1：双指针
+
 因为数组是升序的，可以使用双指针。`left`、`right` 分别指向数组首尾位置。
 
 - 计算 `sum = nums[left] + nums[right]`。
@@ -22,7 +24,7 @@
 - 如果 `sum < target`，则 `left` 进行右移。
 - 如果 `sum == target`，则返回 `[nums[left], nums[right]]`。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Solution:

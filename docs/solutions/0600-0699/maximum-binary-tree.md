@@ -19,13 +19,15 @@
 
 ## 解题思路
 
+### 思路 1：递归
+
 根据题意可知，数组中最大元素位置为根节点，最大元素位置左右部分可分别作为左右子树。则我们可以通过递归的方式构建最大二叉树。
 
 - 定义 left、right 分别表示当前数组的左右边界位置，定义 `max_value_index` 为当前数组中最大值位置。
 - 遍历当前数组，找到最大值位置 `max_value_index`，并建立根节点 `root`，将数组 `nums` 分为 `[left, max_value_index]` 和 `[max_value_index, right]` 两部分，并分别递归建树。
 - 将其赋值给 `root` 的左右子节点，最后返回 root 节点。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Solution:

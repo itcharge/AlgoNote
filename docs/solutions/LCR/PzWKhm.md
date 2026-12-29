@@ -15,6 +15,8 @@
 
 ## 解题思路
 
+### 思路 1：动态规划
+
 「[LCR 089. 打家劫舍](https://leetcode.cn/problems/Gu0c2T/)」的升级版。可以用动态规划来解决问题，关键点在于找到状态转移方程。
 
 先来考虑最简单的情况。
@@ -38,7 +40,7 @@
 
 $dp[i] = \begin{cases} nums[0], &  i = 0 \cr max( nums[0], nums[1]) & i = 1 \cr max( dp[i-2] + nums[i], dp[i-1]) & i \ge 2 \end{cases}$
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Solution:

@@ -47,9 +47,7 @@
 
 ![递归法反转链表](https://qcdn.itcharge.cn/images/20220111134246.svg)
 
-## 代码
-
-1. 迭代
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -64,7 +62,7 @@ class Solution:
         return pre
 ```
 
-2. 递归
+### 思路 2：代码
 
 ```python
 class Solution:

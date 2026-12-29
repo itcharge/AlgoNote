@@ -25,9 +25,7 @@
 
 利用这个位运算，不断的将 $n$ 中最低位的 $1$ 变为 $0$，直到 $n$ 变为 $0$ 即可，其变换次数就是我们要求的结果。
 
-## 代码
-
-1. 循环按位计算
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -39,7 +37,7 @@ class Solution:
         return ans
 ```
 
-2. 改进位运算
+### 思路 2：代码
 
 ```python
 class Solution:

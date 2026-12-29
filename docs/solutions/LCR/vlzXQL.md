@@ -15,6 +15,8 @@
 
 ## 解题思路
 
+### 思路 1：深度优先搜索
+
 在「[等式方程的可满足性](https://leetcode.cn/problems/satisfiability-of-equality-equations)」的基础上增加了倍数关系。在「[等式方程的可满足性](https://leetcode.cn/problems/satisfiability-of-equality-equations)」中我们处理传递关系使用了并查集，这道题也是一样，不过在使用并查集的同时还要维护倍数关系。
 
 举例说明：
@@ -44,7 +46,7 @@
     - 如果两个节点不属于同一集合，返回 `-1`。
     - 如果两个节点属于同一集合，则返回倍数关系。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class UnionFind:

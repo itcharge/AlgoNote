@@ -17,11 +17,13 @@
 
 ## 解题思路
 
+### 思路 1：回溯
+
 本题不能有重复组合，关键步骤在于去重。
 
 在回溯遍历的时候，下一层递归的 `start_index` 要从当前节点的后一位开始遍历，即 `i + 1` 位开始。而且统一递归层不能使用相同的元素，即需要增加一句判断 `if i > start_index and candidates[i] == candidates[i - 1]: continue`。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Solution:

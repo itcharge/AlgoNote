@@ -16,6 +16,8 @@
 
 ## 解题思路
 
+### 思路 1：双栈
+
 使用两个栈，inStack 用于输入，outStack 用于输出。
 
 - `appendTail` 操作：将元素压入 inStack 中
@@ -23,7 +25,7 @@
   - 先判断  `inStack` 和 `outStack` 是否都为空，如果都为空则说明队列中没有元素，直接返回 `-1`。
   - 如果 `outStack` 输出栈为空，将 `inStack` 输入栈元素依次取出，按顺序压入 `outStack` 栈。这样 `outStack` 栈的元素顺序和之前 `inStack` 元素顺序相反，`outStack` 顶层元素就是要取出的队头元素，将其移出，并返回该元素。如果 `outStack` 输出栈不为空，则直接取出顶层元素。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class CQueue:

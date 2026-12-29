@@ -15,17 +15,16 @@
 
 ## 解题思路
 
+### 思路 1：逐位移动
+
 先对两个数进行异或运算（相同位置上，值相同，结果为 0，值不同，结果为 1），用于记录 x 和 y 不同位置上的异同情况。
 
 然后再按位统计异或结果中 1 的位数。
 
 这里统计 1 的位数可以逐位移动，检查每一位是否为 1。
 
-也可以借助  $n \text{ \& } (n - 1)$  运算。这个运算刚好可以将 n 的二进制中最低位的 1 变为 0。
+### 思路 1：代码
 
-## 代码
-
-1. 逐位移动
 ```python
 class Solution:
     def hammingDistance(self, x: int, y: int) -> int:
@@ -38,7 +37,12 @@ class Solution:
         return distance
 ```
 
-2. $n \text{ \& } (n - 1)$  运算
+### 思路 2：$n \text{ \& } (n - 1)$ 运算
+
+也可以借助 $n \text{ \& } (n - 1)$ 运算。这个运算刚好可以将 n 的二进制中最低位的 1 变为 0。
+
+### 思路 2：代码
+
 ```python
 class Solution:
     def hammingDistance(self, x: int, y: int) -> int:

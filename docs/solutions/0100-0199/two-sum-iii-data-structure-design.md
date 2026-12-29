@@ -19,13 +19,15 @@
 
 ## 解题思路
 
+### 思路 1：哈希表
+
 使用哈希表存储数组元素值与元素频数的关系。哈希表中键值对信息为 number: count。count 为 number 在数组中的频数。
 
 - `add(number)` 函数中：在哈希表添加 number 与其频数之间的关系。
 - `find(number)` 函数中：遍历哈希表，对于每个 number，检测哈希表中是否存在 value - number，如果存在则终止循环并返回结果。
   - 如果 `number == value - number`，则判断哈希表中 number 的数目是否大于等于 2。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class TwoSum:

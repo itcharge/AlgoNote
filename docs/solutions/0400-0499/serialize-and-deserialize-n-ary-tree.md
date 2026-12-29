@@ -16,10 +16,12 @@
 
 ## 解题思路
 
+### 思路 1：深度优先搜索
+
 - 序列化：通过深度优先搜索的方式，递归遍历节点，以 `root.val`、`len(root.children)`、`root.children` 的顺序生成序列化结果，并用 `-` 链接，返回结果字符串。
 - 反序列化：先将字符串按 `-` 分割成数组。然后按照 `root.val`、`len(root.children)`、`root.children` 的顺序解码，并建立对应节点。最后返回根节点。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Codec:

@@ -20,11 +20,13 @@
 
 ## 解题思路
 
+### 思路 1：模拟
+
 思路很简单，初始答案 `res` 赋值为 `0`。
 
 然后遍历操作列表 `operations`，判断每一个操作 `operation` 的符号。如果操作中含有 `+`，则让答案加 `1`，否则，则让答案减 `1`。最后输出答案。
 
-## 代码
+### 思路 1：代码
 
 ```python
 def finalValueAfterOperations(self, operations):

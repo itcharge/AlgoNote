@@ -15,6 +15,8 @@
 
 ## 解题思路
 
+### 思路 1：动态规划
+
 动态规划求解。这道题是「[0123. 买卖股票的最佳时机 III](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iii/)」的升级版，不过思路一样
 
 最多可完成两笔交易意味着总共有三种情况：买卖一次，买卖两次，不买卖。
@@ -69,7 +71,7 @@
 
 所以最终答案为 `dp[size - 1][2 * k]`。`size` 为股票天数。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Solution:

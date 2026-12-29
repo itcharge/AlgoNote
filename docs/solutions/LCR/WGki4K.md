@@ -27,9 +27,7 @@
 
 注意：因为 Python 的整数没有位数限制，所以不能通过最高位确定正负。所以 Python 中负整数的补码会被当做正整数。所以在遍历到最后 `31` 位时进行 `ans -= (1 << 31)` 操作，目的是将负数的补码转换为「负号 + 原码」的形式。这样就可以正常识别二进制下的负数。参考：[Two's Complement Binary in Python? - Stack Overflow](https://stackoverflow.com/questions/12946116/twos-complement-binary-in-python/12946226)
 
-## 代码
-
-1. 哈希表
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -47,7 +45,7 @@ class Solution:
         return 0
 ```
 
-2. 位运算
+### 思路 2：代码
 
 ```python
 class Solution:

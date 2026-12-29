@@ -15,6 +15,8 @@
 
 ## 解题思路
 
+### 思路 1：动态规划
+
 可以用动态规划来解决问题，关键点在于找到状态转移方程。
 
 先考虑最简单的情况。假如只有一间房，则直接偷这间屋子就能偷到最高金额，即 `dp[0] = nums[i]`。假如只有两间房屋，那么就选择金额最大的那间屋进行偷窃，就可以偷到最高金额，即 `dp[1] = max(nums[0], nums[1])`。
@@ -30,7 +32,7 @@
 
 $dp[i] = \begin{cases} \begin{array} {**lr**}  nums[0] & i = 0 \cr max( nums[0], nums[1]) & i = 1 \cr max( dp[i-2] + nums[i], dp[i-1]) & i \ge 2 \end{array} \end{cases}$
 
-## 代码
+### 思路 1：代码
 
 ```python
 class Solution:

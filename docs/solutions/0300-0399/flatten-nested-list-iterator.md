@@ -27,9 +27,11 @@ NestedInteger 类提供了三个方法：
 
 ## 解题思路
 
+### 思路 1：栈迭代器
+
 初始化时不对元素进行预处理。而是将所有的 `NestedInteger` 逆序放到栈中，当需要展开的时候才进行展开。
 
-## 代码
+### 思路 1：代码
 
 ```python
 class NestedIterator:
