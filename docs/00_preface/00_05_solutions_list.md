@@ -1,4 +1,4 @@
-# LeetCode 题解（已完成 1619 道）
+# LeetCode 题解（已完成 1621 道）
 
 ### 第 1 ~ 99 题
 
@@ -1387,6 +1387,7 @@
 | :--- | :--- | :--- | :--- |
 | [1502. 判断能否形成等差数列](https://leetcode.cn/problems/can-make-arithmetic-progression-from-sequence/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/can-make-arithmetic-progression-from-sequence.md) | 数组、排序 | 简单 |
 | [1503. 所有蚂蚁掉下来前的最后一刻](https://leetcode.cn/problems/last-moment-before-all-ants-fall-out-of-a-plank/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/last-moment-before-all-ants-fall-out-of-a-plank.md) | 脑筋急转弯、数组、模拟 | 中等 |
+| [1504. 统计全 1 子矩形](https://leetcode.cn/problems/count-submatrices-with-all-ones/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/count-submatrices-with-all-ones.md) | 栈、数组、动态规划、矩阵、单调栈 | 中等 |
 | [1507. 转变日期格式](https://leetcode.cn/problems/reformat-date/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/reformat-date.md) | 字符串 | 简单 |
 | [1508. 子数组和排序后的区间和](https://leetcode.cn/problems/range-sum-of-sorted-subarray-sums/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/range-sum-of-sorted-subarray-sums.md) | 数组、双指针、二分查找、前缀和、排序 | 中等 |
 | [1509. 三次操作后最大值与最小值的最小差](https://leetcode.cn/problems/minimum-difference-between-largest-and-smallest-value-in-three-moves/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/minimum-difference-between-largest-and-smallest-value-in-three-moves.md) | 贪心、数组、排序 | 中等 |
@@ -1442,6 +1443,7 @@
 | [1582. 二进制矩阵中的特殊位置](https://leetcode.cn/problems/special-positions-in-a-binary-matrix/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/special-positions-in-a-binary-matrix.md) | 数组、矩阵 | 简单 |
 | [1583. 统计不开心的朋友](https://leetcode.cn/problems/count-unhappy-friends/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/count-unhappy-friends.md) | 数组、模拟 | 中等 |
 | [1584. 连接所有点的最小费用](https://leetcode.cn/problems/min-cost-to-connect-all-points/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/min-cost-to-connect-all-points.md) | 并查集、图、数组、最小生成树 | 中等 |
+| [1585. 检查字符串是否可以通过排序子字符串得到另一个字符串](https://leetcode.cn/problems/check-if-string-is-transformable-with-substring-sort-operations/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/check-if-string-is-transformable-with-substring-sort-operations.md) | 贪心、字符串、排序 | 困难 |
 | [1588. 所有奇数长度子数组的和](https://leetcode.cn/problems/sum-of-all-odd-length-subarrays/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/sum-of-all-odd-length-subarrays.md) | 数组、数学、前缀和 | 简单 |
 | [1589. 所有排列中的最大和](https://leetcode.cn/problems/maximum-sum-obtained-of-any-permutation/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/maximum-sum-obtained-of-any-permutation.md) | 贪心、数组、前缀和、排序 | 中等 |
 | [1590. 使数组和能被 P 整除](https://leetcode.cn/problems/make-sum-divisible-by-p/) | [题解](https://github.com/ITCharge/AlgoNote/tree/main/docs/solutions/1500-1599/make-sum-divisible-by-p.md) | 数组、哈希表、前缀和 | 中等 |
