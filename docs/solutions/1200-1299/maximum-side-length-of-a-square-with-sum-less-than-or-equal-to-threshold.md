@@ -117,7 +117,7 @@ class Solution:
 
 **第 3 步**：返回 $left$。
 
-#### 3. 代码
+### 思路 2：代码
 
 ```python
 class Solution:
@@ -150,7 +150,7 @@ class Solution:
         return left
 ```
 
-#### 4. 复杂度分析
+### 思路 2：复杂度分析
 
 - **时间复杂度**：$O(mn \times \log(\min(m, n)))$，二分需要 $O(\log(\min(m,n)))$ 次，每次 $check$ 需要 $O(mn)$ 时间。
 - **空间复杂度**：$O(mn)$。

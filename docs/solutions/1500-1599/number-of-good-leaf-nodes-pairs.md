@@ -66,13 +66,7 @@
 
 **第 3 步**：返回 $ans$。
 
-#### 3. 复杂度分析
-
-每个节点返回的列表长度不超过 $distance$（因为只保留 $\le distance$ 的）。所以合并操作 $O(distance^2)$。
-
-总时间复杂度 $O(n \times distance^2)$。由于 $distance \le 10$，可视为 $O(n)$。
-
-#### 4. 举例说明
+#### 3. 举例说明
 
 以 $root = [1,2,3,null,4], distance = 3$ 为例：
 
