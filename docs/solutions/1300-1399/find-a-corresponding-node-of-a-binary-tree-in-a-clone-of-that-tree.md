@@ -42,11 +42,9 @@
 
 ### 思路 1：DFS
 
-#### 1. 核心思想
-
 同时遍历 $original$ 和 $cloned$，对应位置保持同步。当在 $original$ 中找到 $target$ 时，返回 $cloned$ 中的对应节点。
 
-#### 2. 代码
+### 思路 1：代码
 
 ```python
 class Solution:
@@ -62,5 +60,6 @@ class Solution:
 ```
 
 ### 思路 1：复杂度分析
+
 - **时间复杂度**：$O(n)$。
 - **空间复杂度**：$O(h)$。

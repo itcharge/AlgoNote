@@ -44,11 +44,9 @@
 
 ### 思路 1：BFS
 
-#### 1. 核心思想
-
 BFS 搜索所有可达位置。从 $start$ 开始，每次可以跳 $+arr[pos]$ 或 $-arr[pos]$，在边界内且未访问则入队。
 
-#### 2. 代码
+### 思路 1：代码
 
 ```python
 from collections import deque
@@ -71,5 +69,6 @@ class Solution:
 ```
 
 ### 思路 1：复杂度分析
+
 - **时间复杂度**：$O(n)$。
 - **空间复杂度**：$O(n)$。
