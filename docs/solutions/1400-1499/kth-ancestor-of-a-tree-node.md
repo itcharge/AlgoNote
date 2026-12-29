@@ -41,12 +41,6 @@ treeAncestor.getKthAncestor(5, 2);  // 返回 0 ，它是 5 的祖父节点
 treeAncestor.getKthAncestor(6, 3);  // 返回 -1 因为不存在满足要求的祖先节点
 ```
 
-- 示例 2：
-
-```python
-输入：
-输出：
-```
 
 ## 解题思路
 

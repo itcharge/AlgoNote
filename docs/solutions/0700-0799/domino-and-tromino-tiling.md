@@ -33,7 +33,6 @@
 ![示例 1 图示](https://assets.leetcode.com/uploads/2021/07/15/lc-domino1.jpg)
 
 ```python
-示例 1:
 输入: n = 3
 输出: 5
 解释: 五种不同的方法如上所示。

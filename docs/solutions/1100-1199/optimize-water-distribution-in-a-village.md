@@ -29,9 +29,9 @@
 
 - 示例 1：
 
-```python
 ![示例 1 图示](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/08/23/1359_ex1.png)
 
+```python
 输入：n = 3, wells = [1,2,2], pipes = [[1,2,1],[2,3,1]]
 输出：3
 解释：最好的策略是在第一个房子里建造水井（成本为 1），然后将其他房子铺设管道连起来（成本为 2），所以总成本为 3。

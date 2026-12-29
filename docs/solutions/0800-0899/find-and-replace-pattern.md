@@ -31,8 +31,6 @@
 - 示例 1：
 
 ```python
-示例：
-
 输入：words = ["abc","deq","mee","aqq","dkd","ccc"], pattern = "abb"
 输出：["mee","aqq"]
 解释：

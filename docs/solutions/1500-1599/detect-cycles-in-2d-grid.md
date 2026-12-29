@@ -26,9 +26,11 @@
 ```python
 输入：grid = [["a","a","a","a"],["a","b","b","a"],["a","b","b","a"],["a","a","a","a"]]
 输出：true
-解释：如下图所示，有 2 个用不同颜色标出来的环：
-![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e11.png)
 ```
+
+解释：如下图所示，有 2 个用不同颜色标出来的环：
+
+![示例 1 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e11.png)
 
 - 示例 2：
 
@@ -37,9 +39,11 @@
 ```python
 输入：grid = [["c","c","c","a"],["c","d","c","c"],["c","c","e","c"],["f","c","c","c"]]
 输出：true
-解释：如下图所示，只有高亮所示的一个合法环：
-![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e22.png)
 ```
+
+解释：如下图所示，只有高亮所示的一个合法环：
+
+![示例 2 图示](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e22.png)
 
 ## 解题思路
 

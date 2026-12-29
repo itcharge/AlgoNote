@@ -35,9 +35,9 @@
 
 - 示例 1：
 
-```python
 ![示例 1 图示](https://assets.leetcode.com/uploads/2021/03/13/dungeon-grid-1.jpg)
 
+```python
 输入：dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]]
 输出：7
 解释：如果骑士遵循最佳路径：右 -> 右 -> 下 -> 下 ，则骑士的初始健康点数至少为 7 。

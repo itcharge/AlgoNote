@@ -48,12 +48,6 @@ stringIterator.next(); // 返回 "d"
 stringIterator.hasNext(); // 返回 True
 ```
 
-- 示例 2：
-
-```python
-输入：
-输出：
-```
 
 ## 解题思路
 

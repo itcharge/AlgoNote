@@ -20,8 +20,6 @@
 - 示例 1：
 
 ```python
-示例：
-
 输入：
 ["BrowserHistory","visit","visit","visit","back","back","forward","visit","forward","back","back"]
 [["leetcode.com"],["google.com"],["facebook.com"],["youtube.com"],[1],[1],[1],["linkedin.com"],[2],[2],[7]]

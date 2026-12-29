@@ -29,41 +29,34 @@ HTML 实体映射：
 输入：text = "&amp; is an HTML entity but &ambassador; is not."
 输出："& is an HTML entity but &ambassador; is not."
 解释：解析器把字符实体 &amp; 用 & 替换
-
-
-示例 2：
-
-
-输入：text = "and I quote: &quot;...&quot;"
-输出："and I quote: \"...\""
-
-
-示例 3：
-
-
-输入：text = "Stay home! Practice on Leetcode :)"
-输出："Stay home! Practice on Leetcode :)"
-
-
-示例 4：
-
-
-输入：text = "x &gt; y &amp;&amp; x &lt; y is always false"
-输出："x > y && x < y is always false"
-
-
-示例 5：
-
-
-输入：text = "leetcode.com&frasl;problemset&frasl;all"
-输出："leetcode.com/problemset/all"
 ```
 
 - 示例 2：
 
 ```python
-输入：
-输出：
+输入：text = "and I quote: &quot;...&quot;"
+输出："and I quote: \"...\""
+```
+
+- 示例 3：
+
+```python
+输入：text = "Stay home! Practice on Leetcode :)"
+输出："Stay home! Practice on Leetcode :)"
+```
+
+- 示例 4：
+
+```python
+输入：text = "x &gt; y &amp;&amp; x &lt; y is always false"
+输出："x > y && x < y is always false"
+```
+
+- 示例 5：
+
+```python
+输入：text = "leetcode.com&frasl;problemset&frasl;all"
+输出："leetcode.com/problemset/all"
 ```
 
 ## 解题思路

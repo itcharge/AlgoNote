@@ -49,12 +49,6 @@ peekingIterator.next();    // 返回 3 ，指针移动到下一个元素 [1,2,3]
 peekingIterator.hasNext(); // 返回 False
 ```
 
-- 示例 2：
-
-```python
-输入：
-输出：
-```
 
 ## 解题思路
 

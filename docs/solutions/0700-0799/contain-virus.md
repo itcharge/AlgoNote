@@ -38,12 +38,17 @@
 ```python
 输入: isInfected = [[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0]]
 输出: 10
-解释:一共有两块被病毒感染的区域。
-在第一天，添加 5 墙隔离病毒区域的左侧。病毒传播后的状态是:
-![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/01/virus12edited-grid.jpg)
-第二天，在右侧添加 5 个墙来隔离病毒区域。此时病毒已经被完全控制住了。
-![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/01/virus13edited-grid.jpg)
 ```
+
+解释：一共有两块被病毒感染的区域。
+
+在第一天，添加 5 墙隔离病毒区域的左侧。病毒传播后的状态是：
+
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/01/virus12edited-grid.jpg)
+
+第二天，在右侧添加 5 个墙来隔离病毒区域。此时病毒已经被完全控制住了。
+
+![示例 1 图示](https://assets.leetcode.com/uploads/2021/06/01/virus13edited-grid.jpg)
 
 - 示例 2：
 
