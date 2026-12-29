@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/04/ex1.jpg)
+![示例 1 图示：matrix = [[1,2,3,4],[5,1,2,3],[9,5,1,2]]](https://assets.leetcode.com/uploads/2020/11/04/ex1.jpg)
 
 ```python
 输入：matrix = [[1,2,3,4],[5,1,2,3],[9,5,1,2]]
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/11/04/ex2.jpg)
+![示例 2 图示：matrix = [[1,2],[2,2]]](https://assets.leetcode.com/uploads/2020/11/04/ex2.jpg)
 
 ```python
 输入：matrix = [[1,2],[2,2]]

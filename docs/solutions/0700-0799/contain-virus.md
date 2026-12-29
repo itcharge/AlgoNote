@@ -33,21 +33,21 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/06/01/virus11-grid.jpg)
+![示例 1 图示：初始被病毒感染的网格 isInfected](https://assets.leetcode.com/uploads/2021/06/01/virus11-grid.jpg)
 
 ```python
 输入: isInfected = [[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0]]
 输出: 10
 解释:一共有两块被病毒感染的区域。
 在第一天，添加 5 墙隔离病毒区域的左侧。病毒传播后的状态是:
-![](https://assets.leetcode.com/uploads/2021/06/01/virus12edited-grid.jpg)
+![示例 1 图示：第一天在左侧添加 5 堵墙后病毒传播的状态](https://assets.leetcode.com/uploads/2021/06/01/virus12edited-grid.jpg)
 第二天，在右侧添加 5 个墙来隔离病毒区域。此时病毒已经被完全控制住了。
-![](https://assets.leetcode.com/uploads/2021/06/01/virus13edited-grid.jpg)
+![示例 1 图示：第二天在右侧添加 5 堵墙后病毒被完全控制](https://assets.leetcode.com/uploads/2021/06/01/virus13edited-grid.jpg)
 ```
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/06/01/virus2-grid.jpg)
+![示例 2 图示：isInfected = [[1,1,1],[1,0,1],[1,1,1]]](https://assets.leetcode.com/uploads/2021/06/01/virus2-grid.jpg)
 
 ```python
 输入: isInfected = [[1,1,1],[1,0,1],[1,1,1]]

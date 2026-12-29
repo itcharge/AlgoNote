@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/08/17/linked.jpg)
+![示例 1 图示：head = [-10,-3,0,5,9]](https://assets.leetcode.com/uploads/2020/08/17/linked.jpg)
 
 ```python
 输入: head = [-10,-3,0,5,9]

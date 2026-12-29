@@ -17,7 +17,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/03/leetcode_friends_1.png)
+![示例 1 图示：watchedVideos = [["A","B"],["C"],["B","C"],["D"]]…](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/03/leetcode_friends_1.png)
 
 ```python
 输入：watchedVideos = [["A","B"],["C"],["B","C"],["D"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 1
@@ -33,7 +33,7 @@ C -> 2
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/03/leetcode_friends_2.png)
+![示例 2 图示：watchedVideos = [["A","B"],["C"],["B","C"],["D"]]…](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/03/leetcode_friends_2.png)
 
 ```python
 输入：watchedVideos = [["A","B"],["C"],["B","C"],["D"]], friends = [[1,2],[0,3],[0,3],[1,2]], id = 0, level = 2

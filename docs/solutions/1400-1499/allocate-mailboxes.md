@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/13/sample_11_1816.png)
+![示例 1 图示：houses = [1,4,8,10,20], k = 3](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/13/sample_11_1816.png)
 
 ```python
 输入：houses = [1,4,8,10,20], k = 3
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/13/sample_2_1816.png)
+![示例 2 图示：houses = [2,3,5,12,18], k = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/13/sample_2_1816.png)
 
 ```python
 输入：houses = [2,3,5,12,18], k = 2

@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![img](https://assets.leetcode.com/uploads/2021/01/18/pathsum1.jpg)
+![示例 1 图示：root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22](https://assets.leetcode.com/uploads/2021/01/18/pathsum1.jpg)
 
 ```python
 输入：root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg)
+![示例 2 图示：root = [1,2,3], targetSum = 5](https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg)
 
 ```python
 输入：root = [1,2,3], targetSum = 5

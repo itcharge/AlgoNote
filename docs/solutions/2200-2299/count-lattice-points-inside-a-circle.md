@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2022/03/02/exa-11.png)
+![示例 1 图示：circles = [[2,2,1]]](https://assets.leetcode.com/uploads/2022/03/02/exa-11.png)
 
 ```python
 输入：circles = [[2,2,1]]

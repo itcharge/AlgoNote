@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/05/bulb.jpg)
+![示例 1 图示：n = 3](https://assets.leetcode.com/uploads/2020/11/05/bulb.jpg)
 
 ```python
 输入：n = 3

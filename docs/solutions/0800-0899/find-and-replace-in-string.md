@@ -44,7 +44,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/06/12/833-ex1.png)
+![示例 1 图示：s = "abcd", indices = [0,2], sources = ["a","cd"], targets = ["eee","ffff"]](https://assets.leetcode.com/uploads/2021/06/12/833-ex1.png)
 
 ```python
 输入：s = "abcd", indices = [0,2], sources = ["a","cd"], targets = ["eee","ffff"]
@@ -56,7 +56,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/06/12/833-ex2-1.png)
+![示例 2 图示：s = "abcd", indices = [0,2], sources = ["ab","ec"], targets = ["eee","ffff"]](https://assets.leetcode.com/uploads/2021/06/12/833-ex2-1.png)
 
 ```python
 输入：s = "abcd", indices = [0,2], sources = ["ab","ec"], targets = ["eee","ffff"]

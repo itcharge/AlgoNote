@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/10/22/rainwatertrap.png)
+![示例 1 图示：height = [0,1,0,2,1,0,1,3,2,1,2,1]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/10/22/rainwatertrap.png)
 
 ```python
 输入：height = [0,1,0,2,1,0,1,3,2,1,2,1]

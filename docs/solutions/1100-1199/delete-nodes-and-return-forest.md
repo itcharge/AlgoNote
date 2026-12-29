@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/07/05/screen-shot-2019-07-01-at-53836-pm.png)
+![示例 1 图示：root = [1,2,3,4,5,6,7], to_delete = [3,5]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/07/05/screen-shot-2019-07-01-at-53836-pm.png)
 
 ```python
 输入：root = [1,2,3,4,5,6,7], to_delete = [3,5]

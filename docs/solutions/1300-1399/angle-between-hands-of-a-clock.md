@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/08/sample_1_1673.png)
+![示例 1 图示：hour = 12, minutes = 30](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/08/sample_1_1673.png)
 
 ```python
 输入：hour = 12, minutes = 30
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/08/sample_2_1673.png)
+![示例 2 图示：hour = 3, minutes = 30](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/08/sample_2_1673.png)
 
 ```python
 输入：hour = 3, minutes = 30

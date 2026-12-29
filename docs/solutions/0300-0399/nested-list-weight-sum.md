@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/01/14/nestedlistweightsumex1.png)
+![示例 1 图示：nestedList = [[1,1],2,[1,1]]](https://assets.leetcode.com/uploads/2021/01/14/nestedlistweightsumex1.png)
 
 ```python
 输入：nestedList = [[1,1],2,[1,1]]
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/01/14/nestedlistweightsumex2.png)
+![示例 2 图示：nestedList = [1,[4,[6]]]](https://assets.leetcode.com/uploads/2021/01/14/nestedlistweightsumex2.png)
 
 ```python
 输入：nestedList = [1,[4,[6]]]

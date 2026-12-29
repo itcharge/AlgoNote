@@ -54,7 +54,7 @@
 两条路径都具有最短距离6, 但'l' < 'u'，故第一条路径字典序更小。因此输出"lul"。
 ```
 
-![](https://assets.leetcode.com/uploads/2018/10/13/maze_2_example_1.png)
+![示例 1 图示：迷宫 maze、球（黑点）与洞的位置](https://assets.leetcode.com/uploads/2018/10/13/maze_2_example_1.png)
 
 - 示例 2：
 
@@ -75,7 +75,7 @@
 示例: 球无法到达洞。
 ```
 
-![](https://assets.leetcode.com/uploads/2018/10/13/maze_2_example_2.png)
+![示例 2 图示：球无法滚到洞的迷宫](https://assets.leetcode.com/uploads/2018/10/13/maze_2_example_2.png)
 
 ## 解题思路
 

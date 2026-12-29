@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/q4_e1.jpg)
+![示例 1 图示：positions = [[0,1],[1,0],[1,2],[2,1]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/q4_e1.jpg)
 
 ```python
 输入：positions = [[0,1],[1,0],[1,2],[2,1]]
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/q4_e3.jpg)
+![示例 2 图示：positions = [[1,1],[3,3]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/q4_e3.jpg)
 
 ```python
 输入：positions = [[1,1],[3,3]]

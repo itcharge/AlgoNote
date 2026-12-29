@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/06/29/slide1-grid.jpg)
+![示例 1 图示：board = [[1,2,3],[4,0,5]]](https://assets.leetcode.com/uploads/2021/06/29/slide1-grid.jpg)
 
 ```python
 输入：board = [[1,2,3],[4,0,5]]
@@ -42,7 +42,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/06/29/slide2-grid.jpg)
+![示例 2 图示：board = [[1,2,3],[5,4,0]]](https://assets.leetcode.com/uploads/2021/06/29/slide2-grid.jpg)
 
 ```python
 输入：board = [[1,2,3],[5,4,0]]

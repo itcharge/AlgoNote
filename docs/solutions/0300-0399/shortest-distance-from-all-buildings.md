@@ -35,7 +35,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/buildings-grid.jpg)
+![示例 1 图示：grid = [[1,0,2,0,1],[0,0,0,0,0],[0,0,1,0,0]]](https://assets.leetcode.com/uploads/2021/03/14/buildings-grid.jpg)
 
 ```python
 输入：grid = [[1,0,2,0,1],[0,0,0,0,0],[0,0,1,0,0]]

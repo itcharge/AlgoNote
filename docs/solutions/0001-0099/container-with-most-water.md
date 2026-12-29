@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://aliyun-lc-upload.oss-cn-hangzhou.aliyuncs.com/aliyun-lc-upload/uploads/2018/07/25/question_11.jpg)
+![示例 1 图示：height = [1,8,6,2,5,4,8,3,7]](https://aliyun-lc-upload.oss-cn-hangzhou.aliyuncs.com/aliyun-lc-upload/uploads/2018/07/25/question_11.jpg)
 
 ```python
 输入：[1,8,6,2,5,4,8,3,7]

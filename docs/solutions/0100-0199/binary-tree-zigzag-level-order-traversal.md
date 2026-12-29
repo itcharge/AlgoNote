@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/02/19/tree1.jpg)
+![示例 1 图示：root = [3,9,20,null,null,15,7]](https://assets.leetcode.com/uploads/2021/02/19/tree1.jpg)
 
 ```python
 输入：root = [3,9,20,null,null,15,7]

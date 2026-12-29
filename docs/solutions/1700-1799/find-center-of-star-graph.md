@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2021/03/14/star_graph.png)
+![示例 1 图示：edges = [[1,2],[2,3],[4,2]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2021/03/14/star_graph.png)
 
 ```python
 输入：edges = [[1,2],[2,3],[4,2]]

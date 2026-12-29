@@ -41,7 +41,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/07/23/lc-keys2.jpg)
+![示例 1 图示：grid = ["@.a..","###.#","b.A.B"]](https://assets.leetcode.com/uploads/2021/07/23/lc-keys2.jpg)
 
 ```python
 输入：grid = ["@.a..","###.#","b.A.B"]
@@ -51,7 +51,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/07/23/lc-key2.jpg)
+![示例 2 图示：grid = ["@..aA","..B#.","....b"]](https://assets.leetcode.com/uploads/2021/07/23/lc-key2.jpg)
 
 ```python
 输入：grid = ["@..aA","..B#.","....b"]

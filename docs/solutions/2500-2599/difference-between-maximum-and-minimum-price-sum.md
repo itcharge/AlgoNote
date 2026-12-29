@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2022/12/01/example14.png)
+![示例 1 图示：n = 6, edges = [[0,1],[1,2],[1,3],[3,4],[3,5]], price = [9,8,7,6,10,5]](https://assets.leetcode.com/uploads/2022/12/01/example14.png)
 
 ```python
 输入：n = 6, edges = [[0,1],[1,2],[1,3],[3,4],[3,5]], price = [9,8,7,6,10,5]
@@ -43,7 +43,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2022/11/24/p1_example2.png)
+![示例 2 图示：n = 3, edges = [[0,1],[1,2]], price = [1,1,1]](https://assets.leetcode.com/uploads/2022/11/24/p1_example2.png)
 
 ```python
 输入：n = 3, edges = [[0,1],[1,2]], price = [1,1,1]

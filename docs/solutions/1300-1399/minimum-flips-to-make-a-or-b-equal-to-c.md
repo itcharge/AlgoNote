@@ -17,7 +17,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/11/sample_3_1676.png)
+![示例 1 图示：a = 2, b = 6, c = 5](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/11/sample_3_1676.png)
 
 ```python
 输入：a = 2, b = 6, c = 5

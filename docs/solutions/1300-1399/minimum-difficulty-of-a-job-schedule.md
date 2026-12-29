@@ -20,7 +20,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/26/untitled.png)
+![示例 1 图示：jobDifficulty = [6,5,4,3,2,1], d = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/26/untitled.png)
 
 ```python
 输入：jobDifficulty = [6,5,4,3,2,1], d = 2

@@ -13,7 +13,7 @@
 
 有两种形状的瓷砖：一种是 $2 \times 1$ 的多米诺形，另一种是形如 `"L"` 的托米诺形。两种形状都可以旋转。
 
-![](https://assets.leetcode.com/uploads/2021/07/15/lc-domino.jpg)
+![两种瓷砖形状：2×1 多米诺形与 L 形托米诺形](https://assets.leetcode.com/uploads/2021/07/15/lc-domino.jpg)
 
 给定整数 $n$。
 
@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/07/15/lc-domino1.jpg)
+![示例 1 图示：n = 3](https://assets.leetcode.com/uploads/2021/07/15/lc-domino1.jpg)
 
 ```python
 示例 1:

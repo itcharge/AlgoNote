@@ -31,7 +31,7 @@
 输出：6
 ```
 
-![](https://assets.leetcode.com/uploads/2021/04/28/out_of_boundary_paths_1.png)
+![示例 1 图示：2×2 网格中球从起点出发、最多移动 2 步的走法](https://assets.leetcode.com/uploads/2021/04/28/out_of_boundary_paths_1.png)
 
 ## 解题思路
 

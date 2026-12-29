@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/14/1528_ex1.png)
+![示例 1 图示：树节点与 getKthAncestor 的操作序列](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/14/1528_ex1.png)
 
 ```python
 输入：

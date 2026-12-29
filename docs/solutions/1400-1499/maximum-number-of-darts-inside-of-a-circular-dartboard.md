@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/04/29/sample_1_1806.png)
+![示例 1 图示：darts = [[-2,0],[2,0],[0,2],[0,-2]], r = 2](https://assets.leetcode.com/uploads/2020/04/29/sample_1_1806.png)
 
 ```python
 输入：darts = [[-2,0],[2,0],[0,2],[0,-2]], r = 2
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/04/29/sample_2_1806.png)
+![示例 2 图示：darts = [[-3,0],[3,0],[2,6],[5,4],[0,9],[7,8]], r = 5](https://assets.leetcode.com/uploads/2020/04/29/sample_2_1806.png)
 
 ```python
 输入：darts = [[-3,0],[3,0],[2,6],[5,4],[0,9],[7,8]], r = 5

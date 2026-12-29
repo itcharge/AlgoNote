@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/26/max1grid.jpg)
+![示例 1 图示：4×5 字符矩阵 matrix](https://assets.leetcode.com/uploads/2020/11/26/max1grid.jpg)
 
 ```python
 输入：matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/11/26/max2grid.jpg)
+![示例 2 图示：matrix = [["0","1"],["1","0"]]](https://assets.leetcode.com/uploads/2020/11/26/max2grid.jpg)
 
 ```python
 输入：matrix = [["0","1"],["1","0"]]

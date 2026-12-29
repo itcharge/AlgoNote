@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2018/10/12/narytreeexample.png)
+![示例 1 图示：root = [1,null,3,2,4,null,5,6]](https://assets.leetcode.com/uploads/2018/10/12/narytreeexample.png)
 
 ```python
 输入：root = [1,null,3,2,4,null,5,6]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2019/11/08/sample_4_964.png)
+![示例 2 图示：N 叉树 root](https://assets.leetcode.com/uploads/2019/11/08/sample_4_964.png)
 
 ```python
 输入：root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]

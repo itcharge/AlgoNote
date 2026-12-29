@@ -47,7 +47,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2023/08/09/untitled.jpeg)
+![示例 1 图示：扫雷棋盘 board](https://assets.leetcode.com/uploads/2023/08/09/untitled.jpeg)
 
 ```python
 输入：board = [["E","E","E","E","E"],["E","E","M","E","E"],["E","E","E","E","E"],["E","E","E","E","E"]], click = [3,0]
@@ -56,7 +56,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2023/08/09/untitled-2.jpeg)
+![示例 2 图示：扫雷棋盘 board](https://assets.leetcode.com/uploads/2023/08/09/untitled-2.jpeg)
 
 ```python
 输入：board = [["B","1","E","1","B"],["B","1","M","1","B"],["B","1","1","1","B"],["B","B","B","B","B"]], click = [1,2]

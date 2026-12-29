@@ -43,7 +43,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/07/17/lc-grid.jpg)
+![示例 1 图示：清洁机器人所在的房间网格 room](https://assets.leetcode.com/uploads/2021/07/17/lc-grid.jpg)
 
 ```python
 输入：room = [[1,1,1,1,1,0,1,1],[1,1,1,1,1,0,1,1],[1,0,1,1,1,1,1,1],[0,0,0,1,0,0,0,0],[1,1,1,1,1,1,1,1]], row = 1, col = 3

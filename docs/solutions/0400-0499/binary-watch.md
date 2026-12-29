@@ -15,7 +15,7 @@
 
 - 例如，下面的二进制手表读取 `"4:51"`。
 
-![](https://assets.leetcode.com/uploads/2021/04/08/binarywatch.jpg)
+![二进制手表读数示例：4:51](https://assets.leetcode.com/uploads/2021/04/08/binarywatch.jpg)
 
 **要求**：
 

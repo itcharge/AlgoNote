@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/06/removelinked-list.jpg)
+![示例 1 图示：head = [1,2,6,3,4,5,6], val = 6](https://assets.leetcode.com/uploads/2021/03/06/removelinked-list.jpg)
 
 ```python
 输入：head = [1,2,6,3,4,5,6], val = 6

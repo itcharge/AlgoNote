@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2018/12/01/ex1.png)
+![示例 1 图示：nums = [4,6,15,35]](https://assets.leetcode.com/uploads/2018/12/01/ex1.png)
 
 ```python
 输入：nums = [4,6,15,35]
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2018/12/01/ex2.png)
+![示例 2 图示：nums = [20,50,9,63]](https://assets.leetcode.com/uploads/2018/12/01/ex2.png)
 
 ```python
 输入：nums = [20,50,9,63]

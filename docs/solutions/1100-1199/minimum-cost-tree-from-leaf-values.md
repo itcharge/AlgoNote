@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/08/10/tree1.jpg)
+![示例 1 图示：arr = [6,2,4]](https://assets.leetcode.com/uploads/2021/08/10/tree1.jpg)
 
 ```python
 输入：arr = [6,2,4]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/08/10/tree2.jpg)
+![示例 2 图示：arr = [4,11]](https://assets.leetcode.com/uploads/2021/08/10/tree2.jpg)
 
 ```python
 输入：arr = [4,11]

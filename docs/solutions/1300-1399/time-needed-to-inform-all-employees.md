@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/08/graph.png)
+![示例 2 图示：n = 6, headID = 2, manager = [2,2,-1,2,2,2], informTime = [0,0,1,0,0,0]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/08/graph.png)
 
 ```python
 输入：n = 6, headID = 2, manager = [2,2,-1,2,2,2], informTime = [0,0,1,0,0,0]

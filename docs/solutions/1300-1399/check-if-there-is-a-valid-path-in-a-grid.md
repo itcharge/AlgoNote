@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/e1.png)
+![示例 1 图示：grid = [[2,4,3],[6,5,2]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/e1.png)
 
 ```python
 输入：grid = [[2,4,3],[6,5,2]]
@@ -36,7 +36,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/e2.png)
+![示例 2 图示：grid = [[1,2,1],[1,2,1]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/e2.png)
 
 ```python
 输入：grid = [[1,2,1],[1,2,1]]

@@ -35,7 +35,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/08/26/pyramid1-grid.jpg)
+![示例 1 图示：bottom = "BCD", allowed = ["BCC","CDE","CEA","FFF"]](https://assets.leetcode.com/uploads/2021/08/26/pyramid1-grid.jpg)
 
 ```python
 输入：bottom = "BCD", allowed = ["BCC","CDE","CEA","FFF"]
@@ -47,7 +47,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/08/26/pyramid2-grid.jpg)
+![示例 2 图示：bottom = "AAAA", allowed = ["AAB","AAC","BCD","BBE","DEF"]](https://assets.leetcode.com/uploads/2021/08/26/pyramid2-grid.jpg)
 
 ```python
 输入：bottom = "AAAA", allowed = ["AAB","AAC","BCD","BBE","DEF"]

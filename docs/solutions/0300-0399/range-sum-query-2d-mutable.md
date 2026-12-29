@@ -43,7 +43,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/summut-grid.jpg)
+![示例 1 图示：二维矩阵与 sumRegion、update 的操作序列](https://assets.leetcode.com/uploads/2021/03/14/summut-grid.jpg)
 
 ```python
 输入

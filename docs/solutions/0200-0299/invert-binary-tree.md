@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/invert1-tree.jpg)
+![示例 1 图示：root = [4,2,7,1,3,6,9]](https://assets.leetcode.com/uploads/2021/03/14/invert1-tree.jpg)
 
 ```python
 输入：root = [4,2,7,1,3,6,9]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/invert2-tree.jpg)
+![示例 2 图示：root = [2,1,3]](https://assets.leetcode.com/uploads/2021/03/14/invert2-tree.jpg)
 
 ```python
 输入：root = [2,1,3]

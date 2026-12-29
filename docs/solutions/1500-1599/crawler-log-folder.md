@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/26/sample_11_1957.png)
+![示例 1 图示：logs = ["d1/","d2/","../","d21/","./"]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/26/sample_11_1957.png)
 
 ```python
 输入：logs = ["d1/","d2/","../","d21/","./"]
@@ -36,7 +36,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/26/sample_22_1957.png)
+![示例 2 图示：logs = ["d1/","d2/","./","d3/","../","d31/"]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/26/sample_22_1957.png)
 
 ```python
 输入：logs = ["d1/","d2/","./","d3/","../","d31/"]

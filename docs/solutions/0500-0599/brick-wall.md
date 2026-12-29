@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2025/01/17/a.png)
+![示例 1 图示：wall = [[1,2,2,1],[3,1,2],[1,3,2],[2,4],[3,1,2],[1,3,1,1]]](https://assets.leetcode.com/uploads/2025/01/17/a.png)
 
 ```python
 输入：wall = [[1,2,2,1],[3,1,2],[1,3,2],[2,4],[3,1,2],[1,3,1,1]]

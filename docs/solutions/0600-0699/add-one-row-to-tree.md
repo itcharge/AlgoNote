@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/15/addrow-tree.jpg)
+![示例 1 图示：root = [4,2,6,3,1,5], val = 1, depth = 2](https://assets.leetcode.com/uploads/2021/03/15/addrow-tree.jpg)
 
 ```python
 输入: root = [4,2,6,3,1,5], val = 1, depth = 2
@@ -45,7 +45,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/11/add2-tree.jpg)
+![示例 2 图示：root = [4,2,null,3,1], val = 1, depth = 3](https://assets.leetcode.com/uploads/2021/03/11/add2-tree.jpg)
 
 ```python
 输入: root = [4,2,null,3,1], val = 1, depth = 3

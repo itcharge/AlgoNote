@@ -38,7 +38,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/09/02/interleave.jpg)
+![示例 1 图示：s1 = "aabcc", s2 = "dbbca", s3 = "aadbbcbcac"](https://assets.leetcode.com/uploads/2020/09/02/interleave.jpg)
 
 ```python
 输入：s1 = "aabcc", s2 = "dbbca", s3 = "aadbbcbcac"

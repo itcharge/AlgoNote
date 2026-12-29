@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/13/spiral1.jpg)
+![示例 1 图示：matrix = [[1,2,3],[4,5,6],[7,8,9]]](https://assets.leetcode.com/uploads/2020/11/13/spiral1.jpg)
 
 ```python
 输入：matrix = [[1,2,3],[4,5,6],[7,8,9]]
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/11/13/spiral.jpg)
+![示例 2 图示：matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]](https://assets.leetcode.com/uploads/2020/11/13/spiral.jpg)
 
 ```python
 输入：matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]

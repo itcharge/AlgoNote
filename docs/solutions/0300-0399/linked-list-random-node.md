@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/16/getrand-linked-list.jpg)
+![示例 1 图示：链表与 getRandom 的操作序列](https://assets.leetcode.com/uploads/2021/03/16/getrand-linked-list.jpg)
 
 ```python
 输入

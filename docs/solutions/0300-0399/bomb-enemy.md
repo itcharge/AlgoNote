@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/27/bomb1-grid.jpg)
+![示例 1 图示：grid = [["0","E","0","0"],["E","0","W","E"],["0","E","0","0"]]](https://assets.leetcode.com/uploads/2021/03/27/bomb1-grid.jpg)
 
 ```python
 输入：grid = [["0","E","0","0"],["E","0","W","E"],["0","E","0","0"]]
@@ -43,7 +43,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/27/bomb2-grid.jpg)
+![示例 2 图示：grid = [["W","W","W"],["0","0","0"],["E","E","E"]]](https://assets.leetcode.com/uploads/2021/03/27/bomb2-grid.jpg)
 
 ```python
 输入：grid = [["W","W","W"],["0","0","0"],["E","E","E"]]

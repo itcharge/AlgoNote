@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_1_1819.png)
+![示例 1 图示：n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_1_1819.png)
 
 ```python
 输入：n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_2_1819.png)
+![示例 2 图示：n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_2_1819.png)
 
 ```python
 输入：n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]

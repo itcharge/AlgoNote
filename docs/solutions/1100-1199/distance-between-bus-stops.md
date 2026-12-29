@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/09/08/untitled-diagram-1.jpg)
+![示例 1 图示：distance = [1,2,3,4], start = 0, destination = 1](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/09/08/untitled-diagram-1.jpg)
 
 ```python
 输入：distance = [1,2,3,4], start = 0, destination = 1
@@ -34,7 +34,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/09/08/untitled-diagram-1-1.jpg)
+![示例 2 图示：distance = [1,2,3,4], start = 0, destination = 2](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/09/08/untitled-diagram-1-1.jpg)
 
 ```python
 输入：distance = [1,2,3,4], start = 0, destination = 2

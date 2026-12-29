@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/02/19/symtree1.jpg)
+![示例 1 图示：root = [1,2,2,3,4,4,3]](https://assets.leetcode.com/uploads/2021/02/19/symtree1.jpg)
 
 ```python
 输入：root = [1,2,2,3,4,4,3]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/02/19/symtree2.jpg)
+![示例 2 图示：root = [1,2,2,null,3,null,3]](https://assets.leetcode.com/uploads/2021/02/19/symtree2.jpg)
 
 ```python
 输入：root = [1,2,2,null,3,null,3]

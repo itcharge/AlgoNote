@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/09/image.png)
+![示例 1 图示：座位表 seats](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/09/image.png)
 
 ```python
 输入：seats = [["#",".","#","#",".","#"],

@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/22/fivetrees.png)
+![示例 1 图示：n = 7](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/22/fivetrees.png)
 
 ```python
 输入：n = 7

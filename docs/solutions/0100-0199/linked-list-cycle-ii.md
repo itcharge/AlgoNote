@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png)
+![示例 1 图示：head = [3,2,0,-4], pos = 1](https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png)
 
 ```python
 输入：head = [3,2,0,-4], pos = 1
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test2.png)
+![示例 2 图示：head = [1,2], pos = 0](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test2.png)
 
 ```python
 输入：head = [1,2], pos = 0

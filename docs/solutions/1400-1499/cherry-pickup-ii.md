@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_1_1802.png)
+![示例 1 图示：grid = [[3,1,1],[2,5,1],[1,5,5],[2,1,1]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_1_1802.png)
 
 ```python
 输入：grid = [[3,1,1],[2,5,1],[1,5,5],[2,1,1]]
@@ -34,7 +34,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_2_1802.png)
+![示例 2 图示：樱桃网格 grid](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/30/sample_2_1802.png)
 
 ```python
 输入：grid = [[1,0,0,0,0,0,1],[2,0,0,0,0,3,0],[2,0,9,0,0,0,0],[0,3,0,5,4,0,0],[1,0,2,3,0,0,6]]

@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/04/robot1.jpg)
+![示例 1 图示：obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]](https://assets.leetcode.com/uploads/2020/11/04/robot1.jpg)
 
 ```python
 输入：obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/11/04/robot2.jpg)
+![示例 2 图示：obstacleGrid = [[0,1],[0,0]]](https://assets.leetcode.com/uploads/2020/11/04/robot2.jpg)
 
 ```python
 输入：obstacleGrid = [[0,1],[0,0]]

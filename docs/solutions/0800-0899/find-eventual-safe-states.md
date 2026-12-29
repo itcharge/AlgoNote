@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/03/17/picture1.png)
+![示例 1 图示：graph = [[1,2],[2,3],[5],[0],[5],[],[]]](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/03/17/picture1.png)
 
 ```python
 输入：graph = [[1,2],[2,3],[5],[0],[5],[],[]]

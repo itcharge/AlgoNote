@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/10/12/island.png)
+![示例 1 图示：grid = [[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/10/12/island.png)
 
 ```python
 输入：grid = [[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]

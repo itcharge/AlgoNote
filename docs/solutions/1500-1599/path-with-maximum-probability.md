@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/1558_ex1.png)
+![示例 1 图示：n = 3, edges = [[0,1],[1,2],[0,2]], succProb = [0.5,0.5,0.2], start = 0, end = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/1558_ex1.png)
 
 ```python
 输入：n = 3, edges = [[0,1],[1,2],[0,2]], succProb = [0.5,0.5,0.2], start = 0, end = 2
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/1558_ex2.png)
+![示例 2 图示：n = 3, edges = [[0,1],[1,2],[0,2]], succProb = [0.5,0.5,0.3], start = 0, end = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/12/1558_ex2.png)
 
 ```python
 输入：n = 3, edges = [[0,1],[1,2],[0,2]], succProb = [0.5,0.5,0.3], start = 0, end = 2

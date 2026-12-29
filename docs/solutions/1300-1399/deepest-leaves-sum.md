@@ -17,7 +17,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2019/12/28/1483_ex1.png)
+![示例 1 图示：root = [1,2,3,4,5,null,6,7,null,null,null,null,8]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2019/12/28/1483_ex1.png)
 
 ```python
 输入：root = [1,2,3,4,5,null,6,7,null,null,null,null,8]

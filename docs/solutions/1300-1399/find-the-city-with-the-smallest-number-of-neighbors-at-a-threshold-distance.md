@@ -20,7 +20,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2024/08/23/problem1334example1.png)
+![示例 1 图示：n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4](https://assets.leetcode.com/uploads/2024/08/23/problem1334example1.png)
 
 ```python
 输入：n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4
@@ -36,7 +36,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2024/08/23/problem1334example0.png)
+![示例 2 图示：n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]]…](https://assets.leetcode.com/uploads/2024/08/23/problem1334example0.png)
 
 ```python
 输入：n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2

@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/08/05/maxgrid1.jpg)
+![示例 1 图示：grid = [[5,4,5],[1,2,6],[7,4,6]]](https://assets.leetcode.com/uploads/2021/08/05/maxgrid1.jpg)
 
 ```python
 输入：grid = [[5,4,5],[1,2,6],[7,4,6]]
@@ -36,7 +36,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/08/05/maxgrid2.jpg)
+![示例 2 图示：grid = [[2,2,1,2,2,2],[1,2,2,2,1,2]]](https://assets.leetcode.com/uploads/2021/08/05/maxgrid2.jpg)
 
 ```python
 输入：grid = [[2,2,1,2,2,2],[1,2,2,2,1,2]]

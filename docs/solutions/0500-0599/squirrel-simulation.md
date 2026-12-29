@@ -39,7 +39,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/04/24/squirrel1-grid.jpg)
+![示例 1 图示：height = 5, width = 7, tree = [2,2], squirrel = [4,4], nuts = [[3,0], [2,5]]](https://assets.leetcode.com/uploads/2021/04/24/squirrel1-grid.jpg)
 
 ```python
 输入：height = 5, width = 7, tree = [2,2], squirrel = [4,4], nuts = [[3,0], [2,5]]
@@ -49,7 +49,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/04/24/squirrel2-grid.jpg)
+![示例 2 图示：height = 1, width = 3, tree = [0,1], squirrel = [0,0], nuts = [[0,2]]](https://assets.leetcode.com/uploads/2021/04/24/squirrel2-grid.jpg)
 
 ```python
 输入：height = 1, width = 3, tree = [0,1], squirrel = [0,0], nuts = [[0,2]]

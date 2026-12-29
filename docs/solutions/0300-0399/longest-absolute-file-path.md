@@ -13,7 +13,7 @@
 
 假设有一个同时存储文件和目录的文件系统。下图展示了文件系统的一个示例：
 
-![](https://assets.leetcode.com/uploads/2020/08/28/mdir.jpg)
+![文件系统目录结构示例：根目录 dir 下有 subdir1 与 subdir2 两个子目录](https://assets.leetcode.com/uploads/2020/08/28/mdir.jpg)
 
 这里将 $dir$ 作为根目录中的唯一目录。$dir$ 包含两个子目录 $subdir1$ 和 $subdir2$。
 
@@ -53,7 +53,7 @@ dir
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/08/28/dir1.jpg)
+![示例 1 图示：文件系统目录结构，只有一个文件 dir/subdir2/file.ext](https://assets.leetcode.com/uploads/2020/08/28/dir1.jpg)
 
 ```python
 输入：input = "dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext"
@@ -63,7 +63,7 @@ dir
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/08/28/dir2.jpg)
+![示例 2 图示：更深层的文件系统目录结构 dir](https://assets.leetcode.com/uploads/2020/08/28/dir2.jpg)
 
 ```python
 输入：input = "dir\n\tsubdir1\n\t\tfile1.ext\n\t\tsubsubdir1\n\tsubdir2\n\t\tsubsubdir2\n\t\t\tfile2.ext"

@@ -23,7 +23,7 @@
 ```python
 示例  1：
 
-![](https://assets.leetcode.com/uploads/2020/08/14/sample_1911.png)
+![示例 1 图示：3×3 矩阵的主对角线与副对角线](https://assets.leetcode.com/uploads/2020/08/14/sample_1911.png)
 
 
 输入：mat = [[1,2,3],

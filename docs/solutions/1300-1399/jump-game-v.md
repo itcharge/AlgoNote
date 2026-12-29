@@ -19,7 +19,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/02/meta-chart.jpeg)
+![示例 1 图示：arr = [6,4,14,6,8,13,9,7,10,6,12], d = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/02/meta-chart.jpeg)
 
 ```python
 输入：arr = [6,4,14,6,8,13,9,7,10,6,12], d = 2

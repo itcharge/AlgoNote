@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/04/word2.jpg)
+![示例 1 图示：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"](https://assets.leetcode.com/uploads/2020/11/04/word2.jpg)
 
 ```python
 输入：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/11/04/word-1.jpg)
+![示例 2 图示：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "SEE"](https://assets.leetcode.com/uploads/2020/11/04/word-1.jpg)
 
 ```python
 输入：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "SEE"

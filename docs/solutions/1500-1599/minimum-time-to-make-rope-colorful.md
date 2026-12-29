@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/12/13/ballon1.jpg)
+![示例 1 图示：colors = "abaac", neededTime = [1,2,3,4,5]](https://assets.leetcode.com/uploads/2021/12/13/ballon1.jpg)
 
 ```python
 输入：colors = "abaac", neededTime = [1,2,3,4,5]
@@ -33,7 +33,7 @@ Bob 可以移除下标 2 的蓝色气球。这将花费 3 秒。
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/12/13/balloon2.jpg)
+![示例 2 图示：colors = "abc", neededTime = [1,2,3]](https://assets.leetcode.com/uploads/2021/12/13/balloon2.jpg)
 
 ```python
 输入：colors = "abc", neededTime = [1,2,3]

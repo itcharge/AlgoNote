@@ -17,7 +17,7 @@
 
 通过交换节点的左右子树，可以「翻转」该二叉树中的任意节点。例，翻转节点 1 的效果如下：
 
-![](https://assets.leetcode.com/uploads/2021/02/15/fliptree.jpg)
+![翻转节点 1 前后的二叉树效果](https://assets.leetcode.com/uploads/2021/02/15/fliptree.jpg)
 
 请翻转「最少」的树中节点，使二叉树的「先序遍历」与预期的遍历行程 $voyage$ 相匹配。
 
@@ -38,7 +38,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2019/01/02/1219-01.png)
+![示例 1 图示：root = [1,2], voyage = [2,1]](https://assets.leetcode.com/uploads/2019/01/02/1219-01.png)
 
 ```python
 输入：root = [1,2], voyage = [2,1]
@@ -48,7 +48,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2019/01/02/1219-02.png)
+![示例 2 图示：root = [1,2,3], voyage = [1,3,2]](https://assets.leetcode.com/uploads/2019/01/02/1219-02.png)
 
 ```python
 输入：root = [1,2,3], voyage = [1,3,2]

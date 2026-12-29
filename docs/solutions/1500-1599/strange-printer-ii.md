@@ -20,7 +20,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/19/sample_1_1929.png)
+![示例 1 图示：targetGrid = [[1,1,1,1],[1,2,2,1],[1,2,2,1],[1,1,1,1]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/19/sample_1_1929.png)
 
 ```python
 输入：targetGrid = [[1,1,1,1],[1,2,2,1],[1,2,2,1],[1,1,1,1]]
@@ -29,7 +29,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/19/sample_2_1929.png)
+![示例 2 图示：targetGrid = [[1,1,1,1],[1,1,3,3],[1,1,3,4],[5,5,1,4]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/09/19/sample_2_1929.png)
 
 ```python
 输入：targetGrid = [[1,1,1,1],[1,1,3,3],[1,1,3,4],[5,5,1,4]]

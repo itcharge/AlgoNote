@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![](https://pic.leetcode.cn/1724998676-cATjhe-image.png)
+![示例 1 图示：root = [3,4,5,1,2], subRoot = [4,1,2]](https://pic.leetcode.cn/1724998676-cATjhe-image.png)
 
 ```python
 输入：root = [3,4,5,1,2], subRoot = [4,1,2]
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![](https://pic.leetcode.cn/1724998698-sEJWnq-image.png)
+![示例 2 图示：root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]](https://pic.leetcode.cn/1724998698-sEJWnq-image.png)
 
 ```python
 输入：root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]

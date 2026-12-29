@@ -17,7 +17,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/12/21/frog1.jpg)
+![示例 1 图示：n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 2, target = 4](https://assets.leetcode.com/uploads/2021/12/21/frog1.jpg)
 
 ```python
 输入：n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 2, target = 4
@@ -27,7 +27,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/12/21/frog2.jpg)
+![示例 2 图示：n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 1, target = 7](https://assets.leetcode.com/uploads/2021/12/21/frog2.jpg)
 
 ```python
 输入：n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 1, target = 7

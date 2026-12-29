@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![img](https://pic.leetcode-cn.com/1626676174-hOEVUL-image.png)
+![示例 1 图示：edges = [[1,2], [1,3], [2,3]]](https://pic.leetcode-cn.com/1626676174-hOEVUL-image.png)
 
 ```python
 输入: edges = [[1,2], [1,3], [2,3]]
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![img](https://pic.leetcode-cn.com/1626676179-kGxcmu-image.png)
+![示例 2 图示：edges = [[1,2], [2,3], [3,4], [1,4], [1,5]]](https://pic.leetcode-cn.com/1626676179-kGxcmu-image.png)
 
 ```python
 输入: edges = [[1,2], [2,3], [3,4], [1,4], [1,5]]

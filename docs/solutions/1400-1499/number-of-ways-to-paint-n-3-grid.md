@@ -20,7 +20,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/04/12/e1.png)
+![示例 1 图示：n = 1](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/04/12/e1.png)
 
 ```python
 输入：n = 1

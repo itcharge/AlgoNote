@@ -30,7 +30,7 @@
 
 下列是一些使用 `read4` 的例子：
 
-![](https://assets.leetcode.com/uploads/2020/07/01/157_example.png)
+![多次调用 read4 的示例流程](https://assets.leetcode.com/uploads/2020/07/01/157_example.png)
 
 ```python
 File file("abcde"); // 文件名为 "abcde"，初始文件指针 (fp) 指向 'a'

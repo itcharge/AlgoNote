@@ -32,7 +32,7 @@ $3 \times 3$ 的幻方是一个填充有 从 1 到 9 的不同数字的 $3 \time
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/09/11/magic_main.jpg)
+![示例 1 图示：3×4 网格 grid](https://assets.leetcode.com/uploads/2020/09/11/magic_main.jpg)
 
 ```python
 输入: grid = [[4,3,8,4],[9,5,1,9],[2,7,6,2]
@@ -41,13 +41,13 @@ $3 \times 3$ 的幻方是一个填充有 从 1 到 9 的不同数字的 $3 \time
 下面的子矩阵是一个 3 x 3 的幻方：
 ```
 
-![](https://assets.leetcode.com/uploads/2020/09/11/magic_valid.jpg)
+![示例 1 图示：矩阵中的 3×3 子矩阵是幻方](https://assets.leetcode.com/uploads/2020/09/11/magic_valid.jpg)
 
 ```python
 而这一个不是：
 ```
 
-![](https://assets.leetcode.com/uploads/2020/09/11/magic_invalid.jpg)
+![示例 1 图示：矩阵中的 3×3 子矩阵不是幻方](https://assets.leetcode.com/uploads/2020/09/11/magic_invalid.jpg)
 
 ```python
 总的来说，在本示例所给定的矩阵中只有一个 3 x 3 的幻方子矩阵。

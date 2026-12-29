@@ -21,24 +21,24 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e1.png)
+![示例 1 图示：4×4 网格 grid](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e1.png)
 
 ```python
 输入：grid = [["a","a","a","a"],["a","b","b","a"],["a","b","b","a"],["a","a","a","a"]]
 输出：true
 解释：如下图所示，有 2 个用不同颜色标出来的环：
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e11.png)
+![示例 1 图示：网格中用不同颜色标出的 2 个环](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e11.png)
 ```
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e2.png)
+![示例 2 图示：4×4 网格 grid](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e2.png)
 
 ```python
 输入：grid = [["c","c","c","a"],["c","d","c","c"],["c","c","e","c"],["f","c","c","c"]]
 输出：true
 解释：如下图所示，只有高亮所示的一个合法环：
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e22.png)
+![示例 2 图示：网格中高亮标出的一个合法环](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/5482e22.png)
 ```
 
 ## 解题思路

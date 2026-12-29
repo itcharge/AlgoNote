@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/04/23/356_example_1.PNG)
+![示例 1 图示：points = [[1,1],[-1,1]]](https://assets.leetcode.com/uploads/2020/04/23/356_example_1.PNG)
 
 ```python
 输入：points = [[1,1],[-1,1]]
@@ -42,7 +42,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/04/23/356_example_2.PNG)
+![示例 2 图示：points = [[1,1],[-1,-1]]](https://assets.leetcode.com/uploads/2020/04/23/356_example_2.PNG)
 
 ```python
 输入：points = [[1,1],[-1,-1]]

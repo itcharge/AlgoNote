@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/02/18/enclaves1.jpg)
+![示例 1 图示：grid = [[0,0,0,0],[1,0,1,0],[0,1,1,0],[0,0,0,0]]](https://assets.leetcode.com/uploads/2021/02/18/enclaves1.jpg)
 
 ```python
 输入：grid = [[0,0,0,0],[1,0,1,0],[0,1,1,0],[0,0,0,0]]
@@ -34,7 +34,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/02/18/enclaves2.jpg)
+![示例 2 图示：grid = [[0,1,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]]](https://assets.leetcode.com/uploads/2021/02/18/enclaves2.jpg)
 
 ```python
 输入：grid = [[0,1,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]]

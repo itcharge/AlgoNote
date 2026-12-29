@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/07/24/lc-prepost.jpg)
+![示例 1 图示：preorder = [1,2,4,5,3,6,7], postorder = [4,5,2,6,7,3,1]](https://assets.leetcode.com/uploads/2021/07/24/lc-prepost.jpg)
 
 ```python
 输入：preorder = [1,2,4,5,3,6,7], postorder = [4,5,2,6,7,3,1]

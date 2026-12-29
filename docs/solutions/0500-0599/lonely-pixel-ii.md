@@ -35,7 +35,7 @@
 
 - 示例 1：
 
-![](https://pic.leetcode.cn/1694957797-UWXAxl-image.png)
+![示例 1 图示：4×6 字符画 picture](https://pic.leetcode.cn/1694957797-UWXAxl-image.png)
 
 ```python
 输入：picture = [["W","B","W","B","B","W"],["W","B","W","B","B","W"],["W","B","W","B","B","W"],["W","W","B","W","B","W"]], target = 3
@@ -48,7 +48,7 @@
 
 - 示例 2：
 
-![](https://pic.leetcode.cn/1694957806-FyCCMF-image.png)
+![示例 2 图示：picture = [["W","W","B"],["W","W","B"],["W","W","B"]], target = 1](https://pic.leetcode.cn/1694957806-FyCCMF-image.png)
 
 ```python
 输入：picture = [["W","W","B"],["W","W","B"],["W","W","B"]], target = 1

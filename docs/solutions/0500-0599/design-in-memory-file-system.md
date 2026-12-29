@@ -37,7 +37,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/04/28/filesystem.png)
+![示例 1 图示：内存文件系统的操作序列与输出](https://assets.leetcode.com/uploads/2021/04/28/filesystem.png)
 
 ```python
 输入: 

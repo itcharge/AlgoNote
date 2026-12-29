@@ -24,7 +24,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/10/oddeven-linked-list.jpg)
+![示例 1 图示：head = [1,2,3,4,5]](https://assets.leetcode.com/uploads/2021/03/10/oddeven-linked-list.jpg)
 
 ```python
 输入: head = [1,2,3,4,5]
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/10/oddeven2-linked-list.jpg)
+![示例 2 图示：head = [2,1,3,5,6,4,7]](https://assets.leetcode.com/uploads/2021/03/10/oddeven2-linked-list.jpg)
 
 ```python
 输入: head = [2,1,3,5,6,4,7]

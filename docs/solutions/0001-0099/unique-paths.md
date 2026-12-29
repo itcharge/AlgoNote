@@ -27,7 +27,7 @@
 输出：28
 ```
 
-![](https://assets.leetcode.com/uploads/2018/10/22/robot_maze.png)
+![示例 1 图示：3×7 网格中机器人从左上角走到右下角的路径](https://assets.leetcode.com/uploads/2018/10/22/robot_maze.png)
 
 - 示例 2：
 

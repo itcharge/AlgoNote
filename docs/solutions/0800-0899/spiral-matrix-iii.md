@@ -31,7 +31,7 @@
 
 - 示例 1：
 
-![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/24/example_1.png)
+![示例 1 图示：rows = 1, cols = 4, rStart = 0, cStart = 0](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/24/example_1.png)
 
 ```python
 输入：rows = 1, cols = 4, rStart = 0, cStart = 0
@@ -40,7 +40,7 @@
 
 - 示例 2：
 
-![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/24/example_2.png)
+![示例 2 图示：rows = 5, cols = 6, rStart = 1, cStart = 4](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/08/24/example_2.png)
 
 ```python
 输入：rows = 5, cols = 6, rStart = 1, cStart = 4

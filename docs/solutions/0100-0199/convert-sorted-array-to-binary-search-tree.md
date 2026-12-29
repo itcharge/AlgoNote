@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![img](https://assets.leetcode.com/uploads/2021/02/18/btree1.jpg)
+![示例 1 图示：nums = [-10,-3,0,5,9]](https://assets.leetcode.com/uploads/2021/02/18/btree1.jpg)
 
 ```python
 输入：nums = [-10,-3,0,5,9]
@@ -33,7 +33,7 @@
 
 - 示例 2：
 
-![img](https://assets.leetcode.com/uploads/2021/02/18/btree.jpg)
+![示例 2 图示：nums = [1,3]](https://assets.leetcode.com/uploads/2021/02/18/btree.jpg)
 
 ```python
 输入：nums = [1,3]

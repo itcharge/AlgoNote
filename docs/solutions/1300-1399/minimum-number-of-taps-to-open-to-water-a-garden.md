@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/19/1685_example_1.png)
+![示例 1 图示：n = 5, ranges = [3,4,1,1,0,0]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/01/19/1685_example_1.png)
 
 ```python
 输入：n = 5, ranges = [3,4,1,1,0,0]

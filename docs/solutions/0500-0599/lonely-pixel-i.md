@@ -32,7 +32,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/11/11/pixel1.jpg)
+![示例 1 图示：picture = [["W","W","B"],["W","B","W"],["B","W","W"]]](https://assets.leetcode.com/uploads/2020/11/11/pixel1.jpg)
 
 ```python
 输入：picture = [["W","W","B"],["W","B","W"],["B","W","W"]]
@@ -42,7 +42,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/11/11/pixel2.jpg)
+![示例 2 图示：picture = [["B","B","B"],["B","B","W"],["B","B","B"]]](https://assets.leetcode.com/uploads/2020/11/11/pixel2.jpg)
 
 ```python
 输入：picture = [["B","B","B"],["B","B","W"],["B","B","B"]]

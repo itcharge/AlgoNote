@@ -17,7 +17,7 @@
 
 如果一个单元格周围存在单元格缺失的情况，则计算平均灰度时不考虑缺失的单元格（即，需要计算红色平滑器中 $4$ 个单元格的平均值）。
 
-![](https://assets.leetcode.com/uploads/2021/05/03/smoother-grid.jpg)
+![图片平滑器示意：蓝色区域取 3×3 全部 9 格均值，红色边缘区域只取存在的 4 格均值](https://assets.leetcode.com/uploads/2021/05/03/smoother-grid.jpg)
 
 给定一个表示图像灰度的 $m \times n$ 整数矩阵 $img$。
 
@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/05/03/smooth-grid.jpg)
+![示例 1 图示：img = [[1,1,1],[1,0,1],[1,1,1]]](https://assets.leetcode.com/uploads/2021/05/03/smooth-grid.jpg)
 
 ```python
 输入:img = [[1,1,1],[1,0,1],[1,1,1]]
@@ -49,7 +49,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/05/03/smooth2-grid.jpg)
+![示例 2 图示：img = [[100,200,100],[200,50,200],[100,200,100]]](https://assets.leetcode.com/uploads/2021/05/03/smooth2-grid.jpg)
 
 ```python
 输入: img = [[100,200,100],[200,50,200],[100,200,100]]

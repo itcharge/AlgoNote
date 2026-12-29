@@ -26,7 +26,7 @@
 
 - 示例 1：
 
-![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/06/06/rectangle_area_ii_pic.png)
+![示例 1 图示：rectangles = [[0,0,2,2],[1,0,2,3],[1,0,3,1]]](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/06/06/rectangle_area_ii_pic.png)
 
 ```python
 输入：rectangles = [[0,0,2,2],[1,0,2,3],[1,0,3,1]]

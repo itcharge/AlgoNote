@@ -58,7 +58,7 @@
 
 - 也可以直接利用二进制转换为格雷编码公式：
 
-  ![image.png](https://pic.leetcode-cn.com/1013850d7f6c8cf1d99dc0ac3292264b74f6a52d84e0215f540c80952e184f41-image.png)
+  ![二进制转格雷码公式与示例：最高位保留，其余各位为相邻两位异或](https://pic.leetcode-cn.com/1013850d7f6c8cf1d99dc0ac3292264b74f6a52d84e0215f540c80952e184f41-image.png)
 
 ### 思路 1：代码
 

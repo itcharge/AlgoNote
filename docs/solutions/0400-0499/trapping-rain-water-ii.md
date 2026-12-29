@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/04/08/trap1-3d.jpg)
+![示例 1 图示：heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]]](https://assets.leetcode.com/uploads/2021/04/08/trap1-3d.jpg)
 
 ```python
 输入: heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]]
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/04/08/trap2-3d.jpg)
+![示例 2 图示：heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]]](https://assets.leetcode.com/uploads/2021/04/08/trap2-3d.jpg)
 
 ```python
 输入: heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]]

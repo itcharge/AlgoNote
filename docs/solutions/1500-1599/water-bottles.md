@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/sample_1_1875.png)
+![示例 1 图示：numBottles = 9, numExchange = 3](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/sample_1_1875.png)
 
 ```python
 输入：numBottles = 9, numExchange = 3
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/sample_2_1875.png)
+![示例 2 图示：numBottles = 15, numExchange = 4](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/sample_2_1875.png)
 
 ```python
 输入：numBottles = 15, numExchange = 4

@@ -34,7 +34,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/04/30/pathsum4-1-tree.jpg)
+![示例 1 图示：nums = [113, 215, 221]](https://assets.leetcode.com/uploads/2021/04/30/pathsum4-1-tree.jpg)
 
 ```python
 输入：nums = [113, 215, 221]
@@ -45,7 +45,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/04/30/pathsum4-2-tree.jpg)
+![示例 2 图示：nums = [113, 221]](https://assets.leetcode.com/uploads/2021/04/30/pathsum4-2-tree.jpg)
 
 ```python
 输入：nums = [113, 221]

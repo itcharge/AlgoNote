@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/23/1503_ex1.png)
+![示例 1 图示：n = 4, leftChild = [1,-1,3,-1], rightChild = [2,-1,-1,-1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/23/1503_ex1.png)
 
 ```python
 输入：n = 4, leftChild = [1,-1,3,-1], rightChild = [2,-1,-1,-1]
@@ -30,7 +30,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/23/1503_ex2.png)
+![示例 2 图示：n = 4, leftChild = [1,-1,3,-1], rightChild = [2,3,-1,-1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/23/1503_ex2.png)
 
 ```python
 输入：n = 4, leftChild = [1,-1,3,-1], rightChild = [2,3,-1,-1]

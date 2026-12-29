@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/12/preorder-tree.jpg)
+![示例 1 图示：preorder = [5,2,1,3,6]](https://assets.leetcode.com/uploads/2021/03/12/preorder-tree.jpg)
 
 ```python
 输入: preorder = [5,2,1,3,6]

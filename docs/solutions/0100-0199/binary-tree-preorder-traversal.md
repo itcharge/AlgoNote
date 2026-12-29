@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![img](https://assets.leetcode.com/uploads/2020/09/15/inorder_1.jpg)
+![示例 1 图示：root = [1,null,2,3]](https://assets.leetcode.com/uploads/2020/09/15/inorder_1.jpg)
 
 ```python
 输入：root = [1,null,2,3]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/09/15/inorder_4.jpg)
+![示例 2 图示：root = [1,null,2]](https://assets.leetcode.com/uploads/2020/09/15/inorder_4.jpg)
 
 ```python
 输入：root = [1,null,2]

@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/sample_3_1723.png)
+![示例 1 图示：slices = [1,2,3,4,5,6]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/sample_3_1723.png)
 
 ```python
 输入：slices = [1,2,3,4,5,6]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/sample_4_1723.png)
+![示例 2 图示：slices = [8,9,8,6,1,1]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/03/21/sample_4_1723.png)
 
 ```python
 输入：slices = [8,9,8,6,1,1]

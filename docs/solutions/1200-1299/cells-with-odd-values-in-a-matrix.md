@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/06/e1.png)
+![示例 1 图示：m = 2, n = 3, indices = [[0,1],[1,1]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/06/e1.png)
 
 ```python
 输入：m = 2, n = 3, indices = [[0,1],[1,1]]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/06/e2.png)
+![示例 2 图示：m = 2, n = 2, indices = [[1,1],[0,0]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/11/06/e2.png)
 
 ```python
 输入：m = 2, n = 2, indices = [[1,1],[0,0]]

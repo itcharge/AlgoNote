@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2022/01/19/g1.jpg)
+![示例 1 图示：graph = [[1,1,0],[0,1,0],[1,1,1]]](https://assets.leetcode.com/uploads/2022/01/19/g1.jpg)
 
 ```python
 输入: graph = [[1,1,0],[0,1,0],[1,1,1]]
@@ -46,7 +46,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2022/01/19/g2.jpg)
+![示例 2 图示：graph = [[1,0,1],[1,1,0],[0,1,1]]](https://assets.leetcode.com/uploads/2022/01/19/g2.jpg)
 
 ```python
 输入: graph = [[1,0,1],[1,1,0],[0,1,1]]

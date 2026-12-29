@@ -28,7 +28,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2018/12/25/bst-tree.png)
+![示例 1 图示：二叉搜索树迭代器的初值与操作序列](https://assets.leetcode.com/uploads/2018/12/25/bst-tree.png)
 
 ```python
 输入

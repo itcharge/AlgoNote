@@ -36,7 +36,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/02/24/ptree.jpg)
+![示例 1 图示：pid = [1,3,10,5], ppid = [3,0,5,3], kill = 5](https://assets.leetcode.com/uploads/2021/02/24/ptree.jpg)
 
 ```python
 输入：pid = [1,3,10,5], ppid = [3,0,5,3], kill = 5

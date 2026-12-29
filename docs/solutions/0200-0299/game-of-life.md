@@ -37,7 +37,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/12/26/grid1.jpg)
+![示例 1 图示：board = [[0,1,0],[0,0,1],[1,1,1],[0,0,0]]](https://assets.leetcode.com/uploads/2020/12/26/grid1.jpg)
 
 ```python
 输入：board = [[0,1,0],[0,0,1],[1,1,1],[0,0,0]]
@@ -46,7 +46,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/12/26/grid2.jpg)
+![示例 2 图示：board = [[1,1],[1,0]]](https://assets.leetcode.com/uploads/2020/12/26/grid2.jpg)
 
 ```python
 输入：board = [[1,1],[1,0]]

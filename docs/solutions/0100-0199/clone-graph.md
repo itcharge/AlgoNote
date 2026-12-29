@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/133_clone_graph_question.png)
+![示例 1 图示：adjList = [[2,4],[1,3],[2,4],[1,3]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/133_clone_graph_question.png)
 
 ```python
 输入：adjList = [[2,4],[1,3],[2,4],[1,3]]
@@ -40,7 +40,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/graph-1.png)
+![示例 2 图示：adjList = [[2],[1]]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/02/01/graph-1.png)
 
 ```python
 输入：adjList = [[2],[1]]

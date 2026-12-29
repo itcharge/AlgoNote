@@ -41,7 +41,7 @@ class Node {
 2. 如果当前网格的值不同，将 $isLeaf$ 设为 False， 将 $val$ 设为任意值，然后如下图所示，将当前网格划分为四个子网格。
 3. 使用适当的子网格递归每个子节点。
 
-![](https://assets.leetcode.com/uploads/2020/02/11/new_top.png)
+![网格四叉树划分示意：当前网格值不同时划分为四个子网格](https://assets.leetcode.com/uploads/2020/02/11/new_top.png)
 
 如果你想了解更多关于四叉树的内容，可以参考 [百科](https://baike.baidu.com/item/%E5%9B%9B%E5%8F%89%E6%A0%91)。
 
@@ -62,7 +62,7 @@ class Node {
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2020/02/11/grid1.png)
+![示例 1 图示：2×2 网格 grid = [[0,1],[1,0]]](https://assets.leetcode.com/uploads/2020/02/11/grid1.png)
 
 ```python
 输入：grid = [[0,1],[1,0]]
@@ -71,11 +71,11 @@ class Node {
 请注意，在下面四叉树的图示中，0 表示 false，1 表示 True 。
 ```
 
-![](https://assets.leetcode.com/uploads/2020/02/12/e1tree.png)
+![示例 1 图示：网格 [[0,1],[1,0]] 对应的四叉树](https://assets.leetcode.com/uploads/2020/02/12/e1tree.png)
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2020/02/12/e2mat.png)
+![示例 2 图示：8×8 网格 grid](https://assets.leetcode.com/uploads/2020/02/12/e2mat.png)
 
 ```python
 输入：grid = [[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0]]
@@ -86,7 +86,7 @@ topRight 具有不同的值，因此我们将其再分为 4 个子网格，这�
 解释如下图所示：
 ```
 
-![](https://assets.leetcode.com/uploads/2020/02/12/e2tree.png)
+![示例 2 图示：8×8 网格对应的四叉树](https://assets.leetcode.com/uploads/2020/02/12/e2tree.png)
 
 ## 解题思路
 

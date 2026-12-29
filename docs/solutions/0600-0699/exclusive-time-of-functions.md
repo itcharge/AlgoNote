@@ -37,7 +37,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2019/04/05/diag1b.png)
+![示例 1 图示：n = 2, logs = ["0:start:0","1:start:2","1:end:5","0:end:6"]](https://assets.leetcode.com/uploads/2019/04/05/diag1b.png)
 
 ```python
 输入：n = 2, logs = ["0:start:0","1:start:2","1:end:5","0:end:6"]

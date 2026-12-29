@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/10/ways_to_cut_apple_1.png)
+![示例 1 图示：pizza = ["A..","AAA","..."], k = 3](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/05/10/ways_to_cut_apple_1.png)
 
 ```python
 输入：pizza = ["A..","AAA","..."], k = 3

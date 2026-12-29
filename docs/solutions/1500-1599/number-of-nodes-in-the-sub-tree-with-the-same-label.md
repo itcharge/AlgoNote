@@ -21,7 +21,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/q3e1.jpg)
+![示例 1 图示：n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], labels = "abaedcd"](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/q3e1.jpg)
 
 ```python
 输入：n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], labels = "abaedcd"
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/q3e2.jpg)
+![示例 2 图示：n = 4, edges = [[0,1],[1,2],[0,3]], labels = "bbbb"](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/07/19/q3e2.jpg)
 
 ```python
 输入：n = 4, edges = [[0,1],[1,2],[0,3]], labels = "bbbb"

@@ -31,7 +31,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/09/22/xo1-grid.jpg)
+![示例 1 图示：moves = [[0,0],[2,0],[1,1],[2,1],[2,2]]](https://assets.leetcode.com/uploads/2021/09/22/xo1-grid.jpg)
 
 ```python
 输入：moves = [[0,0],[2,0],[1,1],[2,1],[2,2]]
@@ -41,7 +41,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/09/22/xo2-grid.jpg)
+![示例 2 图示：moves = [[0,0],[1,1],[0,1],[0,2],[1,0],[2,0]]](https://assets.leetcode.com/uploads/2021/09/22/xo2-grid.jpg)
 
 ```python
 输入：moves = [[0,0],[1,1],[0,1],[0,2],[1,0],[2,0]]

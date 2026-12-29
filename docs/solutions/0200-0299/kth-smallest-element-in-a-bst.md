@@ -29,7 +29,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/01/28/kthtree1.jpg)
+![示例 1 图示：root = [3,1,4,null,2], k = 1](https://assets.leetcode.com/uploads/2021/01/28/kthtree1.jpg)
 
 ```python
 输入：root = [3,1,4,null,2], k = 1
@@ -38,7 +38,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/01/28/kthtree2.jpg)
+![示例 2 图示：root = [5,3,6,2,4,null,null,1], k = 3](https://assets.leetcode.com/uploads/2021/01/28/kthtree2.jpg)
 
 ```python
 输入：root = [5,3,6,2,4,null,null,1], k = 3

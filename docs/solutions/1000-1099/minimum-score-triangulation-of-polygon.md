@@ -25,7 +25,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/02/25/shape1.jpg)
+![示例 1 图示：values = [1,2,3]](https://assets.leetcode.com/uploads/2021/02/25/shape1.jpg)
 
 ```python
 输入：values = [1,2,3]
@@ -35,7 +35,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/02/25/shape2.jpg)
+![示例 2 图示：values = [3,7,4,5]](https://assets.leetcode.com/uploads/2021/02/25/shape2.jpg)
 
 ```python
 输入：values = [3,7,4,5]

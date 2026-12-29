@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/consec2-1-tree.jpg)
+![示例 1 图示：root = [1,2,3]](https://assets.leetcode.com/uploads/2021/03/14/consec2-1-tree.jpg)
 
 ```python
 输入: root = [1,2,3]
@@ -40,7 +40,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/consec2-2-tree.jpg)
+![示例 2 图示：root = [2,1,3]](https://assets.leetcode.com/uploads/2021/03/14/consec2-2-tree.jpg)
 
 ```python
 输入: root = [2,1,3]

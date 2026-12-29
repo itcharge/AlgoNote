@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/27/leetcode_parallel_courses_1.png)
+![示例 1 图示：n = 4, relations = [[2,1],[3,1],[1,4]], k = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/27/leetcode_parallel_courses_1.png)
 
 ```python
 输入：n = 4, relations = [[2,1],[3,1],[1,4]], k = 2
@@ -32,7 +32,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/27/leetcode_parallel_courses_2.png)
+![示例 2 图示：n = 5, relations = [[2,1],[3,1],[4,1],[1,5]], k = 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/06/27/leetcode_parallel_courses_2.png)
 
 ```python
 输入：n = 5, relations = [[2,1],[3,1],[4,1],[1,5]], k = 2

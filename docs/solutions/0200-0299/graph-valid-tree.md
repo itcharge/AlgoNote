@@ -30,7 +30,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/12/tree1-graph.jpg)
+![示例 1 图示：n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]](https://assets.leetcode.com/uploads/2021/03/12/tree1-graph.jpg)
 
 ```python
 输入: n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]
@@ -39,7 +39,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/12/tree2-graph.jpg)
+![示例 2 图示：n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]](https://assets.leetcode.com/uploads/2021/03/12/tree2-graph.jpg)
 
 ```python
 输入: n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]

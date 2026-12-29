@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/12/15/graph-1.png)
+![示例 1 图示：head = [1,0,1]](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2019/12/15/graph-1.png)
 
 ```python
 输入：head = [1,0,1]

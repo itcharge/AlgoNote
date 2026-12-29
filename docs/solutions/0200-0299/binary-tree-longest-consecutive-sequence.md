@@ -27,7 +27,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/consec1-1-tree.jpg)
+![示例 1 图示：root = [1,null,3,2,4,null,null,null,5]](https://assets.leetcode.com/uploads/2021/03/14/consec1-1-tree.jpg)
 
 ```python
 输入：root = [1,null,3,2,4,null,null,null,5]
@@ -37,7 +37,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.com/uploads/2021/03/14/consec1-2-tree.jpg)
+![示例 2 图示：root = [2,null,3,2,null,1]](https://assets.leetcode.com/uploads/2021/03/14/consec1-2-tree.jpg)
 
 ```python
 输入：root = [2,null,3,2,null,1]

@@ -17,7 +17,7 @@
 
 只返回可以使用在「美式键盘」同一行的字母打印出来的单词。键盘如下图所示。
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2018/10/12/keyboard.png)
+![美式键盘三行字母的布局](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2018/10/12/keyboard.png)
 
 **说明**：
 

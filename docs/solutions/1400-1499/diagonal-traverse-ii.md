@@ -22,7 +22,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/04/23/sample_1_1784.png)
+![示例 1 图示：nums = [[1,2,3],[4,5,6],[7,8,9]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/04/23/sample_1_1784.png)
 
 ```python
 输入：nums = [[1,2,3],[4,5,6],[7,8,9]]
@@ -31,7 +31,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/04/23/sample_2_1784.png)
+![示例 2 图示：nums = [[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/04/23/sample_2_1784.png)
 
 ```python
 输入：nums = [[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]]

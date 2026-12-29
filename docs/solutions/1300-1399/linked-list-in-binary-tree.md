@@ -17,7 +17,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/29/sample_1_1720.png)
+![示例 1 图示：head = [4,2,8], root = [1,4,4,null,2,2,null,1,null,6,8,null,null,null,null,1,3]](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/29/sample_1_1720.png)
 
 ```python
 输入：head = [4,2,8], root = [1,4,4,null,2,2,null,1,null,6,8,null,null,null,null,1,3]
@@ -27,7 +27,7 @@
 
 - 示例 2：
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/29/sample_2_1720.png)
+![示例 2 图示：head = [1,4,2,6]…](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/29/sample_2_1720.png)
 
 ```python
 输入：head = [1,4,2,6], root = [1,4,4,null,2,2,null,1,null,6,8,null,null,null,null,1,3]

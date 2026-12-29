@@ -23,7 +23,7 @@
 
 - 示例 1：
 
-![](https://assets.leetcode.com/uploads/2021/05/01/courses4-1-graph.jpg)
+![示例 1 图示：numCourses = 2, prerequisites = [[1,0]], queries = [[0,1],[1,0]]](https://assets.leetcode.com/uploads/2021/05/01/courses4-1-graph.jpg)
 
 ```python
 输入：numCourses = 2, prerequisites = [[1,0]], queries = [[0,1],[1,0]]
